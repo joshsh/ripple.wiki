@@ -3,5 +3,9 @@ The following is a set of guidelines for the naming of Ripple programs and primi
 ## Primitive functions ##
 The names of primitive functions (i.e. pre-loaded library constructs such as `sqrt`, `map`, `each`, etc. which are available as keywords at the Ripple command line) should:
 
-* use lowercase letters and hyphen notation, as in Lisp.  For example, `percent-encoded` is preferred over `percentEncoded`, although both are legal.  This works well as Ripple has no infix operators with which to confuse the hyphen.
+* use lowercase letters and hyphen notation, as in Lisp.  For example, `percent-encoded` is preferred over `percentEncoded`, although both are legal.  This works well in Ripple, which has no infix operators with which to confuse the hyphen.
 * have a "declarative" flavor if possible, rather than a procedural one.  For example `inverse` is better than `invert`, and `percent-encoded` is better than `percent-encode`.  Imagine that you are traversing a graph of nodes and edges, with functions as street names to guide you in the right direction (as opposed to baking a cake, where the recipe tells you what to do).
+* be consistent with other primitives in the same library.  For example, if the sum of two numbers is called `sum`, then the difference should be called `difference` or `diff`.  If the sum is called `add`, then the difference should be called `subtract` or `sub`.
+
+## User-defined functions ##
+The programs you `@define`
