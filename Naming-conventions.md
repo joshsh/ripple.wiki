@@ -1,4 +1,4 @@
-The following is a set of guidelines for the naming of Ripple programs and primitive functions.  These are not strict rules; you can name your constructions whatever you like.  However, following these suggestions more often than not promotes a consistent look and feel in the Ripple environment.
+The following is a set of guidelines for the naming of Ripple programs and primitive functions.  These are not strict rules; you can name your constructions whatever you like, as long as the names are syntactically valid.  However, following these suggestions more often than not promotes a consistent look and feel in the Ripple environment.
 
 ## Primitive functions ##
 The names of primitive functions (i.e. pre-loaded library constructs such as `sqrt`, `map`, `each`, etc. which are available as keywords at the Ripple command line) should:
