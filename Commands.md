@@ -1,8 +1,8 @@
-Ripple commands provide language-level access to the scripting environment.
+Ripple's commands are procedural hooks which provide high-level access to the scripting environment.
 They allow you to get information about namespaces and graph contexts, to manipulate namespaces and to define new programs.
 
 All commands have a name beginning with `@`.
-You can get a complete list of commands available in the environment by typing a '@' followed by a tab character:
+At the command line, you can get a complete list of the available commands by typing a '@' followed by a tab character:
 
 ```
 1)  @
@@ -16,17 +16,23 @@ Specific commands will be described in the following.
 ## Managing namespaces
 
 A **namespace**, in the sense of a [QName](http://en.wikipedia.org/wiki/QName)
-or a [CURIE](http://en.wikipedia.org/wiki/CURIE) is a base URI for any number of other URIs.
-A **namespace prefix** stands in for a namespace, allowing you to type in an abbreviated form of a URI like `foaf:name` instead of `<http://xmlns.com/foaf/0.1/name>`.  
+or a [CURIE](http://en.wikipedia.org/wiki/CURIE),
+is a base URI for any number of other URIs.
+A **namespace prefix** stands in for a namespace, allowing you to use an abbreviated form of a URI like `foaf:name` instead of `<http://xmlns.com/foaf/0.1/name>`.  
 
 The **default namespace** has an empty prefix and is defined in every environment.  URIs abbreviated using the default namespace look like `:this` or `:that`.
+The programs which you define at the command line (see below) always go into the current default namespace, so you will see such colon-initiated names very often.
 
-An easy way to look up a single namespace is to type the prefix, followed by a colon, and convert it to a string, as in
+An easy way to look up a single namespace is to specify the prefix, followed by a colon, and convert the URI thus indicated to a string, as in
 
 ```
 1)  foaf: to-string.
 
   [1]  "http://xmlns.com/foaf/0.1/"^^xsd:string
+
+2)  : to-string.
+
+  [1]  "http://ripple.fortytwo.net/code/examples#"^^xsd:string
 ```
 
 Also see the `@show` command (below), which will give you a complete list of prefix/namespace pairs.
@@ -50,9 +56,15 @@ Warning: prefix 'foo' does not identify a namespace
   [2]  "http://example.org/foo/bar"^^xsd:string
 ```
 
+If you intend to deploy your programs on the Web of Data, you should redefine the default namespace, e.g.
+
+```
+1) @prefix : <http://example.org/myPrograms#>
+```
+
 ### @unprefix
 
-Use this to undefine a previously-defined namespace prefix, e.g.
+You can use this command to undefine a previously-defined namespace prefix, e.g.
 
 ```
 1)  @prefix foo: <http://example.org/foo/>
@@ -73,10 +85,9 @@ This is the purpose of the following commands.
 
 ### @list
 
-This is the most important command in Ripple.
-`@list` allows you to define a list, give it a name, and store it away in RDF space (as an [rdf:List](http://www.w3.org/TR/rdf-schema/#ch_collectionvocab)) for future retrieval.
+The `@list` command allows you to define a list, give it a name, and store it away in RDF space (as an [rdf:List](http://www.w3.org/TR/rdf-schema/#ch_collectionvocab)) for future retrieval.
 
-Some defined lists are simply used as data containers, e.g.
+Some lists are simply used as data containers, e.g.
 
 ```
 1)  @list days: "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday"
@@ -104,7 +115,7 @@ You can **dequote** a list (appending it to the top of the program stack) with a
   [7]  "Saturday morning"
 ```
 
-Other defined lists are full-fledged programs, which transform the program stack by applying the mappings contained in the list.  When you dequote the list, you execute the program.
+Other lists are full-fledged programs which transform the program stack by applying the mappings contained in the list.  When you dequote the list, you execute the program.
 For instance,
 
 ```
@@ -142,7 +153,7 @@ so if you examine them with list primitives, you may find some unexpected items.
 
 ### @unlist
 
-If you no longer need a list (and you would like to get it out of your RDF data), you can delete it using `@unlist`:
+If you no longer need a list (and you would like to get it out of your way), you can delete it using `@unlist`:
 
 ```
 1)  @list tmp: 1 2 3
@@ -156,6 +167,9 @@ If you no longer need a list (and you would like to get it out of your RDF data)
 5)  
 ```
 
+This has the effect of removing the RDF statements at the head of the list (i.e. `rdf:type`, `rdf:first`, and `rdf:rest`) so that it is no longer accessible by its URI.
+The tail of the list (if any) remains intact.
+
 ### @relist
 
 This command is simply an `@unlist` followed by a `@list`.
@@ -164,6 +178,10 @@ It allows you to over-write a previously defined list with a new definition (wit
 ## Other commands
 ### @show prefixes
 ### @show contexts
+### @help
+
+The current implementation is actually not very helpful.
+Reading this wiki page is probably a better idea.
 
 ## Quitting Ripple
 
