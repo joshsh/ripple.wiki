@@ -79,7 +79,7 @@ This is the most important command in Ripple.
 Some defined lists are simply used as data containers, e.g.
 
 ```
-1)  @list days: "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
+1)  @list days: "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday"
 ```
 
 You can **dequote** a list (appending it to the top of the program stack) with an application operator like the `.` operator:
@@ -87,23 +87,24 @@ You can **dequote** a list (appending it to the top of the program stack) with a
 ```
 2)  1 2 3 :days.
 
-  [1]  1 2 3 "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
+  [1]  1 2 3 "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday"
 ```
 
 ...or you can manipulate it with list primitives, e.g.
 
 ```
-3)  :days each.
+3)  :days each. " morning" concat.
 
-  [1]  "Sunday"
-  [2]  "Monday"
-  [3]  "Tuesday"
-  [4]  "Wednesday"
-  [5]  "Thursday"
-  [6]  "Friday"
+  [1]  "Sunday morning"
+  [2]  "Monday morning"
+  [3]  "Tuesday morning"
+  [4]  "Wednesday morning"
+  [5]  "Thursday morning"
+  [6]  "Friday morning"
+  [7]  "Saturday morning"
 ```
 
-Others defined lists are full-fledged programs, which transform the program stack by applying arbitrary mappings.  When you dequote the list, you execute the program.
+Other defined lists are full-fledged programs, which transform the program stack by applying the mappings contained in the list.  When you dequote the list, you execute the program.
 For instance,
 
 ```
@@ -117,11 +118,61 @@ You can usually tell an "active" program from an ordinary list on account of the
 
 ### Parameterized lists
 
+Although Ripple is a [point-free](http://en.wikipedia.org/wiki/Tacit_programming) language (i.e. uses no actual variables),
+it provides syntactic sugar for **named parameters**,
+which serve the same purpose as most variables in languages which support them:
+they allow you structure a program definition more concisely.
 
+To define a parameterized list, include one or more parameter names before the name of the list you're defining.
+For example,
+
+```
+1)  @list n triangle: n 1 add. n mul. 2 div.
+2)  4 :triangle.
+
+  [1]  10
+```
+
+That's `((n+1)*n)/2` in Ripple's postfix notation.
+The `n` parameter represents the topmost item on the program stack,
+which is popped off when the list is dequoted and then used twice in the body of the program.
+
+Parameterized lists are translated into ordinary, point-free lists under the hood,
+so if you examine them with list primitives, you may find some unexpected items.
 
 ### @unlist
+
+If you no longer need a list (and you would like to get it out of your RDF data), you can delete it using `@unlist`:
+
+```
+1)  @list tmp: 1 2 3
+2)  :tmp rdf:first.
+
+  [1]  1
+
+3)  @unlist tmp
+4)  :tmp rdf:first.
+
+5)  
+```
+
 ### @relist
+
+This command is simply an `@unlist` followed by a `@list`.
+It allows you to over-write a previously defined list with a new definition (without thereby creating overlapping lists at the RDF level).
+
 ## Other commands
 ### @show prefixes
 ### @show contexts
-### @quit
+
+## Quitting Ripple
+
+The safest way to exit the interactive environment is with the `@quit` command, i.e.
+
+```
+42) @quit
+```
+
+In many cases, it is OK to simply terminate the process (with Control+C or such) when you are finished.
+However, if Ripple is connected to a triple store or environment you would like to keep intact for a future session, then you had better use `@quit`.
+
