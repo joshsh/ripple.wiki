@@ -127,6 +127,16 @@ For instance,
 
 You can usually tell an "active" program from an ordinary list on account of the application operators (dots, question marks, and so on) in the list definition.
 
+A list defined with `@list` (or `@relist`) is bound to a URI in the default namespace.  E.g.
+
+```
+1)  @prefix : <http://example.org/myPrograms#>
+2)  @list hello: "Hello, World!"
+3)  1 2 3 :hello.
+
+  [1]  1 2 3 "Hello, World!"
+```
+
 ### Parameterized lists
 
 Although Ripple is a [point-free](http://en.wikipedia.org/wiki/Tacit_programming) language (i.e. uses no actual variables),
@@ -176,12 +186,42 @@ This command is simply an `@unlist` followed by a `@list`.
 It allows you to over-write a previously defined list with a new definition (without thereby creating overlapping lists at the RDF level).
 
 ## Other commands
+
 ### @show prefixes
+
+The `@show` command shows you detailed information about the environment.  It takes one argument.
+When the argument is `prefixes`, it gives you a complete list of namespace prefixes defined in the scripting environment.
+By default, a large number of common prefixes are already defined (thanks to [prefix.cc](http://prefix.cc/)),
+for the sake of convenience:
+
+```
+1)  @show prefixes
+
+[0] :              http://ripple.fortytwo.net/code/examples#
+[1] abc:           http://www.metadata.net/harmony/ABCSchemaV5Commented.rdf#
+[2] ac:            http://umbel.org/umbel/ac/
+[...]
+[546] zoology:     http://purl.org/NET/biol/zoology#
+```
+
 ### @show contexts
+
+If you pass the `contexts` argument to the `@show` command, it will give you a complete list of Named Graph contexts
+in the scripting environment.  If you have been crawling linked data, then this list could be very long.  E.g.
+
+```
+42)  @show contexts.
+
+[0] http://fortytwo.net/2008/01/webclosure#context
+[1] http://www.w3.org/1999/02/22-rdf-syntax-ns
+[2] http://ripple.fortytwo.net/code/examples
+[3] http://www.w3.org/People/Berners-Lee/card
+```
+
 ### @help
 
-The current implementation is actually not very helpful.
-Reading this wiki page is probably a better idea.
+The current implementation of `@help` is actually not very helpful.
+This wiki is more so.
 
 ## Quitting Ripple
 
