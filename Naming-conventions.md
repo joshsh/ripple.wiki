@@ -8,4 +8,4 @@ The names of primitive functions (i.e. pre-loaded library constructs such as `sq
 * be **consistent** with other primitives in the same library.  For example, if the sum of two numbers is called `plus`, then the difference should be called `minus`.  If the sum is called `add`, then the difference should be called `subtract` or `sub`.
 
 ## User-defined functions ##
-The programs you `@define` at the command line are very similar to primitive functions: they're filters which consume a stream of stacks and produce another stream of stacks.  As such, they follow similar naming conventions.  Particularly useful user-defined functions may even go on to be implemented as primitive functions.
+The `@list`s or programs you define at the command line are very similar to primitive functions: they're filters which consume a stream of stacks and produce another stream of stacks.  As such, they follow similar naming conventions.  Particularly useful user-defined functions may even go on to be implemented as primitive functions.
