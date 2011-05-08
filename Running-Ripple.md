@@ -25,7 +25,7 @@ cd ripple
 mvn clean install
 ```
 
-### Importing with Maven
+### Import with Maven
 
 To import Ripple into another (Java- and Maven-based project), add the following to your Maven POM:
 
@@ -63,11 +63,109 @@ To start the Ripple command line interpreter:
 1. get or build a Ripple distribution, as above
 2. cd into the `ripple/ripple-demo` directory
 3. execute the script `./ripple.sh`
-4. from here, you can evaluate expressions and issue commands.  For example, type `2 3 add.`
+4. from here, you can evaluate expressions and issue commands.  For example, type `2 3 add.` See [[Commands]] for more information.
 5. to exit Ripple, type `@quit`
 
 ## Embedded Ripple
+
+Apart from using Ripple interactively, at the command line, you can also plug in to Ripple at various levels through its [Java API](http://ripple.fortytwo.net/java/apidocs/index.html).
+The following will show you how to set up a basic "query pipe" which will accept expressions in Ripple syntax and output streams of query results.
+
+### Initializing Ripple
+
+If you're happy with Ripple's default configuration (see below), you can skip this step.
+However, if you have any custom settings to apply, you need to call `Ripple.initialize` before making any other API calls.
+This method takes zero or more Java Properties objects as an argument, which should contain your configuration properties.
+I.e.
+
+```java
+Properties config = ...
+Ripple.initialize(config);
+```
+### Creating a Sail
+
+Ripple uses a Sesame [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) to store programs and to interact with RDF data.  If you're not interested in RDF data per se, you can just a temporary, in-memory store:
+
+```java
+Sail sail = new MemoryStore();
+sail.initialize();
+```
+
+If you have an RDF triple store to connect to, you can use an appropriate Sail implementation,
+such as [NativeStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/nativerdf/NativeStore.html)
+or [Blueprints Sail](https://github.com/tinkerpop/blueprints/wiki/Sail-Ouplementation).
+
+A special triple store implementation built for Ripple is [[LinkedDataSail]],
+which provides a view of the [Web of Data](http://linkeddata.org/).
+This is the Sail implementation which is used by default when you start up the Ripple command line.  E.g.
+
+```java
+// The base Sail is for storage
+Sail baseSail = new MemoryStore();
+baseSail.initialize();
+
+// LDS is for fetching data and managing caching metadata
+LinkedDataSail sail = new LinkedDataSail(baseSail);
+sail.initialize();
+```
+
+The Sail should be shut down gracefully before the program exits:
+
+```java
+sail.shutDown();
+```
+
+### Creating a Model
+
+Ripple uses the [Model](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/model/Model.html) interface as a gateway between the RDF data store and the native Ripple environment of stacks and streams.
+Most of the things you can do in Ripple involve a [ModelConnection](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/model/ModelConnection.html),
+which provides transactional access to the `Model`.
+
+There is currently one Model implementation, [SesameModel](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/model/impl/sesame/SesameModel.html),
+which is based on the Sesame API.
+This is why you need the Sail you created above:
+
+```java
+Model model = new SesameModel(sail);
+```
+
+If you have custom Ripple libraries to load, you can pass them in as a second argument to the `SesameModel` constructor.
+
+### Creating a QueryEngine
+
+A [QueryEngine](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/query/QueryEngine.html)
+adds the core functionality of the Ripple language on top of the `Model`.
+It contains a [Lexicon](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/model/Lexicon.html),
+which manages programs and namespaces,
+and a [StackEvaluator](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/query/StackEvaluator.html),
+which evaluates programs.
+It also allows you to execute [[Commands]].
+
+```java
+QueryEngine qe = new QueryEngine(model);
+```
+
+Ripple uses a lazy, open-world style of program evaluation by default,
+but you can pass in an alternative evaluator to the `QueryEngine` constructor.
+
 ### Query pipes
+
+The last layer of API you need in order to evaluate Ripple expressions is a [QueryPipe](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/query/QueryPipe.html),
+which takes two arguments: the `QueryEngine` created above,
+and a handler, or [Sink](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/flow/Sink.html), for query results.
+You push program expressions into the `QueryPipe` using the `put` method,
+and the results flow from the other end of the pipe into the sink.
+Results arrive at any time and in any order,
+depending on your `Model` and `StackEvaluator`, as well as on the program itself.
+
+If you're using a synchronous style of evaluation
+and all you want to do is to collect results and then iterate through them,
+you can use a [Collector](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/flow/Collector.html):
+
+```java
+Collector<RippleList, RippleException> c = new Collector<RippleList, RippleException>();
+QueryPipe p = new QueryPipe(qe, c);
+```
 
 ## Configuration
 
