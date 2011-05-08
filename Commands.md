@@ -2,7 +2,7 @@ Ripple's commands are procedural hooks which provide high-level access to the sc
 They allow you to get information about namespaces and graph contexts, to manipulate namespaces and to define new programs.
 
 All commands have a name beginning with `@`.
-At the command line, you can get a complete list of the available commands by typing a '@' followed by a tab character:
+At the command line, you can obtain a list of the available commands by typing a '@' followed by a tab character:
 
 ```
 1)  @
@@ -18,10 +18,10 @@ Specific commands will be described in the following.
 A **namespace**, in the sense of a [QName](http://en.wikipedia.org/wiki/QName)
 or a [CURIE](http://en.wikipedia.org/wiki/CURIE),
 is a base URI for any number of other URIs.
-A **namespace prefix** stands in for a namespace, allowing you to use an abbreviated form of a URI like `foaf:name` instead of `<http://xmlns.com/foaf/0.1/name>`.  
+A **namespace prefix** stands in for a namespace, allowing you to use an abbreviated form of a URI like `foaf:name` instead of a full URI like `<http://xmlns.com/foaf/0.1/name>`.  
 
 The **default namespace** has an empty prefix and is defined in every environment.  URIs abbreviated using the default namespace look like `:this` or `:that`.
-The programs which you define at the command line (see below) always go into the current default namespace, so you will see such colon-initiated names very often.
+The programs which you define at the command line (see below) always go into the current default namespace, so you will see names like these very often.
 
 An easy way to look up a single namespace is to specify the prefix, followed by a colon, and convert the URI thus indicated to a string, as in
 
@@ -80,7 +80,7 @@ In Ripple, as in many other functional programming languages, the most important
 Anything you type in at the command line, which is **not** a command (i.e. doesn't begin with an `@`) is interpreted as a list.
 Everything you get back out of Ripple, which is not the output of a command, is also a list.
 Most of these lists serve a momentary purpose and then are never needed or seen again.
-However, some lists are special enough that you would like to give them a name and re-use them at some point in the future.
+However, some lists are special enough to be given a name and then re-used at some point in the future.
 This is the purpose of the following commands.
 
 ### @list
@@ -125,14 +125,20 @@ For instance,
   [1]  101
 ```
 
-You can usually tell an "active" program from an ordinary list on account of the application operators (dots, question marks, and so on) in the list definition.
+You can usually tell an active "program" from an ordinary list on account of the application operators (dots, question marks, and so on) in the list definition.
+However, there's no difference at the data level; programs are just lists of items, some of which are special and "do" things when they end up at the top of the program stack.
 
-A list defined with `@list` (or `@relist`) is bound to a URI in the default namespace.  E.g.
+A list defined with `@list` (or `@relist`) is bound to a URI in the default namespace,
+where the defined name of the list is the local part of the URI.  E.g.
 
 ```
 1)  @prefix : <http://example.org/myPrograms#>
 2)  @list hello: "Hello, World!"
 3)  1 2 3 :hello.
+
+  [1]  1 2 3 "Hello, World!"
+
+4)  1 2 3 <http://example.org/myPrograms#hello>.
 
   [1]  1 2 3 "Hello, World!"
 ```
@@ -141,10 +147,10 @@ A list defined with `@list` (or `@relist`) is bound to a URI in the default name
 
 Although Ripple is a [point-free](http://en.wikipedia.org/wiki/Tacit_programming) language (i.e. uses no actual variables),
 it provides syntactic sugar for **named parameters**,
-which serve the same purpose as most variables in languages which support them:
-they allow you structure a program definition more concisely.
+which serve a similar purpose:
+they allow you write a program definition more concisely.
 
-To define a parameterized list, include one or more parameter names before the name of the list you're defining.
+To define a parameterized list, include one or more parameter names before the local name of the list you're defining.
 For example,
 
 ```
@@ -177,8 +183,10 @@ If you no longer need a list (and you would like to get it out of your way), you
 5)  
 ```
 
-This has the effect of removing the RDF statements at the head of the list (i.e. `rdf:type`, `rdf:first`, and `rdf:rest`) so that it is no longer accessible by its URI.
-The tail of the list (if any) remains intact.
+This has the effect of removing the RDF statements at the head of the list
+(i.e. `rdf:type`, `rdf:first`, and `rdf:rest` statements)
+so that the list is no longer accessible by its URI.
+The tail of the list (if any) remains intact, so this command might as well be called `@behead`.
 
 ### @relist
 
@@ -225,12 +233,12 @@ This wiki is more so.
 
 ## Quitting Ripple
 
-The safest way to exit the interactive environment is with the `@quit` command, i.e.
+The proper way to exit the interactive environment is with the `@quit` command, i.e.
 
 ```
 42) @quit
 ```
 
-In many cases, it is OK to simply terminate the process (with Control+C or such) when you are finished.
-However, if Ripple is connected to a triple store or environment you would like to keep intact for a future session, then you had better use `@quit`.
+In many cases, it is OK to simply terminate the Ripple process (with Control+C or such) when you are done with it.
+However, if Ripple is connected to a triple store or other stateful resources which you would like to keep intact for a future session, then you had better use `@quit`.
 
