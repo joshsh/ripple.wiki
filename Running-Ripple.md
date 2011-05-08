@@ -130,6 +130,11 @@ Model model = new SesameModel(sail);
 ```
 
 If you have custom Ripple libraries to load, you can pass them in as a second argument to the `SesameModel` constructor.
+Always call `shutDown` on the `Model` before termination of the program, i.e.
+
+```java
+model.shutDown();
+```
 
 ### Creating a QueryEngine
 
@@ -165,6 +170,60 @@ you can use a [Collector](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/f
 ```java
 Collector<RippleList, RippleException> c = new Collector<RippleList, RippleException>();
 QueryPipe p = new QueryPipe(qe, c);
+```
+
+### Tying it all together
+
+Below is a complete example of a query pipe over Linked Data.
+See the [Demo source code](https://github.com/joshsh/ripple/blob/master/ripple-demo/src/main/java/net/fortytwo/ripple/Demo.java) for an example which loads a custom configuration.
+
+```java
+public static void main(String[] args) throws Exception {
+    Sail baseSail = new MemoryStore();
+    baseSail.initialize();
+
+    LinkedDataSail sail = new LinkedDataSail(baseSail);
+    sail.initialize();
+
+    Model model = new SesameModel(sail);
+    QueryEngine qe = new QueryEngine(model);
+
+    Collector<RippleList, RippleException> c = new Collector<RippleList, RippleException>();
+    QueryPipe p = new QueryPipe(qe, c);
+
+    p.put("10 sqrt.");
+
+    for (RippleList l : c) {
+        System.out.println(l);
+    }
+    c.clear();
+
+    p.put("@prefix foaf: <http://xmlns.com/foaf/0.1/>");
+    p.put("@list dan: <http://danbri.org/foaf.rdf#danbri>");
+    p.put(":dan. foaf:knows. foaf:name.");
+
+    for (RippleList l : c) {
+        System.out.println(l);
+    }
+
+    model.shutDown();
+    sail.shutDown();
+    baseSail.shutDown();
+}
+```
+
+The output looks as follows:
+
+```
+(3.1622776601683795)
+(-3.1622776601683795)
+("Dean Jackson")
+("Mr Benn")
+("Jim Ley")
+("Edd Dumbill")
+("Martin Poulter")
+("Libby Miller")
+[...]
 ```
 
 ## Configuration
