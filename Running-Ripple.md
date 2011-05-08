@@ -1,12 +1,22 @@
-# Getting the software
+## Getting the software
 
-To get Ripple, you can either [download the latest release](https://github.com/joshsh/ripple/archives/master download) or build from source as follows:
+There are several ways to get going with Ripple:
 
-1. check out the source code from GitHub:
+### Download
+
+The quickest way to get a standalone distribution of Ripple is to [download the latest release](https://github.com/joshsh/ripple/archives/master download).
+After downloading, unpack the archive and navigate into the `ripple` directory.
+
+### Build from source
+
+The Ripple implementation is hosted here on GitHub.
+To build the latest:
+
+1. check out the source code:
 ```bash
-git clone git@github.com:joshsh/ripple.git
+git clone git://github.com/joshsh/ripple.git
 ```
-2. enter the top-level directory
+2. navigate into the top-level directory
 ```bash
 cd ripple
 ```
@@ -15,7 +25,38 @@ cd ripple
 mvn clean install
 ```
 
-# The Ripple command line
+### Importing with Maven
+
+To import Ripple into another (Java- and Maven-based project), add the following to your Maven POM:
+
+```
+    <repositories>
+        ...
+        <repository>
+            <id>fortytwo</id>
+            <name>fortytwo.net Maven repository</name>
+            <url>http://fortytwo.net/maven2</url>
+        </repository>
+        ...
+    </repositories>
+
+    <dependencies>
+        ...
+        <dependency>
+            <groupId>net.fortytwo.ripple</groupId>
+            <artifactId>ripple-blueprints</artifactId>
+            <version>0.7-SNAPSHOT</version>
+        </dependency>
+        ...
+    </dependencies>
+```
+
+Notes:
+
+1. this imports the `ripple-blueprints` module, which in turn depends on most of the other Ripple modules, including [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) support, [[LinkedDataSail]], and the Ripple command line.  If you don't need *everything*, you can substitute the artifactId with the name of another module such as `ripple-demo` (LinkedDataSail and the command line only), `ripple-sesame` (RDF-based model and query engine, but no command line and no Linked Data), or even `ripple-core` (Ripple core primitives, support for pipes and filters).  
+2. this imports the latest snapshot build of Ripple.  If you're not feeling so adventurous, you can use the latest stable version (see the [downloads](https://github.com/joshsh/ripple/archives/master) section or browse the [Maven repository](http://fortytwo.net/maven2/net/fortytwo/ripple)) instead.
+
+## The Ripple command line
 
 To start the Ripple command line interpreter:
 
@@ -25,7 +66,10 @@ To start the Ripple command line interpreter:
 4. from here, you can evaluate expressions and issue commands.  For example, type `2 3 add.`
 5. to exit Ripple, type `@quit`
 
-# Configuration
+## Embedded Ripple
+### Query pipes
+
+## Configuration
 
 ## Using `NativeStore` instead of `MemoryStore`
 Be default, Ripple uses a Sesame `MemoryStore` to collect the Linked Data that you stumble upon. When Ripple quits, that collection is lost.
@@ -52,80 +96,12 @@ net.fortytwo.ripple.demo.nativeStoreDirectory = /Users/lebot/Desktop/ripple-stor
 
 When you don't specify a required property, Ripple falls back on its [default configuration](https://github.com/joshsh/ripple/blob/master/ripple-base/src/main/resources/net/fortytwo/ripple/default.properties).
 
+
+
 ## The Ripple command line
+...
 
-### Built-in commands
-List the built-in commands available. Type `@` at the Ripple command line and hit tab:
-
-```
-1)  @
-
-@help       @list       @prefix     @quit       @relist     @show
-@unlist     @unprefix
-```
-
-### Know your namespaces
-One of the first things to get oriented with is the set of namespaces in scope.
-A default namespace is already defined, and many other commonly-used prefixes
-(courtesy of [prefix.cc](http://prefix.cc/)) are defined for the sake of convenience:
-
-```
-bash-3.2$ ./ripple.sh 
-1)  @show prefixes
-
-[0] :              http://ripple.fortytwo.net/code/examples#
-[1] abc:           http://www.metadata.net/harmony/ABCSchemaV5Commented.rdf#
-[2] ac:            http://umbel.org/umbel/ac/
-[...]
-[546] zoology:     http://purl.org/NET/biol/zoology#
-```
-
-You can define more namespace prefixes using [Turtle](http://www.w3.org/TeamSubmission/turtle/)-esque syntax:
-
-```
-bash-3.2$ ./ripple.sh 
-1)  foo:bar to-string.
-
-Warning: prefix 'foo' does not identify a namespace
-
-2)  @prefix foo: <http://example.org/foo/>
-3)  foo:bar to-string.
-
-  [1]  "http://example.org/foo/bar"^^xsd:string
-```
-
-### Define a program
-Defining a program is similar to defining a `@prefix`, except that the right hand side of the definition expects a list instead of a single URI.  The name on the left hand side is the local part of a resource URI (an RDF list representing the program) in the default namespace.  For example, this is a trivial program to add one to a number:
-
-```
-1) @define add-one: 1 add.
-```
-
-Execute the program by dequoting the list, e.g.
-
-```
-2) 100 :add-one.
-
-  [1]  101
-```
-
-You can also define parameter names before the name of the list:
-
-```
-1)  @define n triangle: n 1 add. n mul. 2 div.
-2)  4 :triangle.
-
-  [1]  10
-
-```
-
-That's `((n+1)*n)/2` in Ripple's postfix notation.  Some lists are simply data structures, and are never executed as programs, e.g.
-
-```
-@define days: "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
-```
-
-...and some are simply convenient aliases for long, messy URIs:
+Some programs are simply convenient aliases for long, messy URIs:
 
 ```
 @define beijing: <http://dbpedia.org/resource/Beijing>
