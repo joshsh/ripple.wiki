@@ -1,4 +1,3 @@
-[[ripple_logo_roundedsquare.png]]
 Welcome to the Ripple wiki!
 Ripple is a relational, stack-based dataflow language for exploring the Semantic Web and other multi-relational networks.
 Ripple programs resemble path expressions as in [XPath](http://www.w3.org/TR/xpath/)
@@ -19,3 +18,5 @@ This implementation is written in Java and includes an interactive command-line 
  * [Functional programs as Linked Data](http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf) (the original paper on Ripple)
  * The [demo screencast](http://ripple.googlecode.com/svn/trunk/docs/screencast/index.html) from the [SFSW 2007 Scripting Challenge](http://www.semanticscripting.org/SFSW2007/)
  * [ripple.fortytwo.net](http://ripple.fortytwo.net) (the Ripple blog)
+
+[[ripple_logo_roundedsquare.png|align=right|width=100px|height=94px]]
