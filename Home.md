@@ -9,9 +9,10 @@ This implementation is written in Java and includes an interactive command-line 
 
 ## Contents
 
-* [[Running Ripple]]
-* Ripple [[Commands]]
+* [[Running Ripple]]: getting the software, using the command-line interpreter, and embedding Ripple in Java programs
+* Ripple [[Commands]]: how to define programs and inspect the scripting environment
 * Miscellaneous
+ * [[LinkedDataSail]]: Ripple's dynamic view of the Web of Data
  * [[Naming conventions]] for Ripple programs
 * External links
  * [Functional programs as Linked Data](http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf) (the original paper on Ripple)
