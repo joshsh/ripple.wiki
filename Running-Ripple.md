@@ -66,6 +66,54 @@ To start the Ripple command line interpreter:
 4. from here, you can evaluate expressions and issue commands.  For example, type `2 3 add.` See [[Commands]] for more information.
 5. to exit Ripple, type `@quit`
 
+### Configuration
+
+There are number of Ripple configuration properties which are specific to the command line interface,
+all of which have to do with the RDF triple store which Ripple connects to and the data which is read from and written to it.
+
+Be default, Ripple uses an instance of [[LinkedDataSail]] on top of a Sesame [MemoryStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/memory/MemoryStore.html) to collect the Linked Data that you stumble upon.
+That configuration looks like this:
+
+```
+net.fortytwo.ripple.demo.sailType = net.fortytwo.linkeddata.sail.LinkedDataSail
+net.fortytwo.ripple.demo.linkedDataSailBaseSail = org.openrdf.sail.memory.MemoryStore
+```
+
+When Ripple quits, the cache of aggregated Linked Data is lost.
+For a longer-lived application, you can use a persistent triple store such as [NativeStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/nativerdf/NativeStore.html)
+as the storage layer for `LinkedDataSail`.  E.g.
+
+```
+net.fortytwo.ripple.demo.sailType = net.fortytwo.linkeddata.sail.LinkedDataSail
+net.fortytwo.ripple.demo.linkedDataSailBaseSail = org.openrdf.sail.nativerdf.NativeStore
+net.fortytwo.ripple.demo.nativeStoreDirectory = /Users/lebot/Desktop/ripple-store 
+```
+
+The `nativeStoreDirectory` property indicates the local directory in which the cached RDF data is to be stored.
+When you quit Ripple, the cache will remain in that directory, and will be available in subsequent sessions.
+Make sure to exit Ripple with `@quit` instead of killing the process, so that Ripple can shut down the triple store properly.
+
+The easiest way to get these properties into Ripple is to put them into a file and pass the file name to `ripple.sh`:
+
+```
+./ripple.sh desktop-native-store.properties
+```
+
+Where the config file is similar to the above (but perhaps contains additional properties), e.g.
+
+```
+# Aggregate linked RDF data on the fly.
+net.fortytwo.ripple.demo.sailType = net.fortytwo.linkeddata.sail.LinkedDataSail
+
+# Use Sesame NativeStore for persistent storage of aggregated data.
+net.fortytwo.ripple.demo.linkedDataSailBaseSail = org.openrdf.sail.nativerdf.NativeStore
+net.fortytwo.ripple.demo.nativeStoreDirectory = /Users/lebot/Desktop/ripple-store 
+
+# invoke with ./ripple.sh this-file.properties
+```
+
+When you don't specify a required property, Ripple falls back on its [default configuration](https://github.com/joshsh/ripple/blob/master/ripple-base/src/main/resources/net/fortytwo/ripple/default.properties).
+
 ## Embedded Ripple
 
 Apart from using Ripple interactively, at the command line, you can also plug in to Ripple at various levels through its [Java API](http://ripple.fortytwo.net/java/apidocs/index.html).
@@ -224,105 +272,4 @@ The output looks as follows:
 ("Martin Poulter")
 ("Libby Miller")
 [...]
-```
-
-## Configuration
-
-## Using `NativeStore` instead of `MemoryStore`
-Be default, Ripple uses a Sesame `MemoryStore` to collect the Linked Data that you stumble upon. When Ripple quits, that collection is lost.
-
-You can run Ripple using `NativeStore` (as well as other `Sail` implementations) instead of `MemoryStore`, which will store the Linked Data cache in a local directory. When you quit Ripple, the collection will remain in that directory, and will be available in subsequent sessions. Make sure to `@quit` instead of unix kill so that Ripple can shut down the `NativeStore`. 
-
-Ripple uses a `NativeStore` when the java property `net.fortytwo.ripple.demo.linkedDataSailBaseSail` is set to `org.openrdf.sail.nativerdf.NativeStore`. When set, the java property `net.fortytwo.ripple.demo.nativeStoreDirectory` needs to point to a local directory to use as a `NativeStore`.
-
-The easiest way to pass these properties to Ripple is to put them into a file and pass the filename to `ripple.sh`:
-
-`desktop-native-store.properties:`
-```
-# Aggregate linked RDF data on the fly.
-net.fortytwo.ripple.demo.sailType = net.fortytwo.linkeddata.sail.LinkedDataSail
-
-# Use Sesame NativeStore for persistent storage of aggregated data.
-net.fortytwo.ripple.demo.linkedDataSailBaseSail = org.openrdf.sail.nativerdf.NativeStore
-net.fortytwo.ripple.demo.nativeStoreDirectory = /Users/lebot/Desktop/ripple-store 
-
-# invoke with ./ripple.sh this-file.properties
-```
-
-`./ripple.sh desktop-native-store.properties`
-
-When you don't specify a required property, Ripple falls back on its [default configuration](https://github.com/joshsh/ripple/blob/master/ripple-base/src/main/resources/net/fortytwo/ripple/default.properties).
-
-
-
-## The Ripple command line
-...
-
-Some programs are simply convenient aliases for long, messy URIs:
-
-```
-@define beijing: <http://dbpedia.org/resource/Beijing>
-```
-
-That last list wraps the DBpedia resource for Beijing with a handy name.  You can dequote the list and begin exploring the Linked Data neighborhood of the resource like so:
-
-```
-:beijing.
-```
-
-If you traverse to other resource URIs which have been identified with Beijing:
-
-```
-@prefix owl: <http://www.w3.org/2002/07/owl#>
-:beijing. owl:sameAs?
-```
-
-...you will discover a place hierarchy in GeoNames which you can explore using regular expression syntax:
-
-```
-@prefix geonames: <http://www.geonames.org/ontology#>
-:beijing. owl:sameAs? geonames:parentFeature* geonames:name. distinct.
-```
-
-This gives you the following result (if not, tap the up key to repeat the query; any bad links encountered on the first try will be skipped the next time around):
-
-```
-  [1]  "Beijing"
-  [2]  "Beijing Shi"
-  [3]  "China"
-  [4]  "Asia"
-  [5]  "Earth"
-```
-
-Our path is becoming a little complex for copy-and-paste, so let's `@define` a new program:
-
-```
-@define place hierarchy:    \
-    place owl:sameAs?       \
-    geonames:parentFeature* \
-    geonames:name. distinct.
-```
-
-Note that the `@prefix` commands for the `owl` and `geonames` namespaces are required for this to work properly.  Now you can refer to your path by name, and apply it to Beijing:
-
-```
-:beijing. :hierarchy.
-```
-
-If you have the URI for another place in DBpedia or GeoNames, you can re-use the program:
-
-```
-@define spokane: <http://sws.geonames.org/5811696/>
-:spokane. :hierarchy.
-```
-
-After one or more runs, this gives you the following result:
-
-```
-  [1]  "Spokane"
-  [2]  "Spokane County"
-  [3]  "Washington"
-  [4]  "United States"
-  [5]  "North America"
-  [6]  "Earth"
 ```
