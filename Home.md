@@ -1,3 +1,4 @@
+![Ripple logo|vertical-align=top](https://github.com/joshsh/ripple/raw/master/doc/graphics/logo/ripple_logo_roundedsquare.png)
 Welcome to the Ripple wiki!
 Ripple is a relational, stack-based dataflow language for exploring the Semantic Web and other multi-relational networks.
 Ripple programs resemble path expressions as in [XPath](http://www.w3.org/TR/xpath/)
