@@ -99,7 +99,7 @@ The easiest way to get these properties into Ripple is to put them into a file a
 ./ripple.sh desktop-native-store.properties
 ```
 
-Where the config file is similar to the above (but perhaps contains additional properties), e.g.
+... where the config file is similar to the above (but perhaps contains additional properties), e.g.
 
 ```
 # Aggregate linked RDF data on the fly.
@@ -121,9 +121,9 @@ The following will show you how to set up a basic "query pipe" which will accept
 
 ### Initializing Ripple
 
-If you're happy with Ripple's default configuration (see below), you can skip this step.
+If you're happy with Ripple's default configuration (see above), you can skip this step.
 However, if you have any custom settings to apply, you need to call `Ripple.initialize` before making any other API calls.
-This method takes zero or more Java Properties objects as an argument, which should contain your configuration properties.
+This method accepts Java Properties files which contain your configuration properties.
 I.e.
 
 ```java
@@ -139,11 +139,11 @@ Sail sail = new MemoryStore();
 sail.initialize();
 ```
 
-If you have an RDF triple store to connect to, you can use an appropriate Sail implementation,
+If you have a particular RDF triple store to connect to, you can use an appropriate Sail implementation,
 such as [NativeStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/nativerdf/NativeStore.html)
 or [Blueprints Sail](https://github.com/tinkerpop/blueprints/wiki/Sail-Ouplementation).
 
-A special triple store implementation built for Ripple is [[LinkedDataSail]],
+A special Sail built for Ripple is [[LinkedDataSail]],
 which provides a view of the [Web of Data](http://linkeddata.org/).
 This is the Sail implementation which is used by default when you start up the Ripple command line.  E.g.
 
@@ -157,10 +157,11 @@ LinkedDataSail sail = new LinkedDataSail(baseSail);
 sail.initialize();
 ```
 
-The Sail should be shut down gracefully before the program exits:
+The Sail(s) should be shut down gracefully before the program exits:
 
 ```java
 sail.shutDown();
+baseSail.shutDown();
 ```
 
 ### Creating a Model
@@ -204,7 +205,7 @@ but you can pass in an alternative evaluator to the `QueryEngine` constructor.
 ### Query pipes
 
 The last layer of API you need in order to evaluate Ripple expressions is a [QueryPipe](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/query/QueryPipe.html),
-which takes two arguments: the `QueryEngine` created above,
+which is constructed with two arguments: the `QueryEngine` created above,
 and a handler, or [Sink](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/flow/Sink.html), for query results.
 You push program expressions into the `QueryPipe` using the `put` method,
 and the results flow from the other end of the pipe into the sink.
@@ -223,7 +224,7 @@ QueryPipe p = new QueryPipe(qe, c);
 ### Tying it all together
 
 Below is a complete example of a query pipe over Linked Data.
-See the [Demo source code](https://github.com/joshsh/ripple/blob/master/ripple-demo/src/main/java/net/fortytwo/ripple/Demo.java) for an example which loads a custom configuration.
+Also see the [Demo source code](https://github.com/joshsh/ripple/blob/master/ripple-demo/src/main/java/net/fortytwo/ripple/Demo.java) for an interactive example which loads a custom configuration.
 
 ```java
 public static void main(String[] args) throws Exception {
