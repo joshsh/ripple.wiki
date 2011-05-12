@@ -132,7 +132,7 @@ Ripple.initialize(config);
 ```
 ### Creating a Sail
 
-Ripple uses a Sesame [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) to store programs and to interact with RDF data.  If you're not interested in RDF data per se, you can just a temporary, in-memory store:
+Ripple uses a Sesame [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) to store programs and to interact with RDF data.  If you're not interested in RDF data per se, you can just use a temporary, in-memory store:
 
 ```java
 Sail sail = new MemoryStore();
