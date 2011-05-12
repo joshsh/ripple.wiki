@@ -27,7 +27,7 @@ mvn clean install
 
 ### Import with Maven
 
-To import Ripple into another (Java- and Maven-based project), add the following to your Maven POM:
+To import Ripple into another (Java- and Maven-based) project, add the following to your Maven POM:
 
 ```
     <repositories>
