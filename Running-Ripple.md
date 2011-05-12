@@ -123,7 +123,7 @@ The following will show you how to set up a basic "query pipe" which will accept
 
 If you're happy with Ripple's default configuration (see above), you can skip this step.
 However, if you have any custom settings to apply, you need to call `Ripple.initialize` before making any other API calls.
-This method accepts Java Properties files which contain your configuration properties.
+This method accepts Java Properties objects which contain your configuration properties.
 I.e.
 
 ```java
