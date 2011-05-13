@@ -19,4 +19,4 @@ This implementation is written in Java and includes an interactive command-line 
  * The [demo screencast](http://ripple.googlecode.com/svn/trunk/docs/screencast/index.html) from the [SFSW 2007 Scripting Challenge](http://www.semanticscripting.org/SFSW2007/)
  * [ripple.fortytwo.net](http://ripple.fortytwo.net) (the Ripple blog)
  * [clj-ripple](https://github.com/eduardoejp/clj-ripple): a library for embedding Ripple in Clojure.  Sweet!
-[[ripple_logo_roundedsquare.png|align=right|width=100px|height=94px]]
+[[https://github.com/joshsh/ripple/wiki/ripple_logo_roundedsquare.png|align=right|width=100px|height=94px]]
