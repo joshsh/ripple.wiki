@@ -1,4 +1,4 @@
-![Ripple logo|width=382px|height=100px](https://github.com/joshsh/ripple/wiki/graphics/ripple-logo-text-medium.png)
+![Ripple logo|width=420px|height=100px](https://github.com/joshsh/ripple/wiki/graphics/ripple-logo-text-medium.png)
 
 Welcome to the Ripple wiki!
 Ripple is a relational, stack-based dataflow language for exploring the Semantic Web and other multi-relational networks.
