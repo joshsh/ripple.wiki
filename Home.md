@@ -9,11 +9,11 @@ This implementation is written in Java and includes an interactive command-line 
 
 ## Contents
 
-* [[Running Ripple]]: getting the software, using the command-line interpreter, and embedding Ripple in Java programs
-* Ripple [[Commands]]: how to define programs and inspect the scripting environment
+* [Running Ripple](https://github.com/joshsh/ripple/wiki/Running-Ripple): getting the software, using the command-line interpreter, and embedding Ripple in Java programs
+* Ripple [Commands](https://github.com/joshsh/ripple/wiki/Commands): how to define programs and inspect the scripting environment
 * Miscellaneous
- * [[LinkedDataSail]]: Ripple's dynamic view of the Web of Data
- * [[Naming conventions]] for Ripple programs
+ * [LinkedDataSail](https://github.com/joshsh/ripple/wiki/LinkedDataSail): Ripple's dynamic view of the Web of Data
+ * [Naming conventions](https://github.com/joshsh/ripple/wiki/Naming-conventions) for Ripple programs
 * External links
  * [Functional programs as Linked Data](http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf) (the original paper on Ripple)
  * The [demo screencast](http://ripple.googlecode.com/svn/trunk/docs/screencast/index.html) from the [SFSW 2007 Scripting Challenge](http://www.semanticscripting.org/SFSW2007/)
