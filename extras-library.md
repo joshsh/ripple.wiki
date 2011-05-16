@@ -162,25 +162,29 @@ Examples:
 
   [1]  252
 
-2)  42 6 mul~.
+2)  42 6 mul inverse. .
 
   [1]  7
 
-3)  true false and.
+3)  42 6 mul~.
+
+  [1]  7
+
+4)  true false and.
 
   [1]  false
 
-4)  false and~.
+5)  false and~.
 
   [1]  true false
   [2]  false true
   [3]  false false
 
-5)  rdf:type rdfs:label.
+6)  rdf:type rdfs:label.
 
   [1]  "type"
 
-6)  "type" rdfs:label~.
+7)  "type" rdfs:label~.
 
   [1]  rdf:type
 ```
