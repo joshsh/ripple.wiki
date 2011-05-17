@@ -18,7 +18,6 @@ Ripple uses the following numeric datatypes, in order of preference:
 [xsd:float](http://www.w3.org/TR/xmlschema-2/#float),
 [xsd:double](http://www.w3.org/TR/xmlschema-2/#double), and
 [xsd:decimal](http://www.w3.org/TR/xmlschema-2/#decimal).
-
 When applying arguments of different datatypes in the same calculation,
 a Ripple implementation chooses the datatype with the higher preference as the datatype of any solutions.
 The other argument(s) to the primitive are cast to that datatype, then the calculation is performed using integer arithmetic if the datatype is xsd:integer or xsd:long,
