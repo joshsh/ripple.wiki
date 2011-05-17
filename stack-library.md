@@ -1,11 +1,80 @@
 The `stack:` library contains stack- and list-oriented primitives inherited from the [Joy](http://en.wikipedia.org/wiki/Joy_(programming_language) programming language,
 as well as application primitives, most of which are specific to Ripple.
 
-## Application of mappings
+## Application primitives
 
 ### apply
 
+This is a fundamental primitive in Ripple, being the simplest primitive which activates mapping semantics.
+It expects one argument at the top of the stack, which is interpreted as a program to be executed.
+Depending on the type of the argument, it is executed in different, conceptually equivalent ways:
+
+* if it is a list, it is dequoted (e.g. `(1 2 3)` becomes `1 2 3`)
+* if it is a primitive, it is applied to the rest of the stack according to the internal rules of the primitive
+* if it is a URI, it is treated as an RDF predicate, and solutions are derived from RDF statements
+* if it is a string, it is treated as a "key", and solutions are derived from key/value pairs
+
+Other, internal types have their own semantics, while some types have no defined semantics.
+
+This primitive pops its argument from the stack, then determines what type of mapping it represents, as in the list above.
+If it is has no other semantics, it becomes a null mapping (which simply produces no solutions).
+Using the well-defined **arity** of the mapping, Ripple reduces the remainder of the stack until there are a corresponding number of **inactive** items at the top of the stack.
+These are then popped from the stack and passed into the mapping as its arguments,
+and the resulting solutions are then produced.
+
+Note that the expression `apply.` or `apply op` has the same solution space as the expression `.` or `op`; the difference is that `apply` can be used as an inactive element in programs (i.e. delaying evaluation), whereas `op` forces evaluation wherever it appears.  The `apply` primitive may also be used to make an application step more obvious than an extra `.`.
+
+Examples:
+```java
+1)  (1 2 3) apply.
+
+  [1]  1 2 3
+
+2)  42 dup apply.
+
+  [1]  42 42
+
+3)  <http://identi.ca/user/114> foaf:knows apply.
+
+  [1]  <http://identi.ca/user/1>
+  [2]  <http://identi.ca/user/58>
+  [3]  <http://identi.ca/user/58>
+  [...]
+
+4)  <http://identi.ca/user/114> (foaf:name bio:olb) each. apply.
+
+  [1]  "Danny Ayers"
+  [2]  "semweb fan, works for  Talis"
+```
+
 ### ary
+
+This primitive forces evaluation of the stack to a given depth.
+Essentially, it applies an identity mapping with a given arity.
+For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
+It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
+However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
+This is the action of the `ary` primitive, which has no other effect on the stack.
+It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
+It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
+
+This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
+
+Examples:
+```java
+1)  -2 abs. 3 2 ary.
+
+  [1]  2 3
+
+2)  # Without the "ary", this would never terminate
+3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
+3)  
+4)  (1 2 3) :each.
+
+  [1]  3
+  [2]  2
+  [3]  1
+```
 
 ### dip
 
