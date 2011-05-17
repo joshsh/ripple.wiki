@@ -221,6 +221,26 @@ Examples:
   [1]  -42
 ```
 
+### pow
+
+This primitive raises a given number to a given power.
+It expects two arguments at the top of the stack: a multiplicand and the "power" **p**.
+It pops the arguments from the stack and pushes the value of the multiplicand to the power of p.
+
+The inverse of this primitive is the logarithm whose base is the multiplicand.
+It behaves like "roots and exponentials" primitives (see below) in that it always converts its arguments to floating-point values.
+
+Examples:
+```java
+1)  2 3 pow.
+
+  [1]  8
+
+2)  2 8 pow~.
+
+  [1]  3.0E0
+```
+
 ### sign
 
 This primitive is the signum function, which finds whether a number is negative, zero, or positive.
@@ -268,15 +288,105 @@ Examples:
 
 ## Roots and exponentials
 
+These primitive deal with real-valued multiplication.
+All of them use floating point arithmetic regardless of the type of their arguments (although in some cases, the inverse of a primitive may use integer arithmetic).
+
 ### cbrt
+
+This primitive finds the cubic root of a number.
+It expects a single, numeric argument at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes its cube root to the stack.
+Note that every number has exactly one cubic root.
+
+The inverse of this primitive is the (anonymous) cube function, which pops a number from the stack and pushes the third power of the number.
+
+Examples:
+```java
+1)  8 cbrt.
+
+  [1]  2.0E0
+
+2)  10 cbrt.
+
+  [1]  2.154434690031884E0
+
+3)  10 cbrt~.
+
+  [1]  1000
+```
 
 ### exp
 
+This primitive is the [exponential function](http://en.wikipedia.org/wiki/Exponential_function).
+It expects one, numeric argument at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, and pushes [Euler's constant](http://en.wikipedia.org/wiki/E_(mathematical_constant) to the power of that number.
+
+The inverse of `exp` is `log` (see below).
+
+Examples:
+```java
+1)  1 exp.
+
+  [1]  2.7182818284590455E0
+
+2)  0 exp.
+
+  [1]  1.0E0
+
+3)  -1 exp.
+
+  [1]  0.36787944117144233E0
+
+4)  2.718 exp~.
+
+  [1]  0.999896315728952E0
+```
+
 ### log
+
+This primitive finds the natural logarithm of a number.
+It expects a single, numeric argument at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, and pushes its natural logarithm.
+
+The inverse of `log` is `exp` (see above).
+
+Examples:
+```java
+1)  1 log.
+
+  [1]  0.0E0
+
+2)  10 log.
+
+  [1]  2.302585092994046E0
+
+3)  1 log~.
+
+  [1]  2.7182818284590455E0
+```
 
 ### log10
 
-### pow
+This primitive finds the base-10 logarithm of a number.
+It expects a single, numeric argument at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, and pushes its natural logarithm.
+
+The inverse of `log` pops a single, numeric argument from the stack and pushes the value of 10 to the power (as in `pow` above) of that number.
+
+Examples:
+```java
+1)  1 log10.
+
+  [1]  0.0E0
+
+2)  10 log10.
+
+  [1]  1.0E0
+
+3)  3 log10~.
+
+  [1]  1000
+```
 
 ### sqrt
 
