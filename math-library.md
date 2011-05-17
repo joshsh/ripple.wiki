@@ -1,4 +1,8 @@
 The `math:` library contains primitives for basic arithmetic, trigonometry, random numbers, and so on.
+Most of these primitives are based on common functions available in general-purpose math libraries, which can simply be wrapped by a Ripple implementation.
+However, Ripple imposes a few conditions on datatypes and semantics, and does not constrain results to single solutions.
+For example, division by zero simply results in no solutions (rather than an error), while the square root of a (positive) number has two solutions.
+In other cases, only the [principal value](http://en.wikipedia.org/wiki/Principal_value) of a multiple-valued function is produced (e.g. in the case of the inverse trigonometric functions, which may have infinitely many solutions).
 
 ## Arithmetic and basic math
 
@@ -81,7 +85,7 @@ Examples:
 This primitive finds the quotient of one number divided by another.
 It expects two, numeric arguments at the top of the stack: the dividend and the divisor.
 It pops the operands from the stack and pushes their quotient.
-If the divisor is equal to zero, no result is produced.
+If the divisor is equal to zero, no solution is produced.
 
 The inverse of `div` is `mul` (see below).
 
@@ -413,24 +417,209 @@ Examples:
 
 ## Trigonometry
 
+These primitives deal with [trigonometric](http://en.wikipedia.org/wiki/Trigonometric_function) and [hyperbolic](http://en.wikipedia.org/wiki/Hyperbolic_function) functions.
+All of these primitives cast their arguments to floating-point values, and produce only floating-point values in solutions.
+
 ### acos
+
+This primitive finds the principal arccosine of a number.
+It expects a single, numeric value at the top of the stack which lies in the interval \[-1, 1\].
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the principal arccosine of the argument.
+
+The inverse of `acos` is `cos` (see below).
+
+Example:
+```java
+1)  1 acos.
+
+  [1]  0.0E0
+
+2)  0 acos.
+
+  [1]  1.5707963267948966E0
+
+3)  -1 acos.
+
+  [1]  3.141592653589793E0
+```
 
 ### asin
 
+This primitive finds the principal arcsine of a number.
+It expects a single, numeric value at the top of the stack which lies in the interval \[-1, 1\].
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the principal arcsine of the argument.
+
+The inverse of `asin` is `sin` (see below).
+
+Example:
+```java
+1)  0 asin.
+
+  [1]  0.0E0
+
+2)  -1 asin.
+
+  [1]  -1.5707963267948966E0
+
+3)  2 sqrt. 2 div. asin. 4 mul.
+
+  [1]  3.1415926535897936E0
+  [2]  -3.1415926535897936E0
+```
+
 ### atan
+
+This primitive finds the principal arctangent of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the principal arctangent of the argument.
+
+The inverse of `atan` is `tan` (see below).
+
+Example:
+```java
+1)  0 atan.
+
+  [1]  0.0E0
+
+2)  -1 atan. 4 mul.
+
+  [1]  -3.141592653589793E0
+```
 
 ### cos
 
+This primitive finds the cosine of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the cosine of the argument.
+
+The inverse of `cos` is `acos` (see above).
+
+Example:
+```java
+1)  0 cos.
+
+  [1]  1.0E0
+
+2)  3.141592653589793 cos.
+
+  [1]  -1.0E0
+
+3)  2 sqrt. 2 div. cos~. 4 mul.
+
+  [1]  3.141592653589793E0
+  [2]  9.42477796076938E0
+```
+
 ### cosh
+
+This primitive finds the hyperbolic cosine of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the hyperbolic cosine of the argument.
+
+This primitive is not required to have a non-trivial inverse.  However, if one is defined, it should implement the inverse hyperbolic cosine function, producing at least the principal value of the function as a solution for any given argument.
+
+Example:
+```java
+1)  0 cosh.
+
+  [1]  1.0E0
+
+2)  -1 cosh.
+
+  [1]  1.543080634815244E0
+```
 
 ### sin
 
+This primitive finds the sine of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the sine of the argument.
+
+The inverse of `sin` is `asin` (see above).
+
+Example:
+```java
+1)  0 sin.
+
+  [1]  0.0E0
+
+2)  1.5707963267948966 sin.
+
+  [1]  1.0E0
+```
+
 ### sinh
+
+This primitive finds the hyperbolic sine of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the hyperbolic sine of the argument.
+
+This primitive is not required to have a non-trivial inverse.  However, if one is defined, it should implement the inverse hyperbolic sine function.
+
+Example:
+```java
+1)  0 sinh.
+
+  [1]  0.0E0
+
+2)  -1 sinh.
+
+  [1]  -1.1752011936438014E0
+```
 
 ### tan
 
+This primitive finds the tangent of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the tangent of the argument.
+
+The inverse of `tan` is `atan` (see above).
+
+Example:
+```java
+1)  0 tan.
+
+  [1]  0.0E0
+
+2)  3.141592653589793 4 div. tan.
+
+  [1]  0.9999999999999999E0
+
+3)  1 tan~.
+
+  [1]  0.7853981633974483E0
+```
+
 ### tanh
+
+This primitive finds the hyperbolic tangent of a number.
+It expects a single, numeric value at the top of the stack.
+It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes the hyperbolic tangent of the argument.
+
+This primitive is not required to have a non-trivial inverse.  However, if one is defined, it should implement the inverse hyperbolic tangent function.
+
+Example:
+```java
+1)  0 tanh.
+
+  [1]  0.0E0
+
+2)  -1 tanh.
+
+  [1]  -0.7615941559557649E0
+```
 
 ## Random numbers
 
+Although not a mathematical function, the random number generator produces numeric solutions which can be used in connection with other mathematical primitives.
+
 ### random
+
+This primitive takes any stack and pushes a floating-point, pseudo-random number between 0 (inclusive) and 1 (exclusive).
+
+Example:
+```java
+1)  random.
+
+  [1]  0.12293217600977935E0
+```
