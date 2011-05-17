@@ -6,13 +6,23 @@ In other cases, only the [principal value](http://en.wikipedia.org/wiki/Principa
 
 ## Arithmetic and basic math
 
-There are two forms of arithmetic in Ripple: integer arithmetic and real-valued arithmetic.
+There are two forms of arithmetic in Ripple: integer arithmetic and floating-point arithmetic.
 The same primitives are used for each.
-For example, the expression `10 3 div.` evaluates to `3` using integer arithmetic (as the operands `10` and `3` are both [xsd:integer](http://www.w3.org/TR/xmlschema-2/#integer) values),
-while the mathematically equivalent `10 3e0 div.` evaluates to `3.3333333333333335E0` or similar, depending on the machine,
-because `3e0` has the [xsd:double](http://www.w3.org/TR/xmlschema-2/#double) datatype.
+For example, the expression `10 3 div.` evaluates to `3` using integer arithmetic (as the operands `10` and `3` are both integer values),
+while the mathematically equivalent `10 3e0 div.` evaluates to `3.3333333333333335E0` or similar, depending on the environment,
+using floating-point arithmetic because `3e0` is a double-precision value.
 
-...the rule is...
+Ripple uses the following numeric datatypes, in order of preference:
+[xsd:integer](http://www.w3.org/TR/xmlschema-2/#integer),
+[xsd:long](http://www.w3.org/TR/xmlschema-2/#long),
+[xsd:float](http://www.w3.org/TR/xmlschema-2/#float),
+[xsd:double](http://www.w3.org/TR/xmlschema-2/#double), and
+[xsd:decimal](http://www.w3.org/TR/xmlschema-2/#decimal).
+
+When applying arguments of different datatypes in the same calculation,
+a Ripple implementation chooses the datatype with the higher preference as the datatype of any solutions.
+The other argument(s) to the primitive are cast to that datatype, then the calculation is performed using integer arithmetic if the datatype is xsd:integer or xsd:long,
+or floating-point arithmetic if the datatype is xsd:float, xsd:double, or xsd:decimal.
 
 ### abs
 
