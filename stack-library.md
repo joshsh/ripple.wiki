@@ -25,7 +25,7 @@ as well as application primitives, most of which are specific to Ripple.
 
 ### times-apply
 
-## Stack and list operations
+## List operations
 
 Most of the stack and list primitives in Ripple are borrowed from Joy, although their semantics in some cases has been extended to fit Ripple's multiple-valued style of evaluation.
 Since lists are equivalent to programs in Ripple, any "list" argument to one of these primitives may just as well be any program (even an atomic program such as another primitive).
@@ -103,36 +103,6 @@ Examples:
   [1]  ()
 ```
 
-### dup
-
-This primitive duplicates an item.
-It expects one argument at the top of the stack.
-It pops the argument from the stack, then pushes two references to the object onto the stack.
-
-Examples:
-```java
-1)  "foo" dup.
-
-  [1]  "foo" "foo"
-
-2)  10 dup. mul.
-
-  [1]  100
-```
-
-### dupd
-
-This primitive duplicates an item immediately below the topmost item on the stack.
-It expects two arguments at the top of the stack: the item to be duplicated, and any other item.
-It pops both arguments from the stack, then pushes two references to the item of interest, then pushes the other item.
-
-Example:
-```java
-1)  1 2 dupd.
-
-  [1]  1 1 2
-```
-
 ### empty
 
 This primitive checks whether a list is empty.
@@ -165,20 +135,6 @@ Examples:
 2)  (1 2 3) 4 has.
 
   [1]  false
-```
-
-### id
-
-This primitive is the identity mapping, transmitting a stack unaltered.
-It takes any stack and produces the same stack as a solution.
-
-This primitive is its own inverse.
-
-Example:
-```java
-1)  1 2 3 id.
-
-  [1]  1 2 3
 ```
 
 ### in
@@ -235,6 +191,111 @@ Examples:
 1)  3 ("a" "b" "c" "d") of.
 
   [1]  "c"
+```
+
+### size
+
+This primitive finds the size, or length of a list.
+It expects a single argument on top of the stack: a list.
+It pops the list from the stack, then pushes the size of the list.
+
+Example:
+```java
+1)  (1 2 3) size.
+
+  [1]  3
+
+2)  () size.
+
+  [1]  0
+
+3)  rdf:nil size.
+
+  [1]  0
+```
+
+### take
+
+This primitive takes and retains the first n items in a list.
+It is complementary to `drop` (see above).
+It expects two arguments at the top of the stack: a list and a number **n**.
+It pops the arguments from the stack, then finds the first n elements in the list, pushing the resulting list to the stack.
+
+Example:
+```java
+1)  ("a" "b" "c" "d") 3 take.
+
+  [1]  ("a" "b" "c")
+
+2)  (1 2 3) dup. 2 take. swap. 2 drop. cat.
+
+  [1]  (1 2 3)
+```
+
+### uncons
+
+This item separates a list from its first item.
+It is complementary to `cons` (see above).
+It expects a single argument at the top of the stack: a list.
+It pops the list from the stack, removes the first item from the list and pushes it to the stack, then pushes the remainder of the list.
+
+Example:
+```java
+1)  (1 2 3) uncons.
+
+  [1]  1 (2 3)
+
+2)  (1 2 3) uncons. cons.
+
+  [1]  (1 2 3)
+```
+
+## Stack shufflers
+
+These primitives permute the order of items on the stack, and/or remove items from the stack.
+
+### dup
+
+This primitive duplicates an item.
+It expects one argument at the top of the stack.
+It pops the argument from the stack, then pushes two references to the object onto the stack.
+
+Examples:
+```java
+1)  "foo" dup.
+
+  [1]  "foo" "foo"
+
+2)  10 dup. mul.
+
+  [1]  100
+```
+
+### dupd
+
+This primitive duplicates an item immediately below the topmost item on the stack.
+It expects two arguments at the top of the stack: the item to be duplicated, and any other item.
+It pops both arguments from the stack, then pushes two references to the item of interest, then pushes the other item.
+
+Example:
+```java
+1)  1 2 dupd.
+
+  [1]  1 1 2
+```
+
+### id
+
+This primitive is the identity mapping, transmitting a stack unaltered.
+It takes any stack and produces the same stack as a solution.
+
+This primitive is its own inverse.
+
+Example:
+```java
+1)  1 2 3 id.
+
+  [1]  1 2 3
 ```
 
 ### pop
@@ -339,27 +400,6 @@ Example:
   [1]  3 2 1 4
 ```
 
-### size
-
-This primitive finds the size, or length of a list.
-It expects a single argument on top of the stack: a list.
-It pops the list from the stack, then pushes the size of the list.
-
-Example:
-```java
-1)  (1 2 3) size.
-
-  [1]  3
-
-2)  () size.
-
-  [1]  0
-
-3)  rdf:nil size.
-
-  [1]  0
-```
-
 ### swap
 
 This item swaps the two items at the top of a stack.
@@ -386,6 +426,10 @@ Example:
   [1]  "b" "a" "c"
 ```
 
+## Mixed list/stack operations
+
+These are convenience primitives.
+
 ### swons
 
 This primitive has the effect of a `swap` operation followed by a `cons` operation.
@@ -395,42 +439,6 @@ Example:
 1)  (1 2 3) 42 swons.
 
   [1]  (42 1 2 3)
-```
-
-### take
-
-This primitive takes and retains the first n items in a list.
-It is complementary to `drop` (see above).
-It expects two arguments at the top of the stack: a list and a number **n**.
-It pops the arguments from the stack, then finds the first n elements in the list, pushing the resulting list to the stack.
-
-Example:
-```java
-1)  ("a" "b" "c" "d") 3 take.
-
-  [1]  ("a" "b" "c")
-
-2)  (1 2 3) dup. 2 take. swap. 2 drop. cat.
-
-  [1]  (1 2 3)
-```
-
-### uncons
-
-This item separates a list from its first item.
-It is complementary to `cons` (see above).
-It expects a single argument at the top of the stack: a list.
-It pops the list from the stack, removes the first item from the list and pushes it to the stack, then pushes the remainder of the list.
-
-Example:
-```java
-1)  (1 2 3) uncons.
-
-  [1]  1 (2 3)
-
-2)  (1 2 3) uncons. cons.
-
-  [1]  (1 2 3)
 ```
 
 ### unswons
