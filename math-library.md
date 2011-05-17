@@ -293,10 +293,10 @@ All of them use floating point arithmetic regardless of the type of their argume
 
 ### cbrt
 
-This primitive finds the cubic root of a number.
+This primitive finds the real cube root of a number.
+The semantics of `cbrt` are such that every number has exactly one cube root.
 It expects a single, numeric argument at the top of the stack.
 It pops the argument from the stack, converts it to a floating-point value if necessary, then pushes its cube root to the stack.
-Note that every number has exactly one cubic root.
 
 The inverse of this primitive is the (anonymous) cube function, which pops a number from the stack and pushes the third power of the number.
 
@@ -389,6 +389,27 @@ Examples:
 ```
 
 ### sqrt
+
+This primitive finds the real square root(s) of a number.
+The semantics of `sqrt` are such that every positive number has two square roots, the number 0 has one square root, and negative numbers have no square roots.
+It expects a single, numeric argument at the top of the stack.
+It pops the argument from the stack and, for each square root, pushes the square root to the stack.
+
+The inverse of this primitive is the (anonymous) square function, which pops one argument from the stack and pushes the result of multiplying that number with itself.
+
+Examples:
+```java
+1)  2 sqrt.
+
+  [1]  1.4142135623730951E0
+  [2]  -1.4142135623730951E0
+
+2)  -2 sqrt.
+
+3)  2 sqrt~.
+
+  [1]  4
+```
 
 ## Trigonometry
 
