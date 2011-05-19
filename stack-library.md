@@ -3,8 +3,8 @@ as well as primitives dealing with the application of mappings.
 
 ## Application primitives
 
-Some of these primitives (i.e. `dip`, `dipd`, `fold`, and `map`) are inherited from Joy, and adapted to Ripples multiple-valued domain.
-The `apply` primitive is roughly equivalent to Joy's `i`, while the remaining primitives support POSIX-style regular expressions.
+Some of these primitives (i.e. `dip`, `dipd`, `fold`, and `map`) are inherited from Joy, having been adapted to Ripple semantics.
+The `apply` primitive is roughly equivalent to Joy's `i` combinator, while the remaining primitives support POSIX-style regular expressions.
 
 ### apply
 
