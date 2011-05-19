@@ -1,5 +1,12 @@
-The `string:` library contains primitives for string manipulation.
-Most of them are inherited from Java.
+The `string:` library contains primitives for string manipulation, most of which are inherited from Java.
+
+In Ripple, strings are RDF literals which may be either typed or untyped.
+For example, `"foo"` represents a plain literal, while `"foo"^^xsd:string` represents a string-typed literal.
+Both string-typed and plain literals are consumed and produced by `string:` primitives.
+As arguments, string-typed and plain literals are interchangeable.
+However, values produced by `string:` primitives obey the following rule:
+if **all** of the string arguments to the primitive are plain literals, then the produced value is also a plain literal.
+If **any** arguments are string-typed literals, then the produced value is also a string-typed literal.
 
 ## Custom primitives
 
@@ -7,15 +14,47 @@ There are a few string primitives in Ripple which are **not** directly based on 
 
 ### md5
 
+This primitive finds the [MD5 hash](http://en.wikipedia.org/wiki/MD5) of a string.
+
+Example:
+```java
+1)  "a very long string" md5.
+
+  [1]  "6009a2eec5261aaafae1b20245fc4d65"
+```
+
 ### percent-decoded
+
+This primitive converts a (per [RFC 3986](http://www.ietf.org/rfc/rfc3986.txt)) percent-encoded string to an unencoded string using the UTF-8 character set.
+
+Example:
+```java
+1)  "the%20Answer" percent-decoded.
+
+  [1]  "the Answer"
+```
 
 ### percent-encoded
 
+This primitive percent-encodes a string per [RFC 3986](http://www.ietf.org/rfc/rfc3986.txt) using the UTF-8 character set.
+
+Example:
+```java
+1)  "http://example.org/searchFor?query=" "the answer" percent-encoded. concat.
+
+  [1]  "http://example.org/searchFor?query=the%20answer"
+```
+
 ### sha1
 
-### url-decoded
+This primitive finds the [SHA-1 hash](http://en.wikipedia.org/wiki/SHA-1) of a string.
 
-### url-encoded 
+Example:
+```java
+1)  <mailto:josh@fortytwo.net> to-string. sha1.
+
+  [1]  "1f62decdebec6594187ed1fa02355d9db33184fa"^^xsd:string
+```
 
 ## Java String primitives
 
