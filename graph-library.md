@@ -150,7 +150,7 @@ Examples:
   [6299]  {s:dcterms:LocationPeriodOrJurisdiction, p:rdfs:comment, o:"A location, period of time, or jurisdiction."@en-us 0
   [...]
 
-2)  "select ?s ?p ?o where { ?s ?p ?o}" sparql. "p". distinct. 0 2 ary.
+2)  "select ?s ?p ?o where { ?s ?p ?o}" sparql. "p". distinct.
 
   [1]  <http://fortytwo.net/2008/01/webclosure#memo>
   [2]  rdf:type
