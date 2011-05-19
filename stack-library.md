@@ -5,7 +5,8 @@ as well as application primitives, most of which are specific to Ripple.
 
 ### apply
 
-This is a fundamental primitive in Ripple, being the simplest primitive which activates mapping semantics.
+This is the simplest primitive which applies mapping semantics.
+All of the other primitives in this section, apart from `ary`, are variations on `apply`.
 It expects one argument at the top of the stack, which is interpreted as a program to be executed.
 Depending on the type of the argument, it is executed in different, conceptually equivalent ways:
 
@@ -78,21 +79,230 @@ Examples:
 
 ### dip
 
+This primitive is inherited from Joy, and applies the mapping **immediately below** the topmost item on the stack.
+It expects two arguments on the top of the stack.
+It pops the arguments from the stack, retains the first argument (the second-to-topmost item on the stack) and applies the mapping associated with the second argument to the rest of the stack.
+It then pushes the first argument onto each solution.
+
+This primitive is often used in combination with `ary` (see above), in order to force the application of the mapping, which would otherwise not be applied for an end solution as it's not at the top of the stack.
+
+Examples:
+```java
+1)   1 2 dup dip.
+
+  [1]  1 dup. 2
+
+2)   1 2 dup dip. 2 ary.
+
+  [1]  1 1 2
+```
+
 ### dipd
+
+This primitive behaves identically to `dip` (see above), except that it expects **three** arguments (of which the mapping to be applied is the top-most) and places the mapping **two** levels deep into the stack.
+
+Examples:
+```java
+1)  1 2 3 dup dip.
+
+  [1]  1 2 dup. 3
+
+2)  1 2 3 dup dip. 2 ary.
+
+  [1]  1 2 2 3
+```
 
 ### fold
 
+This primitive aggregates a list by applying a mapping sequentially to the items in the list.
+For example, it can be used to find the sum of the numbers in a list, or to execute a domain-specific program in sequence.
+It expects three arguments at the top of the stack: the list to fold, an initial value which serves as a "starting point" for the fold, and a mapping which generally consumes two arguments and produces one item at the top of the stack.
+It pops the arguments from the stack, then pushes the initial value and the first element in the list back to the stack.
+For each item in the list, it pushes the item to the stack, then applies the mapping.
+Each time the mapping is applied, it leaves a new item at the top of the stack, which serves as the initial value for the next application of the mapping.
+
+Examples:
+```java
+1)  (1 2 3) 0 add fold.
+
+  [1]  6
+
+2)  (1 2 3) 100 add fold.
+
+  [1]  106
+
+3)  () 42 add fold.
+
+  [1]  42
+
+4)  @list l invert:  l () swons fold.
+5)  (1 2 3) :invert.
+
+  [1]  (3 2 1)
+
+6)  @list v mappings preserve-path:  mappings v (dupd. apply.) fold.
+7)  <http://identi.ca/user/114> (foaf:knows foaf:name) :preserve-path. distinct.          
+
+  [1]  <http://identi.ca/user/114> <http://identi.ca/user/58> "kael"
+  [2]  <http://identi.ca/user/114> <http://identi.ca/user/1> "Evan Prodromou"
+  [3]  <http://identi.ca/user/114> <http://identi.ca/user/226> "Dan Brickley"
+  [...]
+```
+
 ### map
+
+This primitive applies a mapping to a list in an entry-wise fashion, producing a new list.
+It expects two arguments at the top of the stack: a list and a mapping.
+It pops the arguments from the stack, then pushes a new list which constructed by applying the mapping in turn to each item in the original list.
+
+Examples:
+```java
+1)  (1 2 3) neg map.
+
+  [1]  (-1 -2 -3)
+
+2)  (0 1 2) sqrt map.
+
+  [1]  (0.0E0 1.0E0 1.4142135623730951E0)
+  [2]  (0.0E0 -1.0E0 1.4142135623730951E0)
+  [3]  (0.0E0 1.0E0 -1.4142135623730951E0)
+  [4]  (0.0E0 -1.0E0 -1.4142135623730951E0)
+```
 
 ### option-apply
 
+This primitive applies a mapping "zero or one" times.
+It is used in connection with the `?` construct in Ripple's regular expression syntax.
+It expects one argument on the top of the stack: a mapping.
+It pops the mapping from the stack and pushes a wrapper for the mapping which has the following behavior.
+When applied, the wrapper produces the remaining stack as a solution.
+In parallel, it applies the mapping and produces any solutions.
+
+Examples:
+```java
+1)  1 (10 add.) option-apply. apply.
+
+  [1]  1
+  [2]  11
+
+2)  1 (10 add.)?               
+
+  [1]  1
+  [2]  11
+
+3)  <http://identi.ca/user/114> foaf:name.            
+
+  [1]  "Danny Ayers"
+
+4)  <http://identi.ca/user/114> foaf:knows? foaf:name.
+
+  [1]  "Danny Ayers"
+  [2]  "Jim Hughes"
+  [3]  "Evan Prodromou"
+  [4]  "Brian Manley"
+```
+
 ### plus-apply
+
+This primitive applies a mapping "one or more" times.
+It is used in connection with the `+` construct in Ripple's regular expression syntax.
+It expects one argument on the top of the stack: a mapping.
+It pops the mapping from the stack and pushes a wrapper for the mapping which, when applied, generates intermediate solutions as follows.
+The original stack is considered to be an intermediate solution of order 0.
+When the mapping is applied to intermediate solutions of order 0, the resulting intermediate solutions are of order 1, and so on.
+The `plus-apply` wrapper produces intermediate solutions of order 1 and higher as end solutions.
+
+Examples:
+```java
+1)  (1 2 3) rdf:rest plus-apply. apply.  rdf:first.
+
+  [1]  2
+  [2]  3
+
+2)  (1 2 3) rdf:rest+ rdf:first.              
+
+  [1]  2
+  [2]  3
+
+3)  <http://identi.ca/user/114> foaf:knows+
+
+  [1]  <http://identi.ca/user/1>
+  [3]  <http://identi.ca/user/58>
+  [4]  <http://identi.ca/user/226>
+```
 
 ### range-apply
 
+This primitive applies a mapping "from n to m" times.
+It is used in connection with the `{n, m}` construct in Ripple's regular expression syntax.
+It expects three argument on the top of the stack: a mapping, a "min" value **n**, and a "max" value **m**, where m >= n.
+It pops the arguments from the stack and pushes a wrapper for the mapping which, when applied, generates intermediate solutions as follows.
+The original stack is considered to be an intermediate solution of order 0.
+When the mapping is applied to intermediate solutions of order 0, the resulting intermediate solutions are of order 1, and so on.
+The `range-apply` wrapper produces intermediate solutions of order n through m (inclusive) as end solutions.
+
+Examples:
+```java
+1)  (1 2 3 4 5) rdf:rest 1 3 range-apply. apply.
+
+  [1]  (2 3 4 5)
+  [2]  (3 4 5)
+  [3]  (4 5)
+
+2)  (1 2 3 4 5) rdf:rest{1, 3}             
+
+  [1]  (2 3 4 5)
+  [2]  (3 4 5)
+  [3]  (4 5)
+```
+
 ### star-apply
 
+This primitive applies a mapping "zero or more" times.
+It is used in connection with the `*` construct in Ripple's regular expression syntax.
+It expects one argument on the top of the stack: a mapping.
+It pops the mapping from the stack and pushes a wrapper for the mapping which, when applied, generates intermediate solutions as follows.
+The original stack is considered to be an intermediate solution of order 0.
+When the mapping is applied to intermediate solutions of order 0, the resulting intermediate solutions are of order 1, and so on.
+The `star-apply` wrapper produces intermediate solutions of order 0 and higher (i.e. all intermediate solutions of any order) as end solutions.
+
+Examples:
+```java
+1)  (1 2 3) rdf:rest star-apply. apply.
+
+  [1]  (1 2 3)
+  [2]  (2 3)
+  [3]  (3)
+  [4]  ()
+
+2)  (1 2 3) rdf:rest*             
+
+  [1]  (1 2 3)
+  [2]  (2 3)
+  [3]  (3)
+  [4]  ()
+```
+
 ### times-apply
+
+This primitive applies a mapping "n" times.
+It is used in connection with the `{n}` construct in Ripple's regular expression syntax.
+It expects two argument on the top of the stack: a mapping and a value **n**.
+It pops the arguments from the stack and pushes a wrapper for the mapping which, when applied, generates intermediate solutions as follows.
+The original stack is considered to be an intermediate solution of order 0.
+When the mapping is applied to intermediate solutions of order 0, the resulting intermediate solutions are of order 1, and so on.
+The `times-apply` wrapper produces intermediate solutions of order n as end solutions.
+
+Examples:
+```java
+1)  (1 2 3 4 5) rdf:rest 3 times-apply. apply. 
+
+  [1]  (4 5)
+
+2)  (1 2 3 4 5) rdf:rest{3}                   
+
+  [1]  (4 5)
+```
 
 ## List operations
 
