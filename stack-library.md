@@ -1,7 +1,10 @@
 The `stack:` library contains stack- and list-oriented primitives inherited from the [Joy](http://en.wikipedia.org/wiki/Joy_(programming_language) programming language,
-as well as application primitives, most of which are specific to Ripple.
+as well as primitives dealing with the application of mappings.
 
 ## Application primitives
+
+Some of these primitives (i.e. `dip`, `dipd`, `fold`, and `map`) are inherited from Joy, and adapted to Ripples multiple-valued domain.
+The `apply` primitive is roughly equivalent to Joy's `i`, while the remaining primitives support POSIX-style regular expressions.
 
 ### apply
 
@@ -10,7 +13,7 @@ All of the other primitives in this section, apart from `ary`, are variations on
 It expects one argument at the top of the stack, which is interpreted as a program to be executed.
 Depending on the type of the argument, it is executed in different, conceptually equivalent ways:
 
-* if it is a list, it is dequoted (e.g. `(1 2 3)` becomes `1 2 3`)
+* if it is a list, it is dequoted.  E.g. `(1 2 3)` becomes `1 2 3`.
 * if it is a primitive, it is applied to the rest of the stack according to the internal rules of the primitive
 * if it is a URI, it is treated as an RDF predicate, and solutions are derived from RDF statements
 * if it is a string, it is treated as a "key", and solutions are derived from key/value pairs
