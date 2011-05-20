@@ -134,7 +134,7 @@ The script engine may either return a null value, in which case no solution is p
 The semantics of the script engine (i.e. the way in which it maps scripts to native values) is unspecified; each script engine behaves differently.
 
 Since no script engines are registered by default in the Ripple distribution, this primitive normally has no effect.
-However, for an example of the use of `script` in connection with the Blueprints extension, see the [[blueprints library]].
+However, for an example of the use of `script` in connection with Blueprints graphs, see the [[blueprints library]].
 
 ### system
 
