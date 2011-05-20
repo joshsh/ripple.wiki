@@ -263,6 +263,8 @@ This primitive finds the language tag of an RDF [plain literal](http://www.w3.or
 It expects a single argument at the top of the stack, which must be a language-tagged plain literal (otherwise, no solution will be produced).
 It pops the literal from the stack, then pushes the language tag onto the stack.
 
+This primitive is identified by the URI `http://www.w3.org/XML/1998/namespace#lang`.
+
 Example:
 ```java
 1)  "forty-two"@en lang.
@@ -385,6 +387,8 @@ This primitive finds the datatype of an RDF literal.
 It expects one argument at the top of the stack, which must be a literal.
 It pops the literal from the stack, then pushes its datatype (if any) to the stack.
 If the argument is not a literal or does not have a datatype, no solution is produced.
+
+This primitive is identified by the URI `http://www.w3.org/2001/XMLSchema#type`.
 
 Examples:
 ```java
