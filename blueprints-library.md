@@ -1,4 +1,4 @@
-The `blueprints:` library is an add-on for interfacing with [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) and its [Property Graph](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) model.
+The `blueprints:` library is an extension for interfacing with [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) and its [Property Graph](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) model.
 
 Note that the [Gremlin](https://github.com/tinkerpop/gremlin/wiki) language was heavily influenced by Ripple and was built especially for Property Graphs.
 Gremlin is tightly coupled with the Java environment and makes it easy to manipulate and traverse graphs at the command line.
