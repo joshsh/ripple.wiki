@@ -140,14 +140,14 @@ Values for specific variables can then be accessed using **key predicates**, as 
 
 Examples:
 ```java
-1) "select ?s ?p ?o where { ?s ?p ?o}" sparql.
+1) "select ?s ?p ?o where { ?s ?p ?o }" sparql.
 
   [...]
-  [6295]  {s:dcterms:Location, p:rdf:type, o:rdfs:Class 0
-  [6296]  {s:dcterms:Location, p:dcterms:hasVersion, o:<http://dublincore.org/usage/terms/history/#Location-001> 0
-  [6297]  {s:dcterms:Location, p:rdfs:subClassOf, o:dcterms:LocationPeriodOrJurisdiction 0
-  [6298]  {s:dcterms:LocationPeriodOrJurisdiction, p:rdfs:label, o:"Location, Period, or Jurisdiction"@en-us 0
-  [6299]  {s:dcterms:LocationPeriodOrJurisdiction, p:rdfs:comment, o:"A location, period of time, or jurisdiction."@en-us 0
+  [6295]  {s:dcterms:Location, p:rdf:type, o:rdfs:Class
+  [6296]  {s:dcterms:Location, p:dcterms:hasVersion, o:<http://dublincore.org/usage/terms/history/#Location-001>
+  [6297]  {s:dcterms:Location, p:rdfs:subClassOf, o:dcterms:LocationPeriodOrJurisdiction
+  [6298]  {s:dcterms:LocationPeriodOrJurisdiction, p:rdfs:label, o:"Location, Period, or Jurisdiction"@en-us
+  [6299]  {s:dcterms:LocationPeriodOrJurisdiction, p:rdfs:comment, o:"A location, period of time, or jurisdiction."@en-us
   [...]
 
 2)  "select ?s ?p ?o where { ?s ?p ?o}" sparql. "p". distinct.
