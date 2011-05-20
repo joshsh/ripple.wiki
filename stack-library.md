@@ -566,20 +566,6 @@ Example:
   [1]  1 1 2
 ```
 
-### id
-
-This primitive is the identity mapping, transmitting a stack unaltered.
-It takes any stack and produces the same stack as a solution.
-
-This primitive is its own inverse.
-
-Example:
-```java
-1)  1 2 3 id.
-
-  [1]  1 2 3
-```
-
 ### pop
 
 This primitive pops the topmost item from the stack and yields the remaining stack as a solution.
@@ -680,6 +666,20 @@ Example:
 1)  1 2 3 4 rotated.
 
   [1]  3 2 1 4
+```
+
+### id
+
+This primitive is the identity mapping, transmitting a stack unaltered.
+It takes any stack and produces the same stack as a solution.
+
+This primitive is its own inverse.
+
+Example:
+```java
+1)  1 2 3 self.
+
+  [1]  1 2 3
 ```
 
 ### swap
