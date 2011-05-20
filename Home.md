@@ -28,7 +28,7 @@ This implementation is written in Java and includes an interactive command-line 
         * [stack library](https://github.com/joshsh/ripple/wiki/stack-library): basic application primitives, stack-shuffling primitives inherited from [Joy](http://en.wikipedia.org/wiki/Joy_(programming_language)
         * [stream library](https://github.com/joshsh/ripple/wiki/stream-library): stream splitting and intersection, filters for deduplication and pruning
         * [string library](https://github.com/joshsh/ripple/wiki/string-library): string manipulation primitives inherited from Java
-    * Add-ons
+    * Extensions
         * [media library](https://github.com/joshsh/ripple/wiki/media-library): primitives for playing audio, showing images, and speaking text
         * [blueprints library](https://github.com/joshsh/ripple/wiki/blueprints-library): support for Blueprints and the [Property Graph](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) data model
 * Miscellaneous
