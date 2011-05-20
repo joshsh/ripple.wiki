@@ -479,8 +479,8 @@ Note: the action of this primitive alters the scripting environment. Its use in 
 
 ### new 
 
-This primitive creates a new, unique blank node.
-It takes no arguments, and pushes a randomized, newly-minted blank node to its input stack.
+This primitive creates a new, unique blank node or a domain-neutral, randomized URI (the two are considered equivalent for Ripple's purposes).
+It takes no arguments, and pushes a randomized, newly-minted blank node or URI to its input stack.
 
 Example:
 ```java
