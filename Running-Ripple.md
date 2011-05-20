@@ -30,30 +30,24 @@ mvn clean install
 To import Ripple into another (Java- and Maven-based) project, add the following to your Maven POM:
 
 ```
-    <repositories>
-        ...
         <repository>
             <id>fortytwo</id>
             <name>fortytwo.net Maven repository</name>
             <url>http://fortytwo.net/maven2</url>
         </repository>
-        ...
-    </repositories>
 
-    <dependencies>
         ...
+
         <dependency>
             <groupId>net.fortytwo.ripple</groupId>
-            <artifactId>ripple-blueprints</artifactId>
+            <artifactId>ripple-demo</artifactId>
             <version>0.7-SNAPSHOT</version>
         </dependency>
-        ...
-    </dependencies>
 ```
 
 Notes:
 
-1. this imports the `ripple-blueprints` module, which in turn depends on most of the other Ripple modules, including [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) support, [[LinkedDataSail]], and the Ripple command line.  If you don't need *everything*, you can substitute the artifactId with the name of another module such as `ripple-demo` (LinkedDataSail and the command line only), `ripple-sesame` (RDF-based model and query engine, but no command line and no Linked Data), or even `ripple-core` (Ripple core primitives, support for pipes and filters).  
+1. this imports the `ripple-demo` module, which in turn depends on most of the other Ripple modules, including [[LinkedDataSail]] and the Ripple command line.  If you don't need *everything*, you can substitute the artifactId with the name of another module such as `ripple-sesame` (RDF-based model and query engine, but no command line and no Linked Data), or even `ripple-core` (Ripple core primitives, support for pipes and filters). For Blueprints support, import `ripple-blueprints`.
 2. this imports the latest snapshot build of Ripple.  If you're not feeling so adventurous, you can use the latest stable version (see the [downloads](https://github.com/joshsh/ripple/archives/master) section or browse the [Maven repository](http://fortytwo.net/maven2/net/fortytwo/ripple)) instead.
 
 ## The Ripple command line
