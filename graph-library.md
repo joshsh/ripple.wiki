@@ -178,6 +178,10 @@ If the argument is not a literal or does not have a datatype, no solution is pro
 
 ## RDF graph operations with side effects
 
+These primitives update the RDF knowledge base.
+Unlike most primitives in Ripple, these exert changes on the scripting environment in a non-monotonic fashion.
+Their use in a program requires special attention to order of evaluation.
+
 ### assert
 
 This primitive asserts an RDF statement, i.e. adds it to the knowledge base, in the default graph context.
@@ -186,6 +190,22 @@ It pops the arguments from the stack, constructs and asserts the corresponding R
 
 Note: the action of this primitive alters the scripting environment. Its use in a program requires special attention to order of evaluation.
 
+Examples:
+```java
+1)  ex:FordPrefect rdf:type.
+
+  [1]  foaf:Person
+
+2)  ex:FordPrefect rdf:type ex:Betelgeusian assert.
+
+  [1]  ex:FordPrefect
+
+3)  ex:FordPrefect rdf:type.                       
+
+  [1]  foaf:Person
+  [2]  ex:Betelgeusian
+```
+
 ### assert-in-context
 
 Like `assert` (see above) this primitive asserts an RDF statement, i.e. adds it to the knowledge base, but in a specified graph context.
@@ -193,6 +213,30 @@ It expects four arguments on the top of the stack: the subject, predicate, objec
 It pops the arguments from the stack, constructs and asserts the corresponding RDF statement, then pushes the subject of the statement back to the stack.
 
 Note: the action of this primitive alters the scripting environment. Its use in a program requires special attention to order of evaluation.
+
+Examples:
+```java
+1)  ex:TheGalaxy ex:population 5.982915e20 ex:megadodo2009Census assert-in-context.
+
+  [1]  ex:TheGalaxy
+
+2)  ex:TheGalaxy ex:population 6.016003e20 ex:megadodo2010Census assert-in-context.
+
+  [1]  ex:TheGalaxy
+
+3)  ex:TheGalaxy ex:population.
+
+  [1]  5.982915E11
+  [2]  6.016003E11
+
+4)  ex:TheGalaxy ex:population ex:megadodo2009Census in-context.
+
+  [1]  5.982915E11
+
+5)  ex:TheGalaxy ex:population ex:megadodo2010Census in-context.
+
+  [1]  6.016003E11
+```
 
 ### deny
 
@@ -215,6 +259,14 @@ Note: the action of this primitive alters the scripting environment. Its use in 
 This primitive creates a new, unique blank node.
 It takes no arguments, and pushes a randomized, newly-minted blank node to its input stack.
 
-Note: the action of this primitive alters the scripting environment. Its use in a program requires special attention to order of evaluation.
+Example:
+```java
+1)  new. rdf:type foaf:Person assert. foaf:name "Arthur Dent" assert.
 
+  [1]  <urn:random:dc96970127b7af20c17cec984e0bb228>
+          rdf:type
+             foaf:Person;
+          foaf:name
+             "Arthur Dent".
+```
 
