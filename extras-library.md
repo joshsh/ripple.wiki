@@ -1,4 +1,4 @@
-The `extras:` library contains miscellaneous primitives for key/value support, ranking, system calls and network operations.
+The `extras:` library contains miscellaneous primitives for key/value support, ranking, scripting, system calls and network operations.
 
 ## Key/value support
 
@@ -95,7 +95,7 @@ Example:
   [...]
 ```
 
-## System calls and network operations
+## Scripting, system calls and network operations
 
 These primitives make explicit calls into the environment of the machine running Ripple.
 
@@ -122,6 +122,19 @@ Example:
 
   [1]  "1305540724225"^^xsd:long
 ```
+
+### script
+
+This primitive evaluates a script in a language other than Ripple's.
+Script engines must first be registered by name before they can be accessed from the Ripple scripting environment via `script`.
+The primitive expects two arguments at the top of the stack: the script to evaluate and the name of the script engine to evaluate it.
+It pops the arguments from the stack, finds the registered script engine (if any) with the specified name, and evaluates the script.
+The script engine may either return a null value, in which case no solution is produced, or a single, native Ripple value, in which case that value is pushed to the rest of the stack.
+
+The semantics of the script engine (i.e. the way in which it maps scripts to native values) is unspecified; each script engine behaves differently.
+
+Since no script engines are registered by default in the Ripple distribution, this primitive normally has no effect.
+However, for an example of the use of `script` in connection with the Blueprints extension, see the [[blueprints library]].
 
 ### system
 
