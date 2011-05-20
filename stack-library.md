@@ -668,7 +668,7 @@ Example:
   [1]  3 2 1 4
 ```
 
-### id
+### self
 
 This primitive is the identity mapping, transmitting a stack unaltered.
 It takes any stack and produces the same stack as a solution.
