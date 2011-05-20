@@ -1,11 +1,31 @@
 The `blueprints:` library is an extension for interfacing with [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) and its [Property Graph](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) model.
 
-Note that the [Gremlin](https://github.com/tinkerpop/gremlin/wiki) language was heavily influenced by Ripple and was built especially for Property Graphs.
+Note that there is another scripting language, [Gremlin](https://github.com/tinkerpop/gremlin/wiki), which was heavily influenced by Ripple and was built especially for Property Graphs.
 Gremlin is tightly coupled with the Java environment and makes it easy to manipulate and traverse graphs at the command line.
 
-To use Ripple's native "stack streams" style of traversal with Blueprints, 
+This extension allows you to make calls to Gremlin (using the `extras:script` primitive) in order to create graphs and select starting points for traversal.
+After you have a reference to a Blueprints node or edge, you can traverse the graph using `head` and `tail`, look up edge labels and vertex/edge ids with `label` and `id`, respectively, and find properties and values using the key/value primitives (see the [[extras library]]).
 
-, you can first initialize Blueprints objects using calls to Gremlin, then 
+In order to use the Blueprints extension, you can either build Ripple Java from source (see [[Running Ripple]]) and execute the `ripple-blueprints.sh` script in the `ripple-blueprints` subdirectory, or import the extension into another Maven-based project by adding the following to your Maven POM:
+
+```
+        <repository>
+            <id>fortytwo</id>
+            <name>fortytwo.net Maven repository</name>
+            <url>http://fortytwo.net/maven2</url>
+        </repository>
+
+        ...
+
+        <dependency>
+            <groupId>net.fortytwo.ripple</groupId>
+            <artifactId>ripple-blueprints</artifactId>
+            <version>0.7-SNAPSHOT</version>
+        </dependency>
+```
+
+You should make sure that the file `net/fortytwo/ripplelibraries.txt` in your classpath matches [the file provided](https://github.com/joshsh/ripple/blob/master/ripple-blueprints/src/main/resources/net/fortytwo/ripple/libraries.txt) with the extension source code.
+Specifically, it must contain the line `net.fortytwo.ripple.libs.blueprints.BlueprintsLibrary`.
 
 ### head
 
