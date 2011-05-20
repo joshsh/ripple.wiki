@@ -13,6 +13,32 @@ This primitive finds the head of a Blueprints edge, i.e. the vertex to which the
 It expects one argument, an edge, at the top of the stack.
 It pops the edge from the stack, then pushes the unique head vertex of the edge.
 
+Example:
+```java
+1)  "g = TinkerGraphFactory.createTinkerGraph(); g.v(1)" "gremlin" script. = v
+
+  [1]  [vertex 1]
+
+2) v. tail~. head.                                                           
+
+  [1]  [vertex 2]
+  [2]  [vertex 3]
+  [3]  [vertex 4]
+
+3)  @list v1 e v2 name-label-name: v1 "name". e label. v2 "name". 3 ary.    
+4)  v. dup. tail~. dup. head.
+
+  [1]  [vertex 1] [edge 7] [vertex 2]
+  [2]  [vertex 1] [edge 9] [vertex 3]
+  [3]  [vertex 1] [edge 8] [vertex 4]
+
+5)  v. dup. tail~. dup. head. :name-label-name.
+
+  [1]  "marko" "knows" "vadas"
+  [2]  "marko" "created" "lop"
+  [3]  "marko" "knows" "josh"
+```
+
 ### id
 
 This primitive finds the unique id of a Blueprints vertex or edge.
@@ -31,6 +57,25 @@ All other classes are wrapped as plain literals, where the `toString()` represen
 
 Examples:
 ```java
+1)  "g = TinkerGraphFactory.createTinkerGraph(); g.v(1)" "gremlin" script. = v
+
+  [1]  [vertex 1]
+
+2)  v. id.
+
+  [1]  "1"
+
+3)  v. tail~. dup. id.
+
+  [1]  [edge 7] "7"
+  [2]  [edge 9] "9"
+  [3]  [edge 8] "8"
+
+4)  v. tail~. head. dup. id.
+
+  [1]  [vertex 2] "2"
+  [2]  [vertex 3] "3"
+  [3]  [vertex 4] "4"
 ```
 
 ### label
@@ -39,16 +84,35 @@ This primitive finds the label of a Blueprints edge.
 It expects one argument, an edge, at the top of the stack.
 It pops the edge from the stack and finds the unique string that is the edge's label, pushing the label to the stack.
 
+Example:
+```java
+1)  "g = TinkerGraphFactory.createTinkerGraph(); g.v(1)" "gremlin" script. = v
+
+  [1]  [vertex 1]
+
+2)  v. tail~. dup. label.
+
+  [1]  [edge 7] "knows"
+  [2]  [edge 9] "created"
+  [3]  [edge 8] "knows"
+```
+
 ### tail
 
 This primitive finds the tail of a Blueprints edge, i.e. the vertex from which the edge is outgoing.
 It expects one argument, an edge, at the top of the stack.
 It pops the edge from the stack, then pushes the unique tail vertex of the edge.
 
+Example:
+```java
+1)  "g = TinkerGraphFactory.createTinkerGraph(); g.v(1)" "gremlin" script. = v
 
+  [1]  [vertex 1]
 
+2)  v. tail~.
 
-
-
-
+  [1]  [edge 7]
+  [2]  [edge 9]
+  [3]  [edge 8]
+```
 
