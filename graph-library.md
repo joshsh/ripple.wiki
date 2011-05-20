@@ -1,12 +1,16 @@
-The `graph:` library...
+The `graph:` library contains primitives for type conversion as well as RDF-specific primitives for querying against and updating sets of RDF statements.
 
-In all of the RDF graph primitives, the default graph context is represented by the nil list (`()` or `rdf:nil`).
+Note: in all of the RDF graph primitives, the default graph context is represented by the nil list (`()` or `rdf:nil`).
 
 ## Value comparison
 
+Ripple provides a [total order](http://en.wikipedia.org/wiki/Total_order) which is used for sorting, memoizing and equality checking on values in the Ripple environment.
+
+In general, Ripple values of the same or equivalent classes (for example, native numeric values in Ripple and certain numeric-typed RDF literals are considered equivalent) are compared according to their own internal rules, while values of non-equivalent classes use a global class comparator.
+
 ### compare
 
-This primitive compares two values according to Ripple's natural order.
+This primitive compares two values according to Ripple's total order.
 It expects two arguments at the top of the stack.
 It pops the arguments from the stack and then pushes:
 
@@ -14,15 +18,63 @@ It pops the arguments from the stack and then pushes:
 * 0 if the arguments are equal
 * 1 if the first argument is greater than the second
 
-In general, Ripple values of the same or equivalent classes (for example, native numeric values in Ripple and certain numeric-typed RDF literals are considered equivalent) are compared according to their own internal rules, while values of non-equivalent classes use a global class comparator.
+Examples:
+```java
+1)  0 0 compare.
+
+  [1]  0
+
+2)  0 1 compare.
+
+  [1]  -1
+
+3)  1 0 compare.
+
+  [1]  1
+
+4)  1 1.0 compare.
+
+  [1]  0
+
+5)  1 "1e0"^^xsd:double compare.
+
+  [1]  0
+
+6)  1 "one" compare.
+
+  [1]  -1
+
+7)  "one" "two" compare.
+
+  [1]  -1
+```
 
 ### equal
 
-This primitive determines whether two values are equal according to Ripple's natural order.
+This primitive determines whether two values are equal according to Ripple's total order.
 It expects two arguments at the top of the stack.
 It pops the arguments from the stack, compares them, then pushes `true` if they are equal, otherwise `false`.
 
+This primitive produces `true` with exactly those arguments for which the `compare` primitive produces `0`, and `false` for all others.
+
+Examples:
+```java
+1)  42 type. xsd:integer equal.
+
+  [1]  true
+
+2)  42 type. xsd:double equal. 
+
+  [1]  false
+
+3)  "42"^^xsd:integer "42e0"^^xsd:double equal.
+
+  [1]  true
+```
+
 ## Type conversion
+
+These primitives convert between equivalence classes of Ripple values.
 
 ### to-double
 
@@ -31,12 +83,28 @@ It expects one argument at the top of the stack.
 It pops the argument from the stack, converts the argument to a string (see `to-string`), then parses the string according to [xsd:double](http://www.w3.org/TR/2001/REC-xmlschema-2-20010502/#double) syntax.
 If type conversion succeeds, the resulting double value is pushed to the stack.  Otherwise, no solution is produced.
 
+Example:
+```java
+1)  ("1" "2e0" "three" "4e0") each. to-double.
+
+  [1]  1.0E0
+  [2]  2.0E0
+  [3]  4.0E0
+```
+
 ### to-integer
 
 This primitive converts a value to an integer.
 It expects one argument at the top of the stack.
 It pops the argument from the stack, converts the argument to a string (see `to-string`), then parses the string according to [xsd:integer](http://www.w3.org/TR/2001/REC-xmlschema-2-20010502/#integer) syntax.
 If type conversion succeeds, the resulting double value is pushed to the stack.  Otherwise, no solution is produced.
+
+```java
+1)  ("1" "2e0" "3.0" "4") each. to-integer.
+
+  [1]  1
+  [2]  4
+```
 
 ### to-json
 
@@ -55,12 +123,49 @@ Lists thus produced may contain other objects of any of the above three kinds, w
 The resulting value is equivalent to corresponding object in JSON, with the exception that null values are simply ignored.
 It can be converted to a string to obtain a string representation equivalent to the original representation, again with the exception of nulls, and ignoring the order of key/value pairs.
 
+Examples (see also [this blog post](http://ripple.fortytwo.net/2010/08/18/json-support-in-ripple/)):
+```java
+1)  @list j: "{\\"foo\\": true, \\"bar\\": [6, 9, 42]}" to-json.
+2)  :j.
+
+  [1]  {"foo":true,"bar":[6,9,42]}
+
+3)  :j. "foo".
+
+  [1]  true
+
+4)  :j. "bar". each.
+
+  [1]  6
+  [2]  9
+  [3]  42
+```
+
 ### to-millis
 
 This primitive converts a date/time value to an equivalent number of milliseconds since the Unix epoch.
-It expects a single value at the top of the stack, which must be an [xsd:dateTime](http://www.w3.org/TR/2001/REC-xmlschema-2-20010502/#dateTime)-typed RDF literal.
-It pops the literal from the stack, parses it using xsd:dateTime syntax, then pushes the millisecond value, as a long-typed literal, to the stack.
+It expects a single value at the top of the stack, which is generally an [xsd:dateTime](http://www.w3.org/TR/2001/REC-xmlschema-2-20010502/#dateTime)-typed RDF literal.
+It pops the literal from the stack, converts it to a string (see `to-string`), parses the string using xsd:dateTime syntax, then pushes the millisecond value, as a long-typed literal, to the stack.
 If the conversion fails, no solution is produced.
+
+Examples:
+```java
+1)  <http://identi.ca/rss> rss:items. members. 5 limit. dc11:date.
+
+  [1]  "2011-05-20T09:30:03+00:00"
+  [2]  "2011-05-20T09:29:40+00:00"
+  [3]  "2011-05-20T09:30:03+00:00"
+  [4]  "2011-05-20T09:29:27+00:00"
+  [5]  "2011-05-20T09:29:18+00:00"
+
+2)  <http://identi.ca/rss> rss:items. members. 5 limit. dc11:date. dup. to-millis.
+
+  [1]  "2011-05-20T09:29:18+00:00" "1305883758000"^^xsd:long
+  [2]  "2011-05-20T09:30:03+00:00" "1305883803000"^^xsd:long
+  [3]  "2011-05-20T09:30:03+00:00" "1305883803000"^^xsd:long
+  [4]  "2011-05-20T09:29:40+00:00" "1305883780000"^^xsd:long
+  [5]  "2011-05-20T09:29:27+00:00" "1305883767000"^^xsd:long
+```
 
 ### to-string
 
@@ -77,12 +182,39 @@ Every Ripple value has a string representation, which is defined according the e
 
 Other classes of objects exist in Ripple environments but have class-specific `to-string` behavior.
 
+Examples:
+```java
+1)  2 sqrt. to-string.
+
+  [1]  "1.4142135623730951"^^xsd:string
+  [2]  "-1.4142135623730951"^^xsd:string
+
+2)  "foo" to-string.
+
+  [1]  "foo"^^xsd:string
+
+3)  foaf:Person to-string.
+
+  [1]  "http://xmlns.com/foaf/0.1/Person"^^xsd:string
+
+4)  (1 2 3) to-string.
+
+  [1]  "(1 2 3)"^^xsd:string
+```
+
 ### to-uri
 
 This primitive converts a value to an URI reference.
 It expects a single argument at the top of the stack.
 It pops the argument from the stack, converts it to a string (see `to-string`), then parses the resulting string as a URI.
 If parsing is successful, the URI is pushed to the stack.  Otherwise, no solution is produced.
+
+Example:
+```java
+1)  "http://example.org/foo" to-uri.
+
+  [1]  <http://example.org/foo>
+```
 
 ## RDF queries
 
@@ -92,6 +224,20 @@ This primitive behaves like an RDF predicate mapping (e.g. like the predicate `f
 It expects three arguments on the top of the stack: the subject, predicate, and graph context of matching RDF statements.
 It pops the arguments from the stack and, for each matching RDF statement, pushes the object of the statement.
 
+Examples:
+```java
+1)  rdfs:Class rdf:type.
+
+  [1]  owl:Class
+  [2]  rdfs:Class
+
+2)  # One of the above types is asserted in the FOAF vocab document, the other in the RDFS schema document.
+3)  # Let's select only those from the RDFS document.
+4)  rdfs:Class rdf:type <http://www.w3.org/2000/01/rdf-schema> in-context.
+
+  [1]  rdfs:Class
+```
+
 ### inlinks
 
 This primitive finds all RDF statements with a specified object.
@@ -100,11 +246,29 @@ It pops the argument from the stack, finds all matching RDF statements (in any c
 
 Note: if otherwise identical RDF statements exist in multiple contexts, then `inlinks` may produce duplicate solutions.
 
+Example:
+```java
+1)  <http://identi.ca/user/114> inlinks. 5 limit. 2 2 ary.
+
+  [1]  <http://identi.ca/user/114> foaf:maker <http://identi.ca/user/114> <http://identi.ca/user/114>
+  [2]  <http://identi.ca/user/114> foaf:primaryTopic <http://identi.ca/user/114> <http://identi.ca/user/114>
+  [3]  <http://identi.ca/user/114#acct> sioc:account_of <http://identi.ca/user/114> <http://identi.ca/user/114>
+  [4]  <http://identi.ca/user/114#acct> sioc:account_of <http://identi.ca/user/114> <http://identi.ca/user/22871>
+  [5]  <http://identi.ca/user/114#acct> sioc:account_of <http://identi.ca/user/114> <http://identi.ca/user/45468>
+```
+
 ### lang
 
 This primitive finds the language tag of an RDF [plain literal](http://www.w3.org/TR/rdf-concepts/#dfn-plain-literal).
 It expects a single argument at the top of the stack, which must be a language-tagged plain literal (otherwise, no solution will be produced).
 It pops the literal from the stack, then pushes the language tag onto the stack.
+
+Example:
+```java
+1)  "forty-two"@en lang.
+
+  [1]  "en"
+```
 
 ### links
 
@@ -114,11 +278,33 @@ It pops the argument from the stack, finds all matching RDF statements (in any c
 
 Note: if otherwise identical RDF statements exist in multiple contexts, then `links` may produce duplicate solutions.
 
+Example:
+```java
+10 <http://identi.ca/user/114> links.
+
+  [1]  <http://identi.ca/user/114> foaf:name "Danny Ayers" <http://identi.ca/user/114>
+  [2]  <http://identi.ca/user/114> foaf:mbox_sha1sum "669fe353dbef63d12ba11f69ace8acbec1ac8b17" <http://identi.ca/user/114>
+  [3]  <http://identi.ca/user/114> foaf:based_near <http://sws.geonames.org/3179523/> <http://identi.ca/user/114>
+  [...]
+```
+
 ### members
 
 This primitive finds all members of an [rdfs:Container](http://www.w3.org/TR/rdf-schema/#ch_container), according to RDF descriptions in any graph context.
 It expects a single argument at the top of the stack, which must be (explicitly or implicitly) an instance of rdfs:Container.
 It pops the container from the stack, then for each member of the container, the member is pushed to the stack.
+
+Example:
+```java
+1)  <http://identi.ca/rss> rss:items. members.
+
+  [1]  <http://identi.ca/rss>
+  [2]  <http://identi.ca/notice/73943987>
+  [3]  <http://identi.ca/notice/73943938>
+  [4]  <http://identi.ca/notice/73943916>
+  [5]  <http://identi.ca/notice/73943897>
+  [...]
+```
 
 ### quads
 
@@ -128,6 +314,18 @@ It expects a single argument at the top of the stack, which must be a URI refere
 It pops the URI reference from the stack and attempts to fetch a document at the corresponding URL.
 If successful, it attempts to parse the document according to the specified content type of the retrieved representation, insofar as this corresponds to a supported RDF format.
 The document is parsed to a set of RDF statements with context, and for each statement, the subject, predicate, object, and graph context of the statement are pushed to the stack.
+
+Example:
+```java
+1)  <http://www.w3.org/2000/01/rdf-schema> quads.
+
+  [1]  rdfs: rdf:type owl:Ontology ()
+  [2]  rdfs: dc11:title "The RDF Schema vocabulary (RDFS)" ()
+  [3]  rdfs:Resource rdf:type rdfs:Class ()
+  [4]  rdfs:Resource rdfs:isDefinedBy rdfs: ()
+  [5]  rdfs:Resource rdfs:label "Resource" ()
+  [...]
+```
 
 ### sparql
 
@@ -169,12 +367,37 @@ It pops the URI reference from the stack and attempts to fetch a document at the
 If successful, it attempts to parse the document according to the specified content type of the retrieved representation, insofar as this corresponds to a supported RDF format.
 The document is parsed to a set of RDF statements without context, and for each statement, the subject, predicate, and object of the statement are pushed to the stack.
 
+Example:
+```java
+1)  <http://www.w3.org/2000/01/rdf-schema> triples.
+
+  [1]  rdfs: rdf:type owl:Ontology
+  [2]  rdfs: dc11:title "The RDF Schema vocabulary (RDFS)"
+  [3]  rdfs:Resource rdf:type rdfs:Class
+  [4]  rdfs:Resource rdfs:isDefinedBy rdfs:
+  [5]  rdfs:Resource rdfs:label "Resource"
+  [...]
+```
+
 ### type
 
 This primitive finds the datatype of an RDF literal.
 It expects one argument at the top of the stack, which must be a literal.
 It pops the literal from the stack, then pushes its datatype (if any) to the stack.
 If the argument is not a literal or does not have a datatype, no solution is produced.
+
+Examples:
+```java
+1)  42 type.
+
+  [1]  xsd:integer
+
+2)  "plain" type.
+
+3)  "plain" to-string. type.
+
+  [1]  xsd:string
+```
 
 ## RDF graph operations with side effects
 
