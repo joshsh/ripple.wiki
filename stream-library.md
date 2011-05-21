@@ -132,29 +132,11 @@ Examples:
   [5]  "Jim Hughes"
 ```
 
-### require
-
-This primitive enforces some boolean criterion to solutions accepted into the stream.
-It expects a single argument at the top of the stack: a mapping which, when applied to the rest of the stack, should yield a boolean value (`true` or `false`).
-It pops the mapping from the stack, then applies it to the rest of the stack to produce a stream of intermediate solutions.
-If **at least one** of those intermediate solutions contains a `true` at the top of the stack, then the rest of the original stack (i.e. without the mapping) is produced as a top-level solution.
-
-Example:
-```java
-)  <http://identi.ca/user/114> foaf:knows. foaf:name. distinct. ("J" starts-with.) require.
-
-  [1]  "Jim Hughes"
-  [2]  "John Goodwin"
-  [3]  "Jon Phipps"
-  [4]  "Jonas Halvorsen"
-  [5]  "Jaakko Rajaniemi"
-```
-
 ### scrap
 
 This is the simplest possible primitive: it requires no arguments and it produces no solutions, regardless of its input.
 It just makes the stack go away.
-Like `require` (see above), it is useful for filters in which some solutions are accepted, while others are discarded.
+Like `control:require`, it is useful for filters in which some solutions are accepted, while others are discarded.
 
 Examples:
 ```java
