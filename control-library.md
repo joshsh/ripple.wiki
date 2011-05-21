@@ -1,5 +1,36 @@
 The `control:` library contains primitives dealing with program flow and the application of mappings.
 
+## Arity and inverses
+
+### ary
+
+This primitive forces evaluation of the stack to a given depth.
+Essentially, it applies an identity mapping with a given arity.
+For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
+It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
+However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
+This is the action of the `ary` primitive, which has no other effect on the stack.
+It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
+It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
+
+This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
+
+Examples:
+```java
+1)  -2 abs. 3 2 ary.
+
+  [1]  2 3
+
+2)  # Without the "ary", this would never terminate
+3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
+3)  
+4)  (1 2 3) :each.
+
+  [1]  3
+  [2]  2
+  [3]  1
+```
+
 ## Application primitives
 
 Some of these primitives (i.e. `dip`, `dipd`, `fold`, and `map`) are inherited from Joy, having been adapted to Ripple semantics.
@@ -48,35 +79,6 @@ Examples:
 
   [1]  "Danny Ayers"
   [2]  "semweb fan, works for  Talis"
-```
-
-### ary
-
-This primitive forces evaluation of the stack to a given depth.
-Essentially, it applies an identity mapping with a given arity.
-For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
-It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
-However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
-This is the action of the `ary` primitive, which has no other effect on the stack.
-It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
-It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
-
-This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
-
-Examples:
-```java
-1)  -2 abs. 3 2 ary.
-
-  [1]  2 3
-
-2)  # Without the "ary", this would never terminate
-3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
-3)  
-4)  (1 2 3) :each.
-
-  [1]  3
-  [2]  2
-  [3]  1
 ```
 
 ### dip
