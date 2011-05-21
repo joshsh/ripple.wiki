@@ -1,7 +1,4 @@
-The `extras:` library contains miscellaneous primitives for scripting, system calls and network operations.
-
-## Scripting, system calls and network operations
-
+The `extras:` library contains primitives for scripting, system calls and network operations.
 These primitives make explicit calls into the environment of the machine running Ripple.
 
 ### get
