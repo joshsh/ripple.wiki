@@ -1,40 +1,12 @@
 The `control:` library contains primitives dealing with program flow and the application of mappings.
 
-## Arity and inverses
+## Basic application
 
-### ary
-
-This primitive forces evaluation of the stack to a given depth.
-Essentially, it applies an identity mapping with a given arity.
-For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
-It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
-However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
-This is the action of the `ary` primitive, which has no other effect on the stack.
-It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
-It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
-
-This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
-
-Examples:
-```java
-1)  -2 abs. 3 2 ary.
-
-  [1]  2 3
-
-2)  # Without the "ary", this would never terminate
-3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
-3)  
-4)  (1 2 3) :each.
-
-  [1]  3
-  [2]  2
-  [3]  1
-```
-
-## Application primitives
-
-Some of these primitives (i.e. `dip`, `dipd`, `fold`, and `map`) are inherited from Joy, having been adapted to Ripple semantics.
-The `apply` primitive is roughly equivalent to Joy's `i` combinator, while the remaining primitives support POSIX-style regular expressions.
+These primitives are variations on the theme of **application of mappings**.
+In Ripple, every object you can name has an associated mapping which, when applied to a stack, transforms it into zero or more new stacks
+(knows as the **solutions** of the given mapping for the given stack).
+Two of these primitives (i.e. `dip` and  `dipd`, `fold`, and `map`) are inherited from Joy, having been adapted to Ripple semantics.
+The `apply` primitive is roughly equivalent to Joy's `i` combinator.
 
 ### apply
 
@@ -116,62 +88,9 @@ Examples:
   [1]  1 2 2 3
 ```
 
-### fold
+## Regular expressions
 
-This primitive aggregates a list by applying a mapping sequentially to the items in the list.
-For example, it can be used to find the sum of the numbers in a list, or to execute a domain-specific program in sequence.
-It expects three arguments at the top of the stack: the list to fold, an initial value which serves as a "starting point" for the fold, and a mapping which generally consumes two arguments and produces one item at the top of the stack.
-It pops the arguments from the stack, then pushes the initial value and the first element in the list back to the stack.
-For each item in the list, it pushes the item to the stack, then applies the mapping.
-Each time the mapping is applied, it leaves a new item at the top of the stack, which serves as the initial value for the next application of the mapping.
-
-Examples:
-```java
-1)  (1 2 3) 0 add fold.
-
-  [1]  6
-
-2)  (1 2 3) 100 add fold.
-
-  [1]  106
-
-3)  () 42 add fold.
-
-  [1]  42
-
-4)  @list l invert:  l () swons fold.
-5)  (1 2 3) :invert.
-
-  [1]  (3 2 1)
-
-6)  @list v mappings preserve-path:  mappings v (dupd. apply.) fold.
-7)  <http://identi.ca/user/114> (foaf:knows foaf:name) :preserve-path. distinct.          
-
-  [1]  <http://identi.ca/user/114> <http://identi.ca/user/58> "kael"
-  [2]  <http://identi.ca/user/114> <http://identi.ca/user/1> "Evan Prodromou"
-  [3]  <http://identi.ca/user/114> <http://identi.ca/user/226> "Dan Brickley"
-  [...]
-```
-
-### map
-
-This primitive applies a mapping to a list in an entry-wise fashion, producing a new list.
-It expects two arguments at the top of the stack: a list and a mapping.
-It pops the arguments from the stack, then pushes a new list which constructed by applying the mapping in turn to each item in the original list.
-
-Examples:
-```java
-1)  (1 2 3) neg map.
-
-  [1]  (-1 -2 -3)
-
-2)  (0 1 2) sqrt map.
-
-  [1]  (0.0E0 1.0E0 1.4142135623730951E0)
-  [2]  (0.0E0 -1.0E0 1.4142135623730951E0)
-  [3]  (0.0E0 1.0E0 -1.4142135623730951E0)
-  [4]  (0.0E0 -1.0E0 -1.4142135623730951E0)
-```
+These primitives support POSIX-style regular expressions.
 
 ### option-apply
 
@@ -306,4 +225,99 @@ Examples:
 2)  (1 2 3 4 5) rdf:rest{3}                   
 
   [1]  (4 5)
+```
+
+## Arity and inverses
+
+Every mapping in Ripple has a well-defined **arity** (an integer value indicating how many arguments it requires) and **inverse** (another mapping whose solutions reverse the action of the original mapping).
+
+### ary
+
+This primitive forces evaluation of the stack to a given depth.
+Essentially, it applies an identity mapping with a given arity.
+For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
+It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
+However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
+This is the action of the `ary` primitive, which has no other effect on the stack.
+It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
+It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
+
+This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
+
+Examples:
+```java
+1)  -2 abs. 3 2 ary.
+
+  [1]  2 3
+
+2)  # Without the "ary", this would never terminate
+3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
+3)  
+4)  (1 2 3) :each.
+
+  [1]  3
+  [2]  2
+  [3]  1
+```
+
+## Recursive mappings on lists
+
+These primitives apply mappings sequentially to each element in a list.
+They are inherited from Joy, having been adapted to Ripple semantics.
+
+### fold
+
+This primitive aggregates a list by applying a mapping sequentially to the items in the list.
+For example, it can be used to find the sum of the numbers in a list, or to execute a domain-specific program in sequence.
+It expects three arguments at the top of the stack: the list to fold, an initial value which serves as a "starting point" for the fold, and a mapping which generally consumes two arguments and produces one item at the top of the stack.
+It pops the arguments from the stack, then pushes the initial value and the first element in the list back to the stack.
+For each item in the list, it pushes the item to the stack, then applies the mapping.
+Each time the mapping is applied, it leaves a new item at the top of the stack, which serves as the initial value for the next application of the mapping.
+
+Examples:
+```java
+1)  (1 2 3) 0 add fold.
+
+  [1]  6
+
+2)  (1 2 3) 100 add fold.
+
+  [1]  106
+
+3)  () 42 add fold.
+
+  [1]  42
+
+4)  @list l invert:  l () swons fold.
+5)  (1 2 3) :invert.
+
+  [1]  (3 2 1)
+
+6)  @list v mappings preserve-path:  mappings v (dupd. apply.) fold.
+7)  <http://identi.ca/user/114> (foaf:knows foaf:name) :preserve-path. distinct.          
+
+  [1]  <http://identi.ca/user/114> <http://identi.ca/user/58> "kael"
+  [2]  <http://identi.ca/user/114> <http://identi.ca/user/1> "Evan Prodromou"
+  [3]  <http://identi.ca/user/114> <http://identi.ca/user/226> "Dan Brickley"
+  [...]
+```
+
+### map
+
+This primitive applies a mapping to a list in an entry-wise fashion, producing a new list.
+It expects two arguments at the top of the stack: a list and a mapping.
+It pops the arguments from the stack, then pushes a new list which constructed by applying the mapping in turn to each item in the original list.
+
+Examples:
+```java
+1)  (1 2 3) neg map.
+
+  [1]  (-1 -2 -3)
+
+2)  (0 1 2) sqrt map.
+
+  [1]  (0.0E0 1.0E0 1.4142135623730951E0)
+  [2]  (0.0E0 -1.0E0 1.4142135623730951E0)
+  [3]  (0.0E0 1.0E0 -1.4142135623730951E0)
+  [4]  (0.0E0 -1.0E0 -1.4142135623730951E0)
 ```
