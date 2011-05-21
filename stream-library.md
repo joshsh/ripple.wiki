@@ -1,5 +1,6 @@
 The `stream:` library deals specifically with the stream-oriented aspect of Ripple.
 It contains primitives for stream splitting and intersection, deduplication and pruning.
+It also contains "closed world" primitives for counting and ranking solutions.
 
 ### both
 
