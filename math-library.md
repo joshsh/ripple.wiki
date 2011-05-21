@@ -1,4 +1,4 @@
-The `math:` library contains primitives for basic arithmetic, trigonometry, random numbers, and so on.
+The `math:` library contains primitives for basic arithmetic, trigonometry, and so on.
 Most of these primitives are based on common functions available in general-purpose math libraries, which can simply be wrapped by a Ripple implementation.
 However, Ripple imposes a few conditions on datatypes and semantics, and does not constrain results to single solutions.
 For example, division by zero simply results in no solutions (rather than an error), while the square root of a (positive) number has two solutions.
@@ -616,19 +616,4 @@ Example:
 2)  -1 tanh.
 
   [1]  -0.7615941559557649E0
-```
-
-## Random numbers
-
-Although not a mathematical function, the random number generator produces numeric solutions which can be used in connection with other mathematical primitives.
-
-### random
-
-This primitive takes any stack and pushes a floating-point, pseudo-random number between 0 (inclusive) and 1 (exclusive).
-
-Example:
-```java
-1)  random.
-
-  [1]  0.12293217600977935E0
 ```
