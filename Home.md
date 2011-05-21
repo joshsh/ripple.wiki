@@ -21,6 +21,7 @@ This implementation is written in Java and includes an interactive command-line 
     * Ripple on [Blueprints](https://github.com/joshsh/ripple/wiki/ripple-on-blueprints): ...
 * Libraries and primitives
     * Core libraries
+        * [control library](https://github.com/joshsh/ripple/wiki/control-library): program flow and application of mappings
         * [data library](https://github.com/joshsh/ripple/wiki/data-library): atomic values and datatypes, comparison, and type conversion
         * [extras library](https://github.com/joshsh/ripple/wiki/extras-library): miscellaneous primitives for key/value support, ranking, system calls and network operations
         * [graph library](https://github.com/joshsh/ripple/wiki/graph-library): exploring and updating RDF data, SPARQL support, datatype conversion
