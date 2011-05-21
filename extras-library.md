@@ -13,6 +13,17 @@ It pops the URI from the stack and, after completing the GET interaction, pushes
   [1]  "<!DOCTYPE html PUBLIC \\"-//W3C//DTD XHTML 1.0 Transitional//EN\\" \\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\\">\n<html xmlns=\\"http://www.w3.org/1999/xhtml\\">\n<head>[...]"
 ```
 
+### random
+
+This primitive takes any stack and pushes a double-precision, pseudo-random number between 0 (inclusive) and 1 (exclusive).
+
+Example:
+```java
+1)  random.
+
+  [1]  0.12293217600977935E0
+```
+
 ### time
 
 This primitive finds the current system time, in milliseconds since the [Unix epoch](http://en.wikipedia.org/wiki/Unix_time).
