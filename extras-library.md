@@ -1,4 +1,4 @@
-The `extras:` library contains miscellaneous primitives for key/value support, ranking, scripting, system calls and network operations.
+The `extras:` library contains miscellaneous primitives for ranking, scripting, system calls and network operations.
 
 ## Ranking
 
