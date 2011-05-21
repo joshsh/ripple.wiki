@@ -260,6 +260,50 @@ Examples:
   [3]  1
 ```
 
+### inverse
+
+This primitive finds the inverse of a Ripple mapping.
+For example, the inverse of the `add` primitive is `sub`.
+The inverse of `sin` (the sine function) is `asin` (the arcsine function).
+The inverse of an RDF predicate mapping, which normally maps **subjects** to **objects** of RDF statements, maps objects to subjects.
+Not all mappings have a non-trivial inverse.
+For example, the inverse of the `pop` primitive, which pops an item from the top of the stack and discards it, is conceptually an operation which pushes something... anything to the stack so that a subsequent call to `pop` will yield the original stack.
+As this is not a useful operation, the inverse of `pop` is a null mapping, which simply produces no stacks.
+When an inverse mapping is specially defined, its inverse should be the original mapping.
+Ripple includes syntactic sugar for `inverse`: the tilde symbol `~` is defined as `inverse op`.
+
+This primitive expects a single argument at the top of the stack: the mapping to invert.
+It pops the mapping from the stack and pushes the inverse mapping.
+
+Examples:
+```java
+1)  42 6 mul.
+
+  [1]  252
+
+2)  42 6 mul~.
+
+  [1]  7
+
+3)  true false and.
+
+  [1]  false
+
+4)  false and~.
+
+  [1]  true false
+  [2]  false true
+  [3]  false false
+
+5)  rdf:type rdfs:label.
+
+  [1]  "type"
+
+6)  "type" rdfs:label~.
+
+  [1]  rdf:type
+```
+
 ## Recursive mappings on lists
 
 These primitives apply mappings sequentially to each element in a list.
