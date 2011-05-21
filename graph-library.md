@@ -2,7 +2,7 @@ The `graph:` library contains primitives for querying against and updating sets 
 
 Note: in all of the RDF graph primitives, the default graph context is represented by the nil list (`()` or `rdf:nil`).
 
-## Key/value support
+## Key/value graphs
 
 Key/value objects are an abstract class of items annotated with key/value pairs.
 For example, the [JSON](http://en.wikipedia.org/wiki/JSON) objects produced by `graph:to-json` are key/value objects in which keys are strings and values are strings, numbers, boolean values, arrays or further key/value JSON objects.
