@@ -88,6 +88,83 @@ Examples:
   [1]  1 2 2 3
 ```
 
+## Arity and inverses
+
+Every mapping in Ripple has a well-defined **arity** (an integer value indicating how many arguments it requires) and **inverse** (another mapping whose solutions reverse the action of the original mapping).
+
+### ary
+
+This primitive forces evaluation of the stack to a given depth.
+Essentially, it applies an identity mapping with a given arity.
+For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
+It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
+However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
+This is the action of the `ary` primitive, which has no other effect on the stack.
+It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
+It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
+
+This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
+
+Examples:
+```java
+1)  -2 abs. 3 2 ary.
+
+  [1]  2 3
+
+2)  # Without the "ary", this would never terminate
+3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
+3)  
+4)  (1 2 3) :each.
+
+  [1]  3
+  [2]  2
+  [3]  1
+```
+
+### inverse
+
+This primitive finds the inverse of a Ripple mapping.
+For example, the inverse of the `add` primitive is `sub`.
+The inverse of `sin` (the sine function) is `asin` (the arcsine function).
+The inverse of an RDF predicate mapping, which normally maps **subjects** to **objects** of RDF statements, maps objects to subjects.
+Not all mappings have a non-trivial inverse.
+For example, the inverse of the `pop` primitive, which pops an item from the top of the stack and discards it, is conceptually an operation which pushes something... anything to the stack so that a subsequent call to `pop` will yield the original stack.
+As this is not a useful operation, the inverse of `pop` is a null mapping, which simply produces no stacks.
+When an inverse mapping is specially defined, its inverse should be the original mapping.
+Ripple includes syntactic sugar for `inverse`: the tilde symbol `~` is defined as `inverse op`.
+
+This primitive expects a single argument at the top of the stack: the mapping to invert.
+It pops the mapping from the stack and pushes the inverse mapping.
+
+Examples:
+```java
+1)  42 6 mul.
+
+  [1]  252
+
+2)  42 6 mul~.
+
+  [1]  7
+
+3)  true false and.
+
+  [1]  false
+
+4)  false and~.
+
+  [1]  true false
+  [2]  false true
+  [3]  false false
+
+5)  rdf:type rdfs:label.
+
+  [1]  "type"
+
+6)  "type" rdfs:label~.
+
+  [1]  rdf:type
+```
+
 ## Regular expressions
 
 These primitives support POSIX-style regular expressions for abstract traversal paths.
@@ -225,83 +302,6 @@ Examples:
 2)  (1 2 3 4 5) rdf:rest{3}                   
 
   [1]  (4 5)
-```
-
-## Arity and inverses
-
-Every mapping in Ripple has a well-defined **arity** (an integer value indicating how many arguments it requires) and **inverse** (another mapping whose solutions reverse the action of the original mapping).
-
-### ary
-
-This primitive forces evaluation of the stack to a given depth.
-Essentially, it applies an identity mapping with a given arity.
-For example, the program `-2 abs. 3` is fully reduced, according to Ripple's default lazy evaluation, in which solutions are required only to have an inactive item (such as `3` and unlike the application operator represented by `.`) at the top of the stack.
-It does not matter that the stack can be further simplified by applying the `abs` primitive; until some mapping requires the item below `3` in the stack, it will not be computed.
-However, the expression `-2 abs. 3 add.` will force `abs` to be applied, because `add` requires two arguments.
-This is the action of the `ary` primitive, which has no other effect on the stack.
-It expects a single argument on the top of the stack, which is the arity of the identity mapping to be applied.
-It causes the stack to be reduced to so many levels, and produces the resulting stacks as solutions.
-
-This primitive is often used in recursive functions, and at the command line when it is a **human** who needs to see items further down in the stack.
-
-Examples:
-```java
-1)  -2 abs. 3 2 ary.
-
-  [1]  2 3
-
-2)  # Without the "ary", this would never terminate
-3)  @list each: rdf:first (rdf:rest. :each.) both. 2 ary. apply.
-3)  
-4)  (1 2 3) :each.
-
-  [1]  3
-  [2]  2
-  [3]  1
-```
-
-### inverse
-
-This primitive finds the inverse of a Ripple mapping.
-For example, the inverse of the `add` primitive is `sub`.
-The inverse of `sin` (the sine function) is `asin` (the arcsine function).
-The inverse of an RDF predicate mapping, which normally maps **subjects** to **objects** of RDF statements, maps objects to subjects.
-Not all mappings have a non-trivial inverse.
-For example, the inverse of the `pop` primitive, which pops an item from the top of the stack and discards it, is conceptually an operation which pushes something... anything to the stack so that a subsequent call to `pop` will yield the original stack.
-As this is not a useful operation, the inverse of `pop` is a null mapping, which simply produces no stacks.
-When an inverse mapping is specially defined, its inverse should be the original mapping.
-Ripple includes syntactic sugar for `inverse`: the tilde symbol `~` is defined as `inverse op`.
-
-This primitive expects a single argument at the top of the stack: the mapping to invert.
-It pops the mapping from the stack and pushes the inverse mapping.
-
-Examples:
-```java
-1)  42 6 mul.
-
-  [1]  252
-
-2)  42 6 mul~.
-
-  [1]  7
-
-3)  true false and.
-
-  [1]  false
-
-4)  false and~.
-
-  [1]  true false
-  [2]  false true
-  [3]  false false
-
-5)  rdf:type rdfs:label.
-
-  [1]  "type"
-
-6)  "type" rdfs:label~.
-
-  [1]  rdf:type
 ```
 
 ## Recursive mappings on lists
