@@ -167,7 +167,7 @@ Examples:
 
 ## Regular expressions
 
-These primitives support POSIX-style regular expressions for abstract traversal paths.
+These primitives support [POSIX](http://en.wikipedia.org/wiki/Regular_expression#POSIX)-style regular expressions for abstract traversal paths.
 
 ### option-apply
 
