@@ -24,18 +24,6 @@ Example:
   [1]  0.12293217600977935E0
 ```
 
-### time
-
-This primitive finds the current system time, in milliseconds since the [Unix epoch](http://en.wikipedia.org/wiki/Unix_time).
-It takes any stack and pushes the time onto the stack.
-
-Example:
-```java
-1)  time.
-
-  [1]  "1305540724225"^^xsd:long
-```
-
 ### script
 
 This primitive evaluates a script in a language other than Ripple's.
@@ -61,4 +49,16 @@ Example:
 1)  "whoami" system.
 
   [1]  0 "josh\n" ""
+```
+
+### time
+
+This primitive finds the current system time, in milliseconds since the [Unix epoch](http://en.wikipedia.org/wiki/Unix_time).
+It takes any stack and pushes the time onto the stack.
+
+Example:
+```java
+1)  time.
+
+  [1]  "1305540724225"^^xsd:long
 ```
