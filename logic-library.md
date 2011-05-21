@@ -1,8 +1,4 @@
-The `logic:` library contains primitives for logical operators, looping and branching.
-
-## Logical operators
-
-These primitives are for [Boolean algebra](http://en.wikipedia.org/wiki/Boolean_logic).
+The `logic:` library contains a small set of primitives for [Boolean logic](http://en.wikipedia.org/wiki/Boolean_logic).
 They make use of the [xsd:boolean](http://www.w3.org/TR/xmlschema-2/#boolean) datatype, with which there are two possible values: `true` and `false`.
 All of these primitives produce values of type `xsd:boolean`, but they consume values of any type:
 any argument not explicitly equal to `true` is considered to be equal to `false`. 
