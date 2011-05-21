@@ -1,10 +1,17 @@
-The `graph:` library contains primitives for type conversion as well as RDF-specific primitives for querying against and updating sets of RDF statements.
+The `graph:` library contains primitives for querying against and updating sets of RDF statements, as well as for traversing through key/value structures including JSON objects.
 
 Note: in all of the RDF graph primitives, the default graph context is represented by the nil list (`()` or `rdf:nil`).
 
+## Key/value support
+
+Key/value objects are an abstract class of items annotated with key/value pairs.
+For example, the [JSON](http://en.wikipedia.org/wiki/JSON) objects produced by `graph:to-json` are key/value objects in which keys are strings and values are strings, numbers, boolean values, arrays or further key/value JSON objects.
+
+Key/value objects are also used in connection with the [[blueprints library]].
+
 ### to-json
 
-This primitive converts the string representation of a JSON object to an equivalent simple value, list, or key/value object.
+This primitive reifies the string representation of a JSON object as an equivalent simple value, list, or key/value object.
 It expects a single argument at the top of the stack.
 It pops the argument from the stack, converts the argument to a string (see `to-string`), then parses the string according to [JSON syntax](http://www.ietf.org/rfc/rfc4627.txt) to produce a value equivalent to the JSON object represented by the string.
 If this process succeeds, the resulting value is pushed to the stack.  Otherwise, no solution is produced.
@@ -35,6 +42,48 @@ Examples (see also [this blog post](http://ripple.fortytwo.net/2010/08/18/json-s
   [1]  6
   [2]  9
   [3]  42
+```
+
+### keys
+
+This primitive finds all keys of key/value pairs attached to a given object.
+It expects a stack with one argument on top: a key/value object.
+It pops the object from the stack and pushes the key of each key/value pair attached to the object.
+
+Example:
+```java
+1)  "{\\"foo\\": true, \\"bar\\": [6, 9, 42]}" to-json. keys.
+
+  [1]  "foo"
+  [2]  "bar"
+```
+
+### key-values
+
+This primitive finds all key/value pairs attached to a given object.
+It expects a stack with one argument on top: a key/value object.
+It pops the object from the stack and pushes first the key, then the value of each key/value pair attached to the object.
+
+Example:
+```java
+1)  "{\\"foo\\": true, \\"bar\\": [6, 9, 42]}" to-json. key-values.
+
+  [1]  "foo" true
+  [2]  "bar" (6 9 42)
+```
+
+### values
+
+This primitive finds all values of key/value pairs attached to a given object.
+It expects a stack with one argument on top: a key/value object.
+It pops the object from the stack and pushes the value of each key/value pair attached to the object.
+
+Example:
+```java
+1)  "{\\"foo\\": true, \\"bar\\": [6, 9, 42]}" to-json. values.
+
+  [1]  true
+  [2]  (6 9 42)
 ```
 
 ## RDF queries
