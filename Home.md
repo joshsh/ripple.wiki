@@ -12,13 +12,13 @@ This implementation is written in Java and includes an interactive command-line 
 ## Contents
 
 * [Running Ripple](https://github.com/joshsh/ripple/wiki/Running-Ripple): getting the software, using the command-line interpreter, and embedding Ripple in Java programs
-* The Ripple language
-    * [Syntax](https://github.com/joshsh/ripple/wiki/Syntax): ...
-    * [Commands](https://github.com/joshsh/ripple/wiki/Commands): how to define programs and inspect the scripting environment
 * Examples
     * Ripple on [Linked Data](https://github.com/joshsh/ripple/wiki/ripple-on-linked-data): ...
     * Ripple on [JSON](https://github.com/joshsh/ripple/wiki/ripple-on-json): ...
     * Ripple on [Blueprints](https://github.com/joshsh/ripple/wiki/ripple-on-blueprints): ...
+* Language reference
+    * [Syntax](https://github.com/joshsh/ripple/wiki/Syntax): ...
+    * [Commands](https://github.com/joshsh/ripple/wiki/Commands): how to define programs and inspect the scripting environment
 * Libraries and primitives
     * Core libraries
         * [control library](https://github.com/joshsh/ripple/wiki/control-library): mappings and program flow, regular expressions, looping and branching
