@@ -32,7 +32,7 @@ This implementation is written in Java and includes an interactive command-line 
         * [system library](https://github.com/joshsh/ripple/wiki/system-library): system calls and network operations, other scripting languages
     * Extensions
         * [media library](https://github.com/joshsh/ripple/wiki/media-library): primitives for playing audio, showing images, and speaking text
-        * [blueprints library](https://github.com/joshsh/ripple/wiki/blueprints-library): support for Blueprints and the [Property Graph](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) data model
+        * [blueprints library](https://github.com/joshsh/ripple/wiki/blueprints-library): graph traversal on the [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) API
 * Miscellaneous
     * [LinkedDataSail](https://github.com/joshsh/ripple/wiki/LinkedDataSail): Ripple's dynamic view of the Web of Data
     * [Naming conventions](https://github.com/joshsh/ripple/wiki/Naming-conventions) for Ripple programs
