@@ -7,7 +7,7 @@ This extension allows you to make calls to Gremlin (using the `system:script` pr
 while using Ripple for the actual graph traversal.
 If you're working at the API level, you can instantiate Blueprints [Graph](http://tinkerpop.com/maven2/com/tinkerpop/blueprints/blueprints/0.7/api/com/tinkerpop/blueprints/pgm/Graph.html)s directly,
 grab vertices and/or edges, and wrap them in [VertexValue](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/libs/blueprints/VertexValue.html) or [EdgeValue](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/libs/blueprints/EdgeValue.html) objects, respectively.
-After you have a reference to a Blueprints node or edge, you can traverse the graph using `head` and `tail`,
+After you have a reference to a Blueprints vertex or edge, you can traverse the graph using `head` and `tail`,
 look up edge labels and vertex/edge ids with `label` and `id`, respectively,
 and find properties and values using key/value mappings (see the [[graph library]]).
 
