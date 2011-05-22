@@ -43,7 +43,7 @@ and here is a query:
 ```
 The former define a namespace prefix and bind a URI to a program, while the latter evaluates a program.
 
-Note: the primitives of the [[system library]] straddle the boundary between queries and commands in that they permit environment-aware operations like issuing system calls and executing programs in languages other than Ripple.
+Note: the primitives of the [[system library]] straddle the boundary between queries and commands, in that they permit environment-aware operations like issuing system calls and executing programs in languages other than Ripple.
 
 ## URI references
 
