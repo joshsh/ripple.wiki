@@ -7,29 +7,43 @@ Apart from lists and program definitions, Ripple excludes all syntax for the gen
 
 ## High-level syntax
 
-At the top level, a Ripple **document** is a sequence of **statements**, where each statement may be either a query (a list) or a command.
-For example, here is a command:
-```java
-@list danny: <http://identi.ca/user/114>
-```
-and here is a query:
-```java
-:danny. foaf:knows{0, 2} foaf:name. distinct.
-```
+Anything you type in at the command line or pass into a query pipe the Java API is considered to be a Ripple **document**.
+Every document is a sequence of **statements**, where each statement may be either a **query** (a list which is evaluated as a program) or a **command**.
+
 A statement occupies a single line of text unless it is continued using the backslash (`\`) character.  E.g.
 ```java
 "here is a long expression " \
 "continued on the following line" concat.
 ```
 
+### Comments
+
 Technically, a blank line also counts as a statement, and so does a line containing nothing but a **comment**.
 Comments begin with the `#` character and cause the rest of the line to be ignored by Ripple.  E.g.
 ```java
-# This query selects Danny, the people Danny knows, and the people they know, then finds their names.
-:danny. foaf:knows{0, 2} foaf:name. distinct.
+# This line will be ignored
+"but this one will not" " " split. each.
 ```
 
-The syntactical building blocks of queries and commands will be described in the following.
+### Queries and commands
+
+Commands in Ripple are strictly separate from queries.
+Queries have declarative semantics: they are expressions which a Ripple query evaluator attempts to "solve" by reduction.
+Commands, on the other hand, are procedural constructs which inspect or modify the scripting environment.
+They are more closely tied to the command line and the Ripple implementation.
+
+For example, here are two commands:
+```java
+@prefix foaf: <http://xmlns.com/foaf/0.1/>
+@list danny: <http://identi.ca/user/114>
+```
+and here is a query:
+```java
+:danny. foaf:knows{0, 2} foaf:name. distinct.
+```
+The former define a namespace prefix and bind a URI to a program, while the latter evaluates a program.
+
+Note: the primitives of the [[system library]] straddle the boundary between queries and commands in that they permit environment-aware operations like issuing system calls and executing programs in languages other than Ripple.
 
 ## URI references
 
@@ -214,10 +228,6 @@ All of these constructs are syntactic sugar for the application of a correspondi
 
 ## Commands
 
-Commands in Ripple are strictly separate from queries.
-Queries have declarative semantics: they are expressions which a Ripple query evaluator attempts to "solve" by reduction.
-Commands, on the other hand, are procedural constructs which inspect or modify the scripting environment.
-They are more closely tied to the command line and the Ripple implementation.
 For the standard commands supported by Ripple, see [[Commands]].
 
 The syntax of commands incudes the name of a **directive** for each type of command, preceded by an `@` character and followed by directive-specific arguments.
@@ -229,6 +239,3 @@ or
 ```java
 @quit
 ```
-
-Note: the primitives of the [[system library]] straddle the boundary between queries and commands in that they permit environment-aware operations like issuing system calls and executing programs in languages other than Ripple.
-
