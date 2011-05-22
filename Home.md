@@ -21,15 +21,15 @@ This implementation is written in Java and includes an interactive command-line 
     * Ripple on [Blueprints](https://github.com/joshsh/ripple/wiki/ripple-on-blueprints): ...
 * Libraries and primitives
     * Core libraries
-        * [control library](https://github.com/joshsh/ripple/wiki/control-library): program flow and application of mappings
-        * [data library](https://github.com/joshsh/ripple/wiki/data-library): atomic values and datatypes, comparison, and type conversion
-        * [graph library](https://github.com/joshsh/ripple/wiki/graph-library): exploring and updating RDF data, SPARQL support, datatype conversion
-        * [logic library](https://github.com/joshsh/ripple/wiki/logic-library): logical operations, looping and branching
-        * [math library](https://github.com/joshsh/ripple/wiki/math-library): arithmetic, trigonometry, random numbers, etc. 
-        * [stack library](https://github.com/joshsh/ripple/wiki/stack-library): basic application primitives, stack-shuffling primitives inherited from [Joy](http://en.wikipedia.org/wiki/Joy_(programming_language)
-        * [stream library](https://github.com/joshsh/ripple/wiki/stream-library): stream splitting and intersection, filters for deduplication and pruning
-        * [string library](https://github.com/joshsh/ripple/wiki/string-library): string manipulation primitives inherited from Java
-        * [system library](https://github.com/joshsh/ripple/wiki/system-library): external scripting, system calls and network operations
+        * [control library](https://github.com/joshsh/ripple/wiki/control-library): mappings and program flow, regular expressions, looping and branching
+        * [data library](https://github.com/joshsh/ripple/wiki/data-library): atomic values and datatypes, comparison, type conversion
+        * [graph library](https://github.com/joshsh/ripple/wiki/graph-library): reading and writing RDF statements, SPARQL support, key/value objects and JSON
+        * [logic library](https://github.com/joshsh/ripple/wiki/logic-library): boolean algebra
+        * [math library](https://github.com/joshsh/ripple/wiki/math-library): arithmetic, roots and exponentials, trigonometry 
+        * [stack library](https://github.com/joshsh/ripple/wiki/stack-library): list- and stack-oriented primitives inherited from [Joy](http://en.wikipedia.org/wiki/Joy_(programming_language)
+        * [stream library](https://github.com/joshsh/ripple/wiki/stream-library): stream splitting and intersection, filters for deduplication and pruning, closed-world operations
+        * [string library](https://github.com/joshsh/ripple/wiki/string-library): string manipulation
+        * [system library](https://github.com/joshsh/ripple/wiki/system-library): system calls and network operations, other scripting languages
     * Extensions
         * [media library](https://github.com/joshsh/ripple/wiki/media-library): primitives for playing audio, showing images, and speaking text
         * [blueprints library](https://github.com/joshsh/ripple/wiki/blueprints-library): support for Blueprints and the [Property Graph](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) data model
