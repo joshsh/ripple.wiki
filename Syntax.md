@@ -1,8 +1,8 @@
 Ripple defines its own human-readable syntax for queries and commands, which is what you see in the examples throughout this wiki.
-At a high level, it resembles [Forth](http://en.wikipedia.org/wiki/Forth_&#40;programming_language&#41;) and other stack-oriented syntaxes,
-but in most of the details it follows the [Turtle](http://www.dajobe.org/2004/01/turtle/ Turtle) RDF triple language, which in turn is based on [Notation3](http://www.w3.org/DesignIssues/Notation3).
+In terms of semantics, Ripple resembles [Forth](http://en.wikipedia.org/wiki/Forth_&#40;programming_language&#41;) and other stack-oriented languages,
+but the syntax generally follows the [Turtle](http://www.dajobe.org/2004/01/turtle/ Turtle) RDF triple language, which in turn is based on [Notation3](http://www.w3.org/DesignIssues/Notation3).
 Where not otherwise stated, Ripple syntax may be assumed to be identical to Turtle's.
-The main difference is that the high-level constructs of Turtle are directives and triple-generating statements, whereas the high-level constructs of Ripple are directives and RDF lists representing path-based queries.
+The main difference is that the high-level constructs of Turtle are directives and triple-generating statements, whereas the high-level constructs of Ripple are commands and RDF lists representing path-based queries.
 Apart from lists and program definitions, Ripple excludes all syntax for the generation of triples, whereas it adds syntax for common components of Ripple programs, such as application operators.
 
 ## High-level syntax
