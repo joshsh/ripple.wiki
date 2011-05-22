@@ -64,7 +64,7 @@ Apart from natural-language text, there are a number of other resources associat
   [18]  <http://dbpedia.org/resource/Category:Beijing>
 ```
 (Informative RDF descriptions omitted from query results from now on).
-These are categories of resources which contain Beijing.
+These are categories of resources which contain Beijing as a topic, in no particular order.
 What are some other topics in the same categories?
 Evidently, DBpedia provides backlinks from categories to topics, because taking a step forward through the `dcterms:subject` mapping,
 and then back again through the inverse mapping,
@@ -78,24 +78,34 @@ gives us a number of "related" resources:
   [...]
   [678]  dbr:Tianjin
 ```
+You'll notice that Beijing itself is one of the solutions to the query, as we can get back to Beijing through the same `dcterms:subject` statement which took us to its categories.
 
 ### Eliminating duplicates
 
 Looking through the query results above, we see that there are a lot of repeated items.
 When there are multiple paths to a solution (e.g. through RDF statements that are provided in multiple documents), Ripple will produce that solution more than once.
 We can filter out the duplicates using `distinct` (see the [[stream library]]):
-
-7)  :beijing. dcterms:subject. dcterms:subject~. 0 2 ary. distinct.
-
-  [1]  dbr:Beijing 0
-  [2]  dbr:One-dog_policy 0
-  [3]  dbr:Beijing_Economic_and_Technological_Development_Area 0
-  [...]
-  [169]  <http://dbpedia.org/resource/Ly%C5%BEbice> 0
 ```
+7)  :beijing. dcterms:subject. dcterms:subject~. distinct.
+
+  [1]  dbr:Beijing
+  [2]  dbr:One-dog_policy
+  [3]  dbr:Beijing_Economic_and_Technological_Development_Area
+  [...]
+  [169]  <http://dbpedia.org/resource/Ly%C5%BEbice>
+```
+
+### Going farther afield
+
+Why stop at 169 resources?  Let's gather some more data.  First, let's give that `dcterms:subject` construction a name:
+```
+8)  @list related-topics: dcterms:subject. dcterms:subject~. distinct.
+```
+
 
 ### It's a stack!
 
+So far, we have hopped from one resource to the next while ignoring 
 
 
 
