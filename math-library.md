@@ -495,6 +495,25 @@ Example:
   [1]  -3.141592653589793E0
 ```
 
+### atan2
+
+This primitive applies the [atan2](http://en.wikipedia.org/wiki/Atan2) function to two numbers x and y, finding the angle between the positive x axis and the vector (x, y).
+It expects two, numeric values at the top of the stack: x and y.
+It pops the arguments from the stack, converts them to a floating-point values if necessary, then pushes their atan2 value.
+
+This primitive has no specially-defined inverse.
+
+Example:
+```java
+1)  1 1 atan2.
+
+  [1]  0.7853981633974483E0
+
+2)  -1 -1 atan2.
+
+  [1]  -2.356194490192345E0
+```
+
 ### cos
 
 This primitive finds the cosine of a number.
