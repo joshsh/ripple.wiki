@@ -1,7 +1,7 @@
 The `media:` library is an extension which supports three basic multimedia operations: playing MIDI files, displaying images, and speaking text.
 Compared with the core Ripple libraries, this one has "toy" status, but who knows... maybe you'll find it useful.
 
-In order to use these primitives with Ripple Java, you need to build the ripple-media module from source or import it using Maven (see [[Running Ripple]]).
+In order to use these primitives with the Ripple Java implementation, you need to build the ripple-media module from source or import it using Maven (see [[Running Ripple]]).
 For a media-enabled Ripple command line, use ripple-media.sh:
 
 ```bash
