@@ -45,7 +45,7 @@ Examples:
 
 Ripple provides a [total order](http://en.wikipedia.org/wiki/Total_order) which is used for sorting, memoizing and equality checking on values in the Ripple environment.
 
-In general, Ripple values of the same or equivalent classes (for example, native numeric values in Ripple and certain numeric-typed RDF literals are considered equivalent) are compared according to their own internal rules, while values of non-equivalent classes use a global class comparator.
+In general, Ripple values of the same or equivalent classes (for example, native numeric values in Ripple and certain numeric-typed RDF literals are considered equivalent) are compared according to their own internal rules (for example, all numbers are compared against each other via the total order of real numbers), while values of non-equivalent classes use a global class comparator.
 
 ### compare
 
@@ -118,7 +118,7 @@ It expects two arguments **a** and **b** at the top of the stack, which do not n
 (however, if they are numbers, the total order of real numbers will apply).
 It pops the arguments from the stack and pushes the value `true` if a is strictly greater than b, otherwise `false`.
 
-This primitive has no special inverse.
+This primitive is equivalent to the construction `compare. 1 eq`.
 
 Examples:
 ```java
@@ -142,7 +142,7 @@ It expects two arguments **a** and **b** at the top of the stack, which do not n
 (however, if they are numbers, the total order of real numbers will apply).
 It pops the arguments from the stack and pushes the value `true` if a is strictly less than b, otherwise `false`.
 
-This primitive has no special inverse.
+This primitive is equivalent to the construction `compare. -1 eq`.
 
 Examples:
 ```java
