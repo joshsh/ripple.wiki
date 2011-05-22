@@ -3,9 +3,9 @@ The `blueprints:` library is an extension for interfacing with the [Blueprints](
 Note that there is another scripting language, [Gremlin](https://github.com/tinkerpop/gremlin/wiki), which was heavily influenced by Ripple and was built especially for Property Graphs.
 Gremlin is tightly coupled with the Java environment and makes it easy to manipulate and traverse Property Graphs at the command line.
 
-This extension allows you to make calls to Gremlin (using the `extras:script` primitive) in order to create graphs and select starting points for traversal,
-while using Ripple for the actual graph crunching.
-After you have a reference to a Blueprints node or edge, you can traverse the graph using `head` and `tail`, look up edge labels and vertex/edge ids with `label` and `id`, respectively, and find properties and values using the key/value primitives (see the [[extras library]]).
+This extension allows you to make calls to Gremlin (using the `system:script` primitive... see the [[system library]]) in order to create graphs and select vertices and edges as starting points,
+while using Ripple for the actual graph traversal.
+After you have a reference to a Blueprints node or edge, you can traverse the graph using `head` and `tail`, look up edge labels and vertex/edge ids with `label` and `id`, respectively, and find properties and values using key/value mappings (see the [[graph library]]).
 
 In order to use the Blueprints extension, you can either build Ripple Java from source (see [[Running Ripple]]) and execute the `ripple-blueprints.sh` script in the `ripple-blueprints` subdirectory, or import the extension into another Maven-based project by adding the following to your Maven POM:
 
