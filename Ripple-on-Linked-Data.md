@@ -13,7 +13,7 @@ Below is an example ....
 
 ### Starting from DBpedia...
 
-Let's start traversing from DBpedia, the de-facto central hub of the Web of Data.
+Let's start traversing from [DBpedia](http://dbpedia.org), the de-facto central hub of the Web of Data.
 We'll pick a resource and give it a handy alias (a list which wraps the URI of the resource):
 ```
 1) @list beijing: <http://dbpedia.org/resource/Beijing>
@@ -53,7 +53,8 @@ If we want, we can grab just the English-language comment using a filter:
 
 ### Finding related things
 
-Apart from natural-language text, there are a number of other resources associated with Beijing through various RDF predicates.  Here are a few:
+Apart from natural-language text, there are a number of other resources associated with Beijing through various RDF predicates.
+A couple of predicates which might catch our eye are `owl:sameAs` and `dcterms:subject`.  E.g.
 ```
 5)  :beijing. dcterms:subject.                                  
 
@@ -63,7 +64,7 @@ Apart from natural-language text, there are a number of other resources associat
   [...]
   [18]  <http://dbpedia.org/resource/Category:Beijing>
 ```
-(Informative RDF descriptions omitted from query results from now on).
+This query will take a few moments to finish, as Ripple causes each of the URIs in the solutions to be dereferenced (in order to display informative RDF metadata about each one, omitted from the wiki page from this point on).
 These are categories of resources which contain Beijing as a topic, in no particular order.
 What are some other topics in the same categories?
 Evidently, DBpedia provides backlinks from categories to topics, because taking a step forward through the `dcterms:subject` mapping,
@@ -95,12 +96,103 @@ We can filter out the duplicates using `distinct` (see the [[stream library]]):
   [169]  <http://dbpedia.org/resource/Ly%C5%BEbice>
 ```
 
+### Give it a name
+
+Our path expression is getting a little long.
+We have two options for cutting it down to size: either we define a named program using the `@list` directive (see [[Commands]]), or we give the actual query result a name.
+Defining a program is a good idea if we want to be able to re-use the path in future sessions, or even publish it to an RDF data store.
+On the other hand, naming the query result is a good idea if we're just exploring, and want to avoid excess typing or re-computing of intermediate results.
+To give it a name, just append an `= x` to the query (or even after evaluation of the query, on the next line), where `x` is a new keyword:
+```
+8)  :beijing. dcterms:subject. dcterms:subject~. distinct. = x
+
+  [1]  dbr:Beijing
+  [2]  dbr:One-dog_policy
+  [3]  dbr:Beijing_Economic_and_Technological_Development_Area
+  [...]
+  [169]  <http://dbpedia.org/resource/Ly%C5%BEbice>
+```
+Now we can "replay" the query result by applying `x`:
+```
+9)  x.
+
+  [1]  dbr:Beijing
+  [2]  dbr:One-dog_policy
+  [3]  dbr:Shanghai
+  [4]  dbr:Beijing_Economic_and_Technological_Development_Area
+  [...]
+  [169]  dbr:Barcelona
+```
+
+### It's a stack!
+
+There are a lot of resources in the above list.
+Some of them are obviously related to Beijing, such as Shanghai, while others are less obvious, like Barcelona.
+Seeing as Ripple is a stack language, let's put a little more information on the stack.
+All we have to do is to duplicate Beijing and the category resource so they remain on the stack after we traverse to the "related resources", i.e.
+```
+10)  :beijing. dup. dcterms:subject. dup. dcterms:subject~. distinct. = y
+
+  [1]  dbr:Beijing <http://dbpedia.org/resource/Category:Beijing> dbr:Beijing
+  [2]  dbr:Beijing <http://dbpedia.org/resource/Category:Beijing> dbr:One-dog_policy
+  [3]  dbr:Beijing <http://dbpedia.org/resource/Category:Independent_cities> dbr:Shanghai
+  [4]  dbr:Beijing <http://dbpedia.org/resource/Category:Beijing> dbr:Beijing_Economic_and_Technological_Development_Area
+  [...]
+  [187]  dbr:Beijing <http://dbpedia.org/resource/Category:Host_cities_of_the_Summer_Olympic_Games> dbr:Barcelona
+```
+Now we can see that Beijing and Shanghai are both independent cities, while Beijing and Barcelona were both host cities of the summer Olympics.
+It's starting to look like "relatedness" via shared categories is a pretty broad relationship, so let's also filter on location.
+
+### Into GeoNames
+
+Backing up a little, one of the `owl:sameAs` links we noticed earlier points from the DBpedia resource for Beijing to the [GeoNames](http://www.geonames.org/) resource for Beijing:
+```
+10)  :beijing. owl:sameAs.
+
+  [1]  <http://sws.geonames.org/1816670/>
+          rdf:type
+             gn:Feature;
+          gn:name
+             "Beijing";
+          wgspos:lat
+             "39.9075";
+          wgspos:long
+             "116.39723";
+          gn:parentFeature
+             <http://sws.geonames.org/2038349/>;
+  [...]
+```
+We notice that each location in GeoNames has a latitude and longitude, which we can use in order to find places which are not only "related to", but also nearby to Beijing in space.
+Let's define a quick-and-dirty distance function:
+```
+11)  @list x sq: x x mul.
+12)  @list d wrap: d 360 gt. (d 360 sub.) (d) branch.
+13)  @list lon1 lat1 lon2 lat2 haversin-kludge: \
+14)      lon2 lon1 sub. abs. :wrap. :sq. \
+15)      lat2 lat1 sub. :sq. \
+16)      add. sqrt. (0 gt.) require.
+17)  @list p lonlat: p wgspos:long. to-double. p wgspos:lat. to-double.
+18)  @list p1 p2 distance: p1 :lonlat. p2 :lonlat. :haversin-kludge. 180 div.
+19)  @list p1 p2 with-dist: p1 p2 p1 p2 :distance. 3 ary.
+```
+This will give us a value of 0 when two resources share the same location, while it will give a value of around 1 when they're as far apart as possible.
+Now we can apply it to Beijing and related places:
+```
+20)  y. popd. :with-dist.
+
+
+dbr:Beijing dbr:Barcelona 0.6345432759953752E0
+
+y. pop. popd. :with-dist.
 ### Going farther afield
 
 Why stop at 169 resources?  Let's gather some more data.  First, let's give that `dcterms:subject` construction a name:
 ```
 8)  @list related-topics: dcterms:subject. dcterms:subject~. distinct.
 ```
+
+
+
 
 
 ### It's a stack!
