@@ -2,7 +2,7 @@ The `media:` library is an extension which supports three basic multimedia opera
 Compared with the core Ripple libraries, this one has "toy" status, but who knows... maybe you'll find it useful.
 
 In order to use it with the Ripple Java implementation, you need to build the ripple-media module from source or import it using Maven (see [[Running Ripple]]).
-For a media-enabled Ripple command line, use ripple-media.sh:
+For a media-enabled Ripple command line, use `ripple-media.sh`:
 
 ```bash
 cd ripple-media/
@@ -11,7 +11,7 @@ cd ripple-media/
 
 Naturally, you must run the script on your local machine (or at any rate, one with a graphical desktop and audio output) in order to get the benefit of these primitives.
 
-To use the library in another project, include the full path `net.fortytwo.ripple.libs.media.MediaLibrary` in the `libraries.txt` file which Ripple loads on initialization, i.e. use [this file](https://github.com/joshsh/ripple/blob/master/ripple-media/src/main/resources/net/fortytwo/ripple/libraries.txt).
+To use the library in another project, include the full class name `net.fortytwo.ripple.libs.media.MediaLibrary` in the `libraries.txt` file which Ripple loads on initialization, i.e. use [this file](https://github.com/joshsh/ripple/blob/master/ripple-media/src/main/resources/net/fortytwo/ripple/libraries.txt).
 
 ### play
 
