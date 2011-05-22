@@ -17,7 +17,7 @@ This implementation is written in Java and includes an interactive command-line 
     * Ripple on [JSON](https://github.com/joshsh/ripple/wiki/ripple-on-json): ...
     * Ripple on [Blueprints](https://github.com/joshsh/ripple/wiki/ripple-on-blueprints): ...
 * Language reference
-    * [Syntax](https://github.com/joshsh/ripple/wiki/Syntax): Ripple's [Turtle](http://www.w3.org/TeamSubmission/turtle/)-like syntax for commands and queries
+    * [Syntax](https://github.com/joshsh/ripple/wiki/Syntax): Ripple's RDF-oriented syntax for commands and queries
     * [Commands](https://github.com/joshsh/ripple/wiki/Commands): how to define programs and inspect the scripting environment
 * Libraries and primitives
     * Core libraries
