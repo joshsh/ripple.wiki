@@ -29,7 +29,7 @@ In order to use the Blueprints extension, you can either build Ripple Java from 
         </dependency>
 ```
 
-You should make sure that the file `net/fortytwo/ripplelibraries.txt` in your classpath matches [the file provided](https://github.com/joshsh/ripple/blob/master/ripple-blueprints/src/main/resources/net/fortytwo/ripple/libraries.txt) with the extension source code.
+You should make sure that the file `net/fortytwo/ripple/libraries.txt` in your classpath matches [the file provided](https://github.com/joshsh/ripple/blob/master/ripple-blueprints/src/main/resources/net/fortytwo/ripple/libraries.txt) with the extension source code.
 Specifically, it must contain the line `net.fortytwo.ripple.libs.blueprints.BlueprintsLibrary`.
 
 ### head
