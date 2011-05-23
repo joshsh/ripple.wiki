@@ -45,7 +45,13 @@ Examples:
 
 Ripple provides a [total order](http://en.wikipedia.org/wiki/Total_order) which is used for sorting, memoizing and equality checking on values in the Ripple environment.
 
-In general, Ripple values of the same or equivalent classes (for example, native numeric values in Ripple and certain numeric-typed RDF literals are considered equivalent) are compared according to their own internal rules (for example, all numbers are compared against each other via the total order of real numbers), while values of non-equivalent classes use a global class comparator.
+In general, Ripple values of the same or equivalent classes (for example, native numeric values in Ripple and certain numeric-typed RDF literals are considered equivalent) are compared according to their own internal rules, including:
+
+* numbers use the total order of real numbers
+* strings use string comparison
+* lists use recursive, entry-wise comparison
+
+Values of non-equivalent classes use a global class comparator.
 
 ### compare
 
@@ -86,6 +92,18 @@ Examples:
 7)  "one" "two" compare.
 
   [1]  -1
+
+8)  "forty-two" "forty-three" compare.
+
+  [1]  1
+
+9)  (1 2 3) (1 2) compare.
+
+  [1]  1
+
+10)  (1 2 3) (1 2 3.0) compare.
+
+  [1]  0
 ```
 
 ### equal
@@ -114,8 +132,7 @@ Examples:
 ### gt
 
 This primitive compares two values according to Ripple's total order.
-It expects two arguments **a** and **b** at the top of the stack, which do not need to be numbers
-(however, if they are numbers, the total order of real numbers will apply).
+It expects two arguments **a** and **b** at the top of the stack.
 It pops the arguments from the stack and pushes the value `true` if a is strictly greater than b, otherwise `false`.
 
 This primitive is equivalent to the construction `compare. 1 eq`.
@@ -135,11 +152,33 @@ Examples:
   [1]  true
 ```
 
+### gte
+
+This primitive compares two values according to Ripple's total order.
+It expects two arguments **a** and **b** at the top of the stack.
+It pops the arguments from the stack and pushes the value `true` if a is greater than _or equal to_ b, otherwise `false`.
+
+This primitive is equivalent to the construction `lt. not`.
+
+Examples:
+```java
+1)  (1 2) (1) gte.
+
+  [1]  true
+
+2)  (1 2) (1 2) gte.
+
+  [1]  true
+
+3)  (1 2) (1 2 3) gte.
+
+  [1]  false
+```
+
 ### lt
 
 This primitive compares two values according to Ripple's total order.
-It expects two arguments **a** and **b** at the top of the stack, which do not need to be numbers
-(however, if they are numbers, the total order of real numbers will apply).
+It expects two arguments **a** and **b** at the top of the stack.
 It pops the arguments from the stack and pushes the value `true` if a is strictly less than b, otherwise `false`.
 
 This primitive is equivalent to the construction `compare. -1 eq`.
@@ -153,6 +192,29 @@ Examples:
 2)  0 <http://example.org/42> lt.
 
   [1]  true
+```
+
+### lte
+
+This primitive compares two values according to Ripple's total order.
+It expects two arguments **a** and **b** at the top of the stack.
+It pops the arguments from the stack and pushes the value `true` if a is less than _or equal to_ b, otherwise `false`.
+
+This primitive is equivalent to the construction `gt. not`.
+
+Examples:
+```java
+1)  -1 1 lte.
+
+  [1]  true
+
+2)  1 1 lte.
+
+  [1]  true
+
+3)  1 -1 lte.
+
+  [1]  false
 ```
 
 ## Type conversion
