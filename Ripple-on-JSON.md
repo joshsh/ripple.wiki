@@ -28,57 +28,76 @@ The `graph:to-json` primitive provides the parser, while key/value predicates (s
 
 2)  :j.
 
-   [1]  {"foo":true,"bar":[6,9,42]}
+  [1]  {"foo":true,"bar":[6,9,42]}
 ```
 
 Now we can traverse as far into the hierarchy as we want:
 ```
-2)  :j. "foo".
+3)  :j. "foo".
 
-   [1]  true
+  [1]  true
 
-3)  :j. "bar". each.
+4)  :j. "bar". each.
 
   [1]  6
   [2]  9
   [3]  42
 ```
 
-Note that JSON arrays become lists in Ripple, while booleans become xsd:boolean values, and numbers become xsd:integer, xsd:long or xsd:double values.  Here's an example which uses the Twitter data mentioned above:
+We can also use the key/value primitives to find all keys, values, or key/value pairs of the object:
 ```
-4)  # Fetches Twitter Places JSON from Twitter's REST API
-5)  # id: a place id (e.g. "90942366be65cd2c")
-6)  @list id twitter-place: \\\\
-7)      "http://api.twitter.com/1/geo/id/" id concat. \\\\
-8)      ".json" concat. \\\\
-9)      to-uri. get. to-json.
-10)
-11)  # Fetches the parent features of a place
-12)  # place: the JSON of an already-fetched place
-13)  @list place parent-place: \\\\
-14)      place "contained_within". each. \\\\
-15)      "id". :twitter-place.
+5)  :j. keys.
+
+  [1]  "foo"
+  [2]  "bar"
+
+6)  :j. values.
+
+  [1]  true
+  [2]  (6 9 42)
+
+7)  :j. key-values.
+
+  [1]  "foo" true
+  [2]  "bar" (6 9 42)
+```
+
+Note that JSON arrays become lists in Ripple, while booleans become xsd:boolean values, and numbers become xsd:integer, xsd:long or xsd:double values.
+Here's an example which uses the Twitter data mentioned above:
+```
+8)  # Fetches Twitter Places JSON from Twitter's REST API
+9)  # id: a place id (e.g. "90942366be65cd2c")
+10)  @list id twitter-place: \\\\
+11)      "http://api.twitter.com/1/geo/id/" id concat. \\\\
+12)      ".json" concat. \\\\
+13)      to-uri. get. to-json.
+14)
+15)  # Fetches the parent features of a place
+16)  # place: the JSON of an already-fetched place
+17)  @list place parent-place: \\\\
+18)      place "contained_within". each. \\\\
+19)      "id". :twitter-place.
 ```
 
 These two mappings allow us to turn a Twitter Places id into a native JSON object after fetching the corresponding JSON document from Twitter, and to continue traversing to places described in other JSON documents:
 ```
-16)  @list embarcadero: "90942366be65cd2c" :twitter-place.
+20)  @list embarcadero: "90942366be65cd2c" :twitter-place.
   
-17)  :embarcadero.
+21)  :embarcadero.
 
    [1]  {"id":"90942366be65cd2c","bounding_box":{"type":"Polygon","coordinates": ... }}
 ```
 
 Now we can get the name of the neighborhood:
 ```
-18)  :embarcadero. "name".
+22)  :embarcadero. "name".
 
    [1]  "The Embarcadero"
 ```
 
 ... the higher-level places it is contained in:
 ```
-19)  :embarcadero. :parent-place* "full_name".
+23)  :embarcadero. :parent-place* "full_name".
 
    [1]  "The Embarcadero, San Francisco"
    [2]  "San Francisco, CA"
@@ -88,7 +107,7 @@ Now we can get the name of the neighborhood:
 
 ...and so on:
 ```
-20)  :embarcadero. :parent-place{2} "geometry". "coordinates". each. each.
+24)  :embarcadero. :parent-place{2} "geometry". "coordinates". each. each.
 
    [1]  (-124.482003E0 32.528832E0)
    [2]  (-114.131211E0 32.528832E0)
