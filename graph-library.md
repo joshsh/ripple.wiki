@@ -7,6 +7,14 @@ Note: in all of the RDF graph primitives, the default graph context is represent
 Key/value objects are an abstract class of items annotated with key/value pairs.
 For example, the [JSON](http://en.wikipedia.org/wiki/JSON) objects produced by `to-json` (see below) are key/value objects in which keys are strings and values are strings, numbers, boolean values, arrays or further key/value JSON objects.
 
+You can navigate from a key/value object through a key into a value using a **key/value predicate**, which is simply a string.
+For example, if the key/value object named `:arthur` has a "name" property, you can retrieve its value with the construction `"name".`:
+```
+1)  :arthur "name".
+
+   [1]  "Arthur Dent"
+```
+
 Key/value objects are also used in connection with the [[blueprints library]].
 
 ### to-json
