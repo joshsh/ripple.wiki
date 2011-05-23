@@ -421,7 +421,7 @@ Example:
 This primitive has the effect of an `uncons` operation followed by a `swap` operation.
 
 Example:
-```
+```java
 1)  (1 2 3) unswons.
 
   [1]  (2 3) 1
