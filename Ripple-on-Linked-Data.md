@@ -4,7 +4,7 @@ but you can also mix general-purpose computational steps into traversal paths.
 This allows you to combine simple property paths with more sophisticated filters (like Unix pipelines for RDF graph data) without departing from the path-like syntax.
 
 Ripple's default RDF query layer, [[LinkedDataSail]], gives you a dynamic view of the Web of Data which can be queried like a single, monolithic database.
-As you explore different areas of the Semantic Web, new data is pulled in by LinkedDataSail in order to answer RDF path -styled queries,
+As you explore different areas of the Semantic Web, new data is pulled in by LinkedDataSail in order to answer queries,
 incrementally as you traverse through the sequence RDF predicates in the path.
 Since Ripple programs are evaluated in a well-defined order, you can reason about the data you'll get back in response to queries.
 
