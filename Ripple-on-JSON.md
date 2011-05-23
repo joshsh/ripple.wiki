@@ -88,7 +88,7 @@ Now we can get the name of the neighborhood:
 
 ...and so on:
 ```
-20  :embarcadero. :parent-place{2} "geometry". "coordinates". each. each.
+20)  :embarcadero. :parent-place{2} "geometry". "coordinates". each. each.
 
    [1]  (-124.482003E0 32.528832E0)
    [2]  (-114.131211E0 32.528832E0)
