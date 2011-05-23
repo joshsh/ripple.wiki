@@ -133,6 +133,33 @@ Examples:
   [5]  "Jim Hughes"
 ```
 
+### order
+
+This is a closed-world primitive which produces its solutions according to Ripple's total order.
+It takes any stack and applies Ripple's default lazy evaluator to that stack.
+After all solutions have been gathered, it sorts the solution set and produces it in order of lowest to highest.
+
+Examples:
+```java
+1)  <http://identi.ca/rss> rss:items. members. dup. dc11:date.
+
+  [1]  <http://identi.ca/rss> "2011-05-20T09:30:03+00:00"
+  [2]  <http://identi.ca/notice/73943871> "2011-05-20T09:29:05+00:00"
+  [3]  <http://identi.ca/notice/73943704> "2011-05-20T09:27:26+00:00"
+  [4]  <http://identi.ca/notice/73943707> "2011-05-20T09:27:27+00:00"
+  [5]  <http://identi.ca/notice/73943897> "2011-05-20T09:29:18+00:00"
+  [...]
+
+2)  <http://identi.ca/rss> rss:items. members. dup. dc11:date. order.
+
+  [1]  <http://identi.ca/notice/73943376> "2011-05-20T09:25:04+00:00"
+  [2]  <http://identi.ca/notice/73943410> "2011-05-20T09:25:21+00:00"
+  [3]  <http://identi.ca/notice/73943419> "2011-05-20T09:25:22+00:00"
+  [4]  <http://identi.ca/notice/73943420> "2011-05-20T09:25:23+00:00"
+  [5]  <http://identi.ca/notice/73943450> "2011-05-20T09:25:28+00:00"
+  [...]
+```
+
 ### scrap
 
 This is the simplest possible primitive: it requires no arguments and it produces no solutions, regardless of its input.
