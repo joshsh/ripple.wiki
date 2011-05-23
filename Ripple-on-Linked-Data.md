@@ -1,15 +1,14 @@
 Ripple was designed for use with [Linked Data](http://linkeddata.org/).
 Ripple programs are a superset of the RDF [Property Paths](http://www.w3.org/TR/sparql11-query/#propertypaths) now available in the SPARQL query language,
-but also mixes general-purpose computational steps into traversal paths.
-This allows you to easily combine simple property paths with more sophisticated filters, like Unix pipelines for RDF graph data, without departing from the path-like syntax.
+but you can also mix general-purpose computational steps into traversal paths.
+This allows you to combine simple property paths with more sophisticated filters (like Unix pipelines for RDF graph data) without departing from the path-like syntax.
 
 Ripple's default RDF query layer, [[LinkedDataSail]], gives you a dynamic view of the Web of Data which can be queried like a single, monolithic database.
-As you explore different regions of the Semantic Web, new data is pulled in by LinkedDataSail in order to answer RDF path -styled queries,
+As you explore different areas of the Semantic Web, new data is pulled in by LinkedDataSail in order to answer RDF path -styled queries,
 incrementally as you traverse through the sequence RDF predicates in the path.
 Since Ripple programs are evaluated in a well-defined order, you can reason about the data you'll get back in response to queries.
 
-Below is an example ....
-...see [[Running Ripple]]
+The examples below illustrate some of the main ideas for exploring Linked Data at the Ripple command line (see [[Running Ripple]]).
 
 ### Starting from DBpedia...
 
@@ -33,9 +32,11 @@ You can dequote the list and begin exploring the Linked Data neighborhood of the
 ```
 That will have cause the URI of the city of Beijing to be dereferenced.
 In other words, LinkedDataSail has issued an HTTP GET request for the URI, which DBpedia has answered with an RDF document describing Beijing.
-By default, the Ripple command line will show you some of that information beneath the URI itself.
+That document has been parsed and cached in LinkedDataSail, then used to answer queries from that point on.
+Whenever LinkedDataSail receives a query for information about new resource, it attempts to fetch the corresponding document before proceeding to answer the query.
 
-There's natural language text like comments in various languages:
+By default, the Ripple command line will show you some of that information beneath the URI itself (for reasons of space, this will be omitted from most of the examples).
+For Beijing, there's natural language text such as comments in various languages:
 ```
 3)  :beijing. rdfs:comment.
 
@@ -50,6 +51,7 @@ If we want, we can grab just the English-language comment using a filter:
 
   [1]  "Beijing, also known as Peking, is a metropolis in northern China, and the capital of the People's Republic of China. Governed as a municipality under direct administration of the central government, Beijing borders Hebei Province to the north, west, south, and for a small section in the east, and Tianjin Municipality to the southeast. Beijing is one of the Four Great Ancient Capitals of China. Beijing is divided into 14 urban and suburban districts and two rural counties."@en
 ```
+The filter `(lang. "en" equal.) require.` says "look at the topmost item on the stack, which should be a literal.  Find the language of the literal.  If the item is not a literal, or if there is no language or if the language is not English, then this stack is not a solution (so don't include it in the query results)".
 
 ### Finding related things
 
@@ -64,12 +66,11 @@ A couple of predicates which might catch our eye are `owl:sameAs` and `dcterms:s
   [...]
   [18]  <http://dbpedia.org/resource/Category:Beijing>
 ```
-This query will take a few moments to finish, as Ripple causes each of the URIs in the solutions to be dereferenced (in order to display informative RDF metadata about each one, omitted from the wiki page from this point on).
+This query will take a few moments to finish, as LinkedDataSail has a few new URIs to dereference.
 These are categories of resources which contain Beijing as a topic, in no particular order.
-What are some other topics in the same categories?
+Lets find some other topics in the same categories.
 Evidently, DBpedia provides backlinks from categories to topics, because taking a step forward through the `dcterms:subject` mapping,
-and then back again through the inverse mapping,
-gives us a number of "related" resources:
+and then back again through the inverse mapping, gives us a number of "related" resources:
 ```
 6)  :beijing. dcterms:subject. dcterms:subject~.
 
@@ -100,7 +101,7 @@ We can filter out the duplicates using `distinct` (see the [[stream library]]):
 
 Our path expression is getting a little long.
 We have two options for cutting it down to size: either we define a named program using the `@list` directive (see [[Commands]]), or we give the actual query result a name.
-Defining a program is a good idea if we want to be able to re-use the path in future sessions, or even publish it to an RDF data store.
+Defining a program is a good idea if we want to be able to re-use the path in future sessions, or even publish the path to an RDF data store.
 On the other hand, naming the query result is a good idea if we're just exploring, and want to avoid excess typing or re-computing of intermediate results.
 To give it a name, just append an `= x` to the query (or even after evaluation of the query, on the next line), where `x` is a new keyword:
 ```
@@ -126,9 +127,9 @@ Now we can "replay" the query result by applying `x`:
 
 ### It's a stack!
 
-There are a lot of resources in the above list.
+Even after elimination of duplicates, here are a lot of resources in the above list.
 Some of them are obviously related to Beijing, such as Shanghai, while others are less obvious, like Barcelona.
-Seeing as Ripple is a stack language, let's put a little more information on the stack.
+Seeing as Ripple is a stack language, let's put a little more information on the stack, to make things a bit clearer.
 All we have to do is to duplicate Beijing and the category resource so they remain on the stack after we traverse to the "related resources", i.e.
 ```
 10)  :beijing. dup. dcterms:subject. dup. dcterms:subject~. distinct. = y
@@ -141,13 +142,13 @@ All we have to do is to duplicate Beijing and the category resource so they rema
   [187]  dbr:Beijing <http://dbpedia.org/resource/Category:Host_cities_of_the_Summer_Olympic_Games> dbr:Barcelona
 ```
 Now we can see that Beijing and Shanghai are both independent cities, while Beijing and Barcelona were both host cities of the summer Olympics.
-It's starting to look like "relatedness" via shared categories is a pretty broad relationship, so let's also filter on location.
+So far, so good, but it's starting to look like "relatedness" via shared categories is a pretty broad relationship, so let's also filter on location.
 
 ### Into GeoNames
 
 Backing up a little, one of the `owl:sameAs` links we noticed earlier points from the DBpedia resource for Beijing to the [GeoNames](http://www.geonames.org/) resource for Beijing:
 ```
-10)  :beijing. owl:sameAs.
+11)  :beijing. owl:sameAs.
 
   [1]  <http://sws.geonames.org/1816670/>
           rdf:type
@@ -162,18 +163,18 @@ Backing up a little, one of the `owl:sameAs` links we noticed earlier points fro
              <http://sws.geonames.org/2038349/>;
   [...]
 ```
-We notice that each location in GeoNames has a latitude and longitude, which we can use in order to find places which are not only "related to", but also nearby to Beijing in space.
+We can see that each location in GeoNames has a latitude and longitude, which we can use in order to find places which are not only "related to", but also nearby to Beijing in space.
 Let's define a quick-and-dirty distance function:
 ```
-11)  @list x sq: x x mul.
-12)  @list d wrap: d 360 gt. (d 360 sub.) (d) branch.
-13)  @list lon1 lat1 lon2 lat2 haversin-kludge: \
-14)      lon2 lon1 sub. abs. :wrap. :sq. \
-15)      lat2 lat1 sub. :sq. \
-16)      add. sqrt. (0 gt.) require.
-17)  @list p lonlat: p wgspos:long. to-double. p wgspos:lat. to-double.
-18)  @list p1 p2 distance: p1 :lonlat. p2 :lonlat. :haversin-kludge. 180 div.
-19)  @list p1 p2 with-dist: p1 p2 p1 p2 :distance. 3 ary.
+12)  @list x sq: x x mul.
+13)  @list d wrap: d 360 gt. (d 360 sub.) (d) branch.
+14)  @list lon1 lat1 lon2 lat2 haversin-kludge: \
+15)      lon2 lon1 sub. abs. :wrap. :sq. \
+16)      lat2 lat1 sub. :sq. \
+17)      add. sqrt. (0 gt.) require.
+18)  @list p lonlat: p wgspos:long. to-double. p wgspos:lat. to-double.
+19)  @list p1 p2 distance: p1 :lonlat. p2 :lonlat. :haversin-kludge. 180 div.
+20)  @list p1 p2 with-dist: p1 p2 p1 p2 :distance. 3 ary.
 ```
 This will give us a value of 0 when two resources share the same location, while it will give a value of around 1 when they're as far apart as possible.
 Now we can apply it to Beijing and related places:
