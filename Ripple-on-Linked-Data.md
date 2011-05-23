@@ -17,7 +17,7 @@ We'll pick a resource and give it a handy alias (a list which wraps the URI of t
 ```
 1) @list beijing: <http://dbpedia.org/resource/Beijing>
 ```
-You can dequote the list and begin exploring the Linked Data neighborhood of the resource like so:
+You begin exploring the Linked Data neighborhood of the resource by applying (or "dequoting") the list:
 ```
 2) :beijing.
 
@@ -30,7 +30,7 @@ You can dequote the list and begin exploring the Linked Data neighborhood of the
              <http://dbpedia.org/resource/Category:Articles_including_recorded_pronunciations>,
              [...]
 ```
-That will have cause the URI of the city of Beijing to be dereferenced.
+That has caused the URI of the city of Beijing to be dereferenced.
 In other words, LinkedDataSail has issued an HTTP GET request for the URI, which DBpedia has answered with an RDF document describing Beijing.
 That document has been parsed and cached in LinkedDataSail, then used to answer queries from that point on.
 Whenever LinkedDataSail receives a query for information about new resource, it attempts to fetch the corresponding document before proceeding to answer the query.
