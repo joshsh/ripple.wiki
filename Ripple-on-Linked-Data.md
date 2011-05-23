@@ -1,5 +1,5 @@
 Ripple was designed for use with [Linked Data](http://linkeddata.org/).
-Ripple programs are a superset of the RDF [Property Paths](http://www.w3.org/TR/sparql11-query/#propertypaths) now available in the SPARQL query language,
+Ripple programs can express the RDF [Property Paths](http://www.w3.org/TR/sparql11-query/#propertypaths) now available in the SPARQL query language,
 but you can also mix general-purpose computational steps into traversal paths.
 This allows you to combine simple property paths with more sophisticated filters (like Unix pipelines for RDF graph data) without departing from the path-like syntax.
 
