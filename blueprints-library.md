@@ -9,7 +9,7 @@ If you're working at the lower levels of the API, you can instantiate Blueprints
 grab vertices and/or edges, and wrap them in [VertexValue](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/libs/blueprints/VertexValue.html) or [EdgeValue](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/ripple/libs/blueprints/EdgeValue.html) objects, respectively.
 After you have a reference to a Blueprints vertex or edge, you can traverse the graph using `head` and `tail`,
 look up edge labels and vertex/edge ids with `label` and `id`, respectively,
-and find properties and values using key/value mappings (see the [[graph library]]).
+and find properties and values using key/value predicates (see the [[graph library]]).
 
 In order to use the Blueprints extension, you can either build Ripple Java from source (see [[Running Ripple]]) and execute the `ripple-blueprints.sh` script in the `ripple-blueprints` subdirectory, or import the extension into another Maven-based project by adding the following to your Maven POM:
 
