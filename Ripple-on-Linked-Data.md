@@ -8,7 +8,7 @@ As you explore different areas of the Semantic Web, new data is pulled in by Lin
 incrementally as you traverse through the sequence RDF predicates in the path.
 Since Ripple programs are evaluated in a well-defined order, you can reason about the data you'll get back in response to queries.
 
-The examples below illustrate some of the main ideas for exploring Linked Data at the Ripple command line (see [[Running Ripple]]).
+The examples below illustrate some of the main ideas in exploring Linked Data at the Ripple command line (see [[Running Ripple]]).
 
 ### Starting from DBpedia...
 
