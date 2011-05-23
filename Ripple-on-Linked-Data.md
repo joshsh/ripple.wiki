@@ -184,7 +184,34 @@ Let's define a quick-and-dirty distance function:
 This will give us a value of 0 when two resources share the same location, while it will give a value of around 1 when they're as far apart as possible.
 Now we can apply it to Beijing and related places:
 ```
-20)  y. popd. :with-dist.
+26)  y. rolldown. :with-dist.
+
+  [1]  <http://dbpedia.org/resource/Category:Metropolitan_areas_of_China> dbr:Bohai_Economic_Rim dbr:Beijing 0.011642707215552911E0
+  [2]  <http://dbpedia.org/resource/Category:Host_cities_of_the_Summer_Olympic_Games> dbr:Paris dbr:Beijing 0.6355051911679347E0
+  [3]  <http://dbpedia.org/resource/Category:Host_cities_of_the_Summer_Olympic_Games> dbr:Stockholm dbr:Beijing 0.5568199106659997E0
+  [...]
+  [54]  <http://dbpedia.org/resource/Category:Capitals_in_Asia> dbr:Damascus dbr:Beijing 0.4464167538927126E0
+```
+What we now have on the stack are the category, the two topics (places), and an approximation of their distance.
+Anything which is not a place has been filtered out due to its lack of a longitude and latitude.
+There are quite a few near-duplicate solutions due to multiple shared categories between Beijing and some of these places, and because of the fact that GeoNames is not the only dataset with location information about them; we have picked up some variants in our path.
+
+### Sorting solutions
+
+To get the full benefit of our "distance" metric, we can now order solutions by increasing distance, using the closed-world `order` primitive (see the [[stream library]]):
+```
+27)  y. rolldown. :with-dist. order.
+
+  [1]  <http://dbpedia.org/resource/Category:North_China_Plain> dbr:Western_Hills dbr:Beijing 0.0012904689499344082E0
+  [2]  <http://dbpedia.org/resource/Category:Independent_cities> dbr:Tianjin dbr:Beijing 0.006176402148306225E0
+  [3]  <http://dbpedia.org/resource/Category:Municipalities_of_the_People%27s_Republic_of_China> dbr:Tianjin dbr:Beijing 0.006176402148306225E0
+  [...]
+  [54]  <http://dbpedia.org/resource/Category:Populated_places_established_in_the_5th_century_BC> dbr:Tangier dbr:Beijing 0.6792334949691136E0
+```
+
+That's all for now.  Happy crawling.
+
+
 
 
 dbr:Beijing dbr:Barcelona 0.6345432759953752E0
