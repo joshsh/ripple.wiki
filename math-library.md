@@ -129,49 +129,6 @@ Examples:
 
   [1]  -2
 ```
-### gt
-
-This primitive compares two values according to Ripple's natural order.
-It expects two arguments **a** and **b** at the top of the stack, which do not need to be numbers
-(however, if they are numbers, the total order of real numbers will apply).
-It pops the arguments from the stack and pushes the value `true` if a is strictly greater than b, otherwise `false`.
-
-This primitive has no special inverse.
-
-Examples:
-```java
-1)  42 0 gt.
-
-  [1]  true
-
-2)  42e0 42 gt.
-
-  [1]  false
-
-3)  "42" 42 gt.
-
-  [1]  true
-```
-
-### lt
-
-This primitive compares two values according to Ripple's natural order.
-It expects two arguments **a** and **b** at the top of the stack, which do not need to be numbers
-(however, if they are numbers, the total order of real numbers will apply).
-It pops the arguments from the stack and pushes the value `true` if a is strictly less than b, otherwise `false`.
-
-This primitive has no special inverse.
-
-Examples:
-```java
-1)  0 42e0 lt.
-
-  [1]  true
-
-2)  0 <http://example.org/42> lt.
-
-  [1]  true
-```
 
 ### mod
 
