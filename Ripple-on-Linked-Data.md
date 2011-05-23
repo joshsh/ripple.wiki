@@ -130,7 +130,7 @@ Now we can "replay" the query result by applying `x`:
 Even after elimination of duplicates, here are a lot of resources in the above list.
 Some of them are obviously related to Beijing, such as Shanghai, while others are less obvious, like Barcelona.
 Seeing as Ripple is a stack language, let's put a little more information on the stack, to make things a bit clearer.
-All we have to do is to duplicate Beijing and the category resource so they remain on the stack after we traverse to the "related resources", i.e.
+All we have to do is to duplicate Beijing and the category resource so they remain on the stack(s) after we traverse to the "related resources", i.e.
 ```
 10)  :beijing. dup. dcterms:subject. dup. dcterms:subject~. distinct. = y
 
@@ -167,14 +167,19 @@ We can see that each location in GeoNames has a latitude and longitude, which we
 Let's define a quick-and-dirty distance function:
 ```
 12)  @list x sq: x x mul.
-13)  @list d wrap: d 360 gt. (d 360 sub.) (d) branch.
-14)  @list lon1 lat1 lon2 lat2 haversin-kludge: \
-15)      lon2 lon1 sub. abs. :wrap. :sq. \
-16)      lat2 lat1 sub. :sq. \
-17)      add. sqrt. (0 gt.) require.
-18)  @list p lonlat: p wgspos:long. to-double. p wgspos:lat. to-double.
-19)  @list p1 p2 distance: p1 :lonlat. p2 :lonlat. :haversin-kludge. 180 div.
-20)  @list p1 p2 with-dist: p1 p2 p1 p2 :distance. 3 ary.
+13)
+14)  @list d wrap: d 360 gt. (d 360 sub.) (d) branch.
+15)
+16)  @list lon1 lat1 lon2 lat2 haversin-kludge: \
+17)      lon2 lon1 sub. abs. :wrap. :sq. \
+18)      lat2 lat1 sub. :sq. \
+19)      add. sqrt. (0 gt.) require.
+20)
+21)  @list p lonlat: p wgspos:long. to-double. p wgspos:lat. to-double.
+22)
+23)  @list p1 p2 distance: p1 :lonlat. p2 :lonlat. :haversin-kludge. 180 div.
+24)
+25)  @list p1 p2 with-dist: p1 p2 p1 p2 :distance. 3 ary.
 ```
 This will give us a value of 0 when two resources share the same location, while it will give a value of around 1 when they're as far apart as possible.
 Now we can apply it to Beijing and related places:
