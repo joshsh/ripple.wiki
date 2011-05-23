@@ -13,9 +13,8 @@ This implementation is written in Java and includes an interactive command-line 
 
 * [Running Ripple](https://github.com/joshsh/ripple/wiki/Running-Ripple): getting the software, using the command-line interpreter, and embedding Ripple in Java programs
 * Examples
-    * Ripple on [Linked Data](https://github.com/joshsh/ripple/wiki/ripple-on-linked-data): ...
-    * Ripple on [JSON](https://github.com/joshsh/ripple/wiki/ripple-on-json): ...
-    * Ripple on [Blueprints](https://github.com/joshsh/ripple/wiki/ripple-on-blueprints): ...
+    * Ripple on [Linked Data](https://github.com/joshsh/ripple/wiki/ripple-on-linked-data)
+    * Ripple on [JSON](https://github.com/joshsh/ripple/wiki/ripple-on-json)
 * Language reference
     * [Syntax](https://github.com/joshsh/ripple/wiki/Syntax): Ripple's RDF-oriented syntax for commands and queries
     * [Commands](https://github.com/joshsh/ripple/wiki/Commands): how to define programs and inspect the scripting environment
