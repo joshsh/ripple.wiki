@@ -257,7 +257,7 @@ public static void main(String[] args) throws Exception {
 
 The output looks as follows:
 
-```
+```bash
 (3.1622776601683795)
 (-3.1622776601683795)
 ("Dean Jackson")
