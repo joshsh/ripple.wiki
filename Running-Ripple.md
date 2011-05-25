@@ -29,7 +29,7 @@ mvn clean install
 
 To import Ripple into another (Java- and Maven-based) project, add the following to your Maven POM:
 
-```
+```xml
         <repository>
             <id>fortytwo</id>
             <name>fortytwo.net Maven repository</name>
