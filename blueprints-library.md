@@ -13,7 +13,7 @@ and find properties and values using key/value predicates (see the [[graph libra
 
 In order to use the Blueprints extension, you can either build Ripple Java from source (see [[Running Ripple]]) and execute the `ripple-blueprints.sh` script in the `ripple-blueprints` subdirectory, or import the extension into another Maven-based project by adding the following to your Maven POM:
 
-```
+```xml
         <repository>
             <id>fortytwo</id>
             <name>fortytwo.net Maven repository</name>
