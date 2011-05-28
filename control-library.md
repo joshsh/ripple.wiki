@@ -3,8 +3,8 @@ The `control:` library contains primitives dealing with program flow and the app
 ## Basic application
 
 These primitives are variations on the theme of **application of mappings**.
-In Ripple, every object you can name has an associated mapping which, when applied to a stack, transforms it into zero or more new stacks
-(knows as the **solutions** of the given mapping for the given stack).
+In Ripple, every object you can name has an associated mapping which, when applied to a stack, transforms it into zero or more new stacks (known as the **solutions** of the given mapping for the given stack).
+
 Two of these primitives (i.e. `dip` and  `dipd`) are inherited from Joy, having been adapted to Ripple semantics.
 The `apply` primitive is roughly equivalent to Joy's `i` combinator.
 
