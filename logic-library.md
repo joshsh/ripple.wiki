@@ -9,7 +9,7 @@ This primitive represents the boolean "and" operation.
 It expects two arguments at the top of the stack, which are the logical operands.
 It pops both arguments from the stack and pushes the boolean value of their logical conjunction.
 
-The inverse of `and` expects a single value at the top of the stack, pops it from the stack and pushes each combination of two values whose conjunction is equal to that value.
+The inverse of `and` expects a single value at the top of the stack, pops it from the stack and pushes each combination of two boolean values whose conjunction is equal to that value.
 
 Examples:
 ```java
@@ -61,7 +61,7 @@ This primitive represents the boolean "or" operation.
 It expects two arguments at the top of the stack, which are the logical operands.
 It pops both arguments from the stack and pushes the boolean value of their (inclusive) logical disjunction.
 
-The inverse of `or` expects a single value at the top of the stack, pops it from the stack and pushes each combination of two values whose disjunction is equal to that value.
+The inverse of `or` expects a single value at the top of the stack, pops it from the stack and pushes each combination of two boolean values whose disjunction is equal to that value.
 
 Examples:
 ```java
@@ -84,7 +84,7 @@ This primitive represents the boolean "exclusive or" operation.
 It expects two arguments at the top of the stack, which are the logical operands.
 It pops both arguments from the stack and pushes the boolean value of their exclusive logical disjunction.
 
-The inverse of `xor` expects a single value at the top of the stack, pops it from the stack and pushes each combination of two values whose exclusive disjunction is equal to that value.
+The inverse of `xor` expects a single value at the top of the stack, pops it from the stack and pushes each combination of two boolean values whose exclusive disjunction is equal to that value.
 
 Examples:
 ```java
