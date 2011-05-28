@@ -200,6 +200,7 @@ Examples:
   [2]  "Jim Hughes"
   [3]  "Evan Prodromou"
   [4]  "Brian Manley"
+  [...]
 ```
 
 ### plus-apply
