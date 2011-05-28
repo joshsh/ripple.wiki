@@ -38,6 +38,8 @@ This primitive finds the head of a Blueprints edge, i.e. the vertex to which the
 It expects one argument, an edge, at the top of the stack.
 It pops the edge from the stack, then pushes the unique head vertex of the edge.
 
+The inverse of `head` (expressed as `head~` or `head inverse.`) finds the incoming edges of a vertex.  It pops a vertex off of the stack and pushes each edge which is incoming to that vertex.
+
 Example:
 ```java
 1)  "g = TinkerGraphFactory.createTinkerGraph(); g.v(1)" "gremlin" script. = v
@@ -127,6 +129,8 @@ Example:
 This primitive finds the tail of a Blueprints edge, i.e. the vertex from which the edge is outgoing.
 It expects one argument, an edge, at the top of the stack.
 It pops the edge from the stack, then pushes the unique tail vertex of the edge.
+
+The inverse of `tail` (expressed as `tail~` or `tail inverse.`) finds the outgoing edges of a vertex.  It pops a vertex off of the stack and pushes each edge which is outgoing from that vertex.
 
 Example:
 ```java
