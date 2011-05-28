@@ -127,13 +127,14 @@ For example, the inverse of the `add` primitive is `sub`.
 The inverse of `sin` (the sine function) is `asin` (the arcsine function).
 The inverse of an RDF predicate mapping, which normally maps **subjects** to **objects** of RDF statements, maps objects to subjects.
 Not all mappings have a non-trivial inverse.
-For example, the inverse of the `pop` primitive, which pops an item from the top of the stack and discards it, is conceptually an operation which pushes something... anything to the stack so that a subsequent call to `pop` will yield the original stack.
+For example, the inverse of the `pop` primitive, which pops an item from the top of the stack and discards it, is conceptually an operation which pushes something... anything... to the stack so that a subsequent call to `pop` will yield the original stack.
 As this is not a useful operation, the inverse of `pop` is a null mapping, which simply produces no stacks.
 When an inverse mapping is specially defined, its inverse should be the original mapping.
 Ripple includes syntactic sugar for `inverse`: the tilde symbol `~` is defined as `inverse op`.
 
 This primitive expects a single argument at the top of the stack: the mapping to invert.
 It pops the mapping from the stack and pushes the inverse mapping.
+That mapping must then be applied to take effect; until then, it is just another inactive item on the stack.
 
 Examples:
 ```java
