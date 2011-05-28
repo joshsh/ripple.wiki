@@ -11,7 +11,7 @@ The `apply` primitive is roughly equivalent to Joy's `i` combinator.
 ### apply
 
 This is the simplest primitive which applies mapping semantics.
-All of the other primitives in this section, apart from `ary`, are variations on `apply`.
+All of the other primitives in this library, apart from `ary` and `inverse`, are variations on `apply`.
 It expects one argument at the top of the stack, which is interpreted as a program to be executed.
 Depending on the type of the argument, it is executed in different, conceptually equivalent ways:
 
