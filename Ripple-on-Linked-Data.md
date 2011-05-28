@@ -218,9 +218,9 @@ Now we can apply it to Beijing and related places:
 
 What we now have on the stack are the category, the two topics (places), and an approximation of their distance.
 Anything which is not a place has been filtered out due to its lack of a longitude and latitude.
-There are quite a few near-duplicate solutions due to multiple shared categories between Beijing and some of these places, and because of the fact that GeoNames is not the only dataset with location information about them; we have picked up some variants in our path.
+There are quite a few near-duplicate solutions due to multiple shared categories between Beijing and some of these places, and due to some almost-but-not-quite identical longitude and latitude information we have picked up (from data sets other than GeoNames) along the way.
 
-### Sorting solutions
+### Ordering solutions
 
 To get the full benefit of our "distance" metric, we can now order solutions by increasing distance, using the closed-world `order` primitive (see the [[stream library]]):
 
