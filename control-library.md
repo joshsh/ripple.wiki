@@ -20,7 +20,7 @@ Depending on the type of the argument, it is executed in different, conceptually
 * if it is a URI, it is treated as an RDF predicate, and solutions are derived from RDF statements
 * if it is a string, it is treated as a "key", and solutions are derived from key/value pairs
 
-Other, internal types have their own semantics, while some types have no defined semantics.
+Other, internal types have their own semantics, while some types have no defined semantics and default to a null mapping (i.e. a mapping which never produces any solutions).
 
 This primitive pops its argument from the stack, then determines what type of mapping it represents, as in the list above.
 If it is has no other semantics, it becomes a null mapping (which simply produces no solutions).
