@@ -434,7 +434,7 @@ If **at least one** of those intermediate solutions contains a `true` at the top
 
 Example:
 ```java
-)  <http://identi.ca/user/114> foaf:knows. foaf:name. distinct. ("J" starts-with.) require.
+1)  <http://identi.ca/user/114> foaf:knows. foaf:name. distinct. ("J" starts-with.) require.
 
   [1]  "Jim Hughes"
   [2]  "John Goodwin"
