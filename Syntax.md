@@ -117,7 +117,7 @@ Strings, booleans, and numbers are all special classes of values in Ripple which
 ### Plain literals
 
 A plain literal is simply a string with no datatype.
-They can be expressed by placing the string between double-quotes, e.g.
+It can be expressed by placing the string between double-quotes, e.g.
 ```java
 "Hello World!"
 ```
@@ -222,7 +222,7 @@ There are several syntactic constructs for **regular expressions** in Ripple:
 * the **star quantifier** `*` applies a mapping zero or more times.  For example, `:danny. foaf:knows* foaf:name.` finds the name of Danny, everyone he knows, everyone they know, and so on indefinitely.
 * the **plus quantifier** `+` applies a mapping one or more times.  For example, `:danny. foaf:knows+ foaf:name.` finds the name of everyone Danny knows, everyone they know, and so on indefinitely, but _not of Danny_.
 * the **times quantifier** `{n}` applies a mapping exactly n times.  It behaves like a loop in an imperative programming language.  For example, `:danny. foaf:knows{2} foaf:name.` finds the name of everyone known by everyone Danny knows.
-* the **range quantifier** `{n, m}` applies a mapping from n to m times, inclusive.  It behaves like a loop in which an intermediate result is produced at each step.  For example, `:danny. foaf:knows{0, 2} foaf:name.` finds the name of Dany, everyone he knows, and everyone they know, then stops.
+* the **range quantifier** `{n, m}` applies a mapping from n to m times, inclusive.  It behaves like a loop in which an intermediate result is produced at each step.  For example, `:danny. foaf:knows{0, 2} foaf:name.` finds the name of Danny, everyone he knows, and everyone they know, then stops.
 
 All of these constructs are syntactic sugar for the application of a corresponding control primitive (see the [[control library]]).  E.g. `:danny. foaf:knows?` is the same as `:danny op foaf:knows option-apply op op`.
 
