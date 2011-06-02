@@ -228,8 +228,6 @@ All of these constructs are syntactic sugar for the application of a correspondi
 
 ## Commands
 
-For the standard commands supported by Ripple, see [[Commands]].
-
 The syntax of commands incudes the name of a **directive** for each type of command, preceded by an `@` character and followed by directive-specific arguments.
 For example:
 ```java
@@ -239,3 +237,6 @@ or
 ```java
 @quit
 ```
+
+For the standard commands supported by Ripple, see [[Commands]].
+
