@@ -128,4 +128,4 @@ Try the following code without first pasting in the definitions for the `embarca
 :embarcadero. :parent-place* "full_name".
 ```
 
-After a few moments, you should see the expected values appear in console.  Ripple has just fetched the programs in question from the Web of Data and executed them on the fly.
+After a few moments, you should see the expected values appear in the console.  Ripple has just fetched the programs in question from the Web of Data and executed them on the fly.
