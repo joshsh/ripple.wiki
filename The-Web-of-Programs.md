@@ -1,6 +1,6 @@
-One of the distinguishing features of Ripple is that it can be easily embedded in the Web of Data or in local triple stores, allowing you to build up a network of interlinked programs, and to build on programs others have written, simply by referencing their URIs.  When you execute a Ripple program, it is drawn into the programming environment incrementally as it runs.
+One of the distinguishing features of Ripple is that its programs can be easily embedded in the Web of Data (as well as in RDF triple stores), allowing you to build up a network of interlinked programs, and to build on programs others have put up on the Web.
 
-Similarly to surfing the Web, discovering and executing programs in Ripple is effortless, but publishing new content on the Web requires a little more effort and planning.  As with HTML web pages, there are many strategies for getting the data out there.  The following will illustrate a file-based approach which follows a basic recipe for [serving static RDF files](http://www4.wiwiss.fu-berlin.de/bizer/pub/LinkedDataTutorial/#staticRDF) on the Web.
+Similarly to surfing the Web, discovering and executing a program in Ripple is effortless (all you need is its URI), but publishing new content on the Web requires a little more effort and planning.  As with HTML web pages, there are many strategies for getting the data out there.  The following will illustrate a file-based approach which uses a basic recipe for [serving static RDF files](http://www4.wiwiss.fu-berlin.de/bizer/pub/LinkedDataTutorial/#staticRDF) on the Web.
 
 ## Step 1: pick a namespace
 
