@@ -117,3 +117,15 @@ Now we can get the name of the neighborhood:
 ```
 
 Note that unlike RDF data, JSON documents are currently not cached in Ripple (so there is no speedup for repeated queries).
+
+### This code is _in_ the Web!
+
+The above examples have been published as linked RDF/XML at the following namespace: `http://ripple.fortytwo.net/code/2011/06/rippleSailExamples#`.
+Try the following code without first pasting in the definitions for the `embarcardero` or `parent-place` programs:
+
+```
+@prefix : <http://ripple.fortytwo.net/code/2011/06/rippleSailExamples#>
+:embarcadero. :parent-place* "full_name".
+```
+
+After a few moments, you should see the expected values appear in console.  Ripple has just fetched the programs in question from the Web of Data and executed them on the fly.
