@@ -43,9 +43,9 @@ If you're using [[LinkedDataSail]] (the default), you should now be able to test
   [11]  dbp:November
   [12]  dbp:December
 
-8)  "fr" :month-names.
+8)  "it" :month-names.
 
-  [1]  ("Janvier"@fr "Février"@fr "Mars (mois)"@fr "Avril"@fr "Mai"@fr "Juin"@fr "Juillet"@fr "Août"@fr "Septembre"@fr "Octobre"@fr "Novembre"@fr "Décembre"@fr)
+  [1]  ("Gennaio"@it "Febbraio"@it "Marzo"@it "Aprile"@it "Maggio"@it "Giugno"@it "Luglio"@it "Agosto"@it "Settembre"@it "Ottobre"@it "Novembre"@it "Dicembre"@it)
 ```
 
 When you are satisfied that your programs behave as they should, proceed to...
@@ -124,13 +124,13 @@ Saving to: `publishingExamples'
 2011-06-16 07:08:38 (28.1 KB/s) - `publishingExamples' saved [38481/38481]
 ```
 
-## Step 5: fetch your programs in Ripple
+## Step 5: fetch and execute your programs
 
-If all has gone well, you should now be able to type the following into a fresh Ripple-on-LinkedDataSail session and (after a few moments) get the expected output:
+If all has gone well, you should now be able to type the following into a fresh Ripple-on-LinkedDataSail session and (after a few moments of crawling) get the expected output:
 
 ```
 @prefix test: <http://ripple.fortytwo.net/code/2011/06/publishingExamples#>
-"fr" test:month-names.
+"it" test:month-names.
 ```
 
 What has just happened?  By applying `test:month-names` in the above expression, you have asked Ripple to dereference the URI `http://ripple.fortytwo.net/code/2011/06/publishingExamples#month-names` for you, interpret it as an RDF list, and execute it as a Ripple program.
