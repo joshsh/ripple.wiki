@@ -140,7 +140,7 @@ A literal can be associated with a datatype by appending the `^^` symbol and the
 ```
 or
 ```java
-"2011-05-20T09:30:03+00:00"^^<http://www.w3.org/2001/XMLSchema#>
+"2011-05-20T09:30:03+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
 ```
 You can find the datatype of a typed literal using the `type` primitive (see the [[data library]]).
 
