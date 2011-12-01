@@ -128,7 +128,7 @@ A plain literal can be combined with an optional **language tag** using `@` synt
 ```
 or
 ```java
-"vierundzwanzig"@de
+"zweiundvierzig"@de
 ```
 You can find the language tag of a plain literal using the `lang` primitive (see the [[data library]]).
 
