@@ -38,7 +38,7 @@ To use LinkedDataSail in your Java application, you can use the standalone Rippl
         <dependency>
             <groupId>net.fortytwo</groupId>
             <artifactId>linked-data-sail</artifactId>
-            <version>0.7-SNAPSHOT</version>
+            <version>0.7</version>
         </dependency>
         ...
     </dependencies>
