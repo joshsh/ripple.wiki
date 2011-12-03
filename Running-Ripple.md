@@ -172,7 +172,6 @@ This is why you need the Sail you created above:
 Model model = new SesameModel(sail);
 ```
 
-If you have custom Ripple libraries to load, you can pass them in as a second argument to the `SesameModel` constructor.
 Always call `shutDown` on the `Model` before termination of the program, i.e.
 
 ```java
