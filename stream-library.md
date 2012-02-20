@@ -18,7 +18,7 @@ Example:
 ### count
 
 This is a closed-world primitive which applies a mapping and counts the number of solutions.
-It expects a single argument at the top of the stack a mapping.
+It expects a single argument at the top of the stack: a mapping.
 It pushes the `op` operator to the top of the stack in order to activate the mapping,
 then applies Ripple's default lazy evaluator to that stack and gathers all solutions.
 It then pops the mapping from the original stack and replaces it with an integer representing the number of solutions found.
