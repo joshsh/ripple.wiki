@@ -15,10 +15,6 @@ Features:
 *  configurable **RDFizers** by media type, allowing RDF views of information resources such as Web pages and Exif-compatible images.
 *  configurable sets of black-listed file extensions and URI spaces, to cut down on needless requests.
 
-## Motivation
-
-LinkedDataSail started out as the Linked Data client of the [Ripple](http://ripple.fortytwo.net) scripting language, enabling Ripple to efficiently traverse the the Web of Data according to RDF-based programs which are, themselves, Linked Data.  More recently, Ripple has been generalized to operate over any Sail implementation, while LinkedDataSail has become a separate and reusable component, suitable for Semantic Web crawlers and query services of all kinds.  [Gremlin](http://github.com/tinkerpop/gremlin) is another graph-based programming language which traverses over LinkedDataSail.
-
 ## Usage
 
 To use LinkedDataSail in your Java application, you can use the standalone Ripple JAR (which includes LinkedDataSail) or build Ripple from source (see [[Running Ripple]]) and grab the LinkedDataSail JAR, or you can import LinkedDataSail using Maven 2:
@@ -70,3 +66,7 @@ sail.initialize();
 ```
 
 See the `createDefault` method in in the [WebClosure source code](https://github.com/joshsh/ripple/blob/master/linked-data-sail/src/main/java/net/fortytwo/linkeddata/WebClosure.java) for an example of constructing a WebClosure from scratch.  For API details, please see the [JavaDocs](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/sail/LinkedDataSail.html#LinkedDataSail%28org.openrdf.sail.Sail,%20net.fortytwo.ripple.URIMap%29).
+
+## Motivation
+
+LinkedDataSail is the Linked Data client of the [Ripple](http://ripple.fortytwo.net) scripting language, enabling "one liner" path-based queries over Linked Data which are, themselves, Linked Data.  LinkedDataSail has been generalized to support other crawlers and query services such as SPARQL endpoints and Sesame-based tools of all kinds.  [Gremlin](http://github.com/tinkerpop/gremlin) is a similar path-based graph programming language which [uses](https://github.com/tinkerpop/gremlin/wiki/LinkedData-Sail) LinkedDataSail.
