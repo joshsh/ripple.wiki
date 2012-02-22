@@ -7,17 +7,17 @@ LinkedDataSail gathers RDF data incrementally, dereferencing URIs in response to
 
 Features:
 
-*  use of the **StackableSail** interface, which allows LinkedDataSail to be easily combined with various Semantic Web reasoners, triple stores, and mappings into other graph data models.
+*  use of the [StackableSail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/StackableSail.html) interface, which allows LinkedDataSail to be easily combined with various Semantic Web reasoners, triple stores, and mappings into other graph data models.
 *  guaranteed **thread-safety** w.r.t. concurrent query answering, benefitting throughput in crawlers and other multi-threaded applications.
 *  automatic **persistence** of cached Semantic Web data into a base Sail.
 *  use of **Named Graphs** and compact caching metadata for human-friendliness and interoperability.
-*  configurable URI **dereferencers** by protocol, allowing RDF views of non-HTTP resources.
-*  configurable **RDFizers** by media type, allowing RDF views of information resources such as Web pages and Exif-compatible images.
+*  configurable URI [dereferencers](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/Dereferencer.html) by protocol, allowing RDF views of non-HTTP resources.
+*  configurable [RDFizers](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/Rdfizer.html) by media type, allowing RDF views of information resources such as Web pages and Exif-compatible images.
 *  configurable sets of black-listed file extensions and URI spaces, to cut down on needless requests.
 
 ## Usage
 
-To use LinkedDataSail in your Java application, you can use the standalone Ripple JAR (which includes LinkedDataSail) or build Ripple from source (see [[Running Ripple]]) and grab the LinkedDataSail JAR, or you can import LinkedDataSail using Maven 2:
+To use LinkedDataSail in your Java application, you can use the standalone Ripple JAR (which includes LinkedDataSail) or build Ripple from source (see [[Running Ripple]]) and grab the LinkedDataSail JAR, or you can import LinkedDataSail using Maven:
 ```
     <repositories>
         ...
@@ -40,7 +40,7 @@ To use LinkedDataSail in your Java application, you can use the standalone Rippl
     </dependencies>
 ```
 
-LinkedDataSail is always stacked on top of another, "base" Sail, which provides the storage layer for the aggregated RDF data.  The base Sail can be any Sail implementation, such as MemoryStore or NativeStore.  The simplest way to instantiate LinkedDataSail is to pass the base Sail to its constructor:
+LinkedDataSail is always stacked on top of another, "base" Sail, which provides the storage layer for the aggregated RDF data.  The base Sail can be any [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) implementation, such as [MemoryStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/memory/MemoryStore.html) or [NativeStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/nativerdf/NativeStore.html).  The simplest way to instantiate LinkedDataSail is to pass the base Sail to its constructor:
 
 ```java
 LinkedDataSail sail = new LinkedDataSail(baseSail);
