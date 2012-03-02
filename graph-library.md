@@ -171,27 +171,6 @@ Example:
   [...]
 ```
 
-### quads
-
-This primitive combines an HTTP GET operation with an RDF query.
-It fetches an RDF document based on a URI, then finds all RDF statements (including graph context) in that document.
-It expects a single argument at the top of the stack, which must be a URI reference.
-It pops the URI reference from the stack and attempts to fetch a document at the corresponding URL.
-If successful, it attempts to parse the document according to the specified content type of the retrieved representation, insofar as this corresponds to a supported RDF format.
-The document is parsed to a set of RDF statements with context, and for each statement, the subject, predicate, object, and graph context of the statement are pushed to the stack.
-
-Example:
-```java
-1)  <http://www.w3.org/2000/01/rdf-schema> quads.
-
-  [1]  rdfs: rdf:type owl:Ontology ()
-  [2]  rdfs: dc11:title "The RDF Schema vocabulary (RDFS)" ()
-  [3]  rdfs:Resource rdf:type rdfs:Class ()
-  [4]  rdfs:Resource rdfs:isDefinedBy rdfs: ()
-  [5]  rdfs:Resource rdfs:label "Resource" ()
-  [...]
-```
-
 ### sparql
 
 This primitive evaluates a SPARQL query against the RDF statements of the knowledge base.
@@ -220,27 +199,6 @@ Examples:
   [3]  dc11:title
   [4]  dc11:description
   [5]  rdfs:subClassOf
-  [...]
-```
-
-### triples
-
-Like `quads` (see above), this primitive combines an HTTP GET operation with an RDF query.  However, it ignores graph context.
-It fetches an RDF document based on a URI, then finds all RDF statements in that document, in any context.
-It expects a single argument at the top of the stack, which must be a URI reference.
-It pops the URI reference from the stack and attempts to fetch a document at the corresponding URL.
-If successful, it attempts to parse the document according to the specified content type of the retrieved representation, insofar as this corresponds to a supported RDF format.
-The document is parsed to a set of RDF statements without context, and for each statement, the subject, predicate, and object of the statement are pushed to the stack.
-
-Example:
-```java
-1)  <http://www.w3.org/2000/01/rdf-schema> triples.
-
-  [1]  rdfs: rdf:type owl:Ontology
-  [2]  rdfs: dc11:title "The RDF Schema vocabulary (RDFS)"
-  [3]  rdfs:Resource rdf:type rdfs:Class
-  [4]  rdfs:Resource rdfs:isDefinedBy rdfs:
-  [5]  rdfs:Resource rdfs:label "Resource"
   [...]
 ```
 
