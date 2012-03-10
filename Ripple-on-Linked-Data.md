@@ -1,3 +1,9 @@
+### What is first
+
+* [[Commands]] for an overview of the command features
+
+### Let's get to it
+
 Ripple was designed for use with [Linked Data](http://linkeddata.org/).
 Ripple programs can express the RDF [Property Paths](http://www.w3.org/TR/sparql11-query/#propertypaths) now available in the SPARQL query language,
 but you can also mix general-purpose computational steps into traversal paths.
