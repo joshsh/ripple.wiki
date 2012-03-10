@@ -1,6 +1,7 @@
 ### What is first
 
 * [[Running Ripple]] to get and run Ripple, so you can try out the commands on this page.
+* [[Syntax]] to see where commands fit in with the rest.
 
 ### Let's get to it
 
