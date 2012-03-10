@@ -1,3 +1,9 @@
+### What is first
+
+* [[Running Ripple]] to get and run Ripple, so you can try out the commands on this page.
+
+### Let's get to it
+
 Ripple's commands are procedural hooks which provide high-level access to the scripting environment.
 They allow you to get information about namespaces and graph contexts, to manipulate namespaces and to define new programs.
 
