@@ -238,5 +238,7 @@ or
 @quit
 ```
 
-For the standard commands supported by Ripple, see [[Commands]].
+### What is next
+
+* For the standard commands supported by Ripple, see [[Commands]].
 
