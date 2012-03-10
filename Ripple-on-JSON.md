@@ -1,3 +1,9 @@
+### What is first
+
+* [[The Web of Programs]]
+
+### Let's get to it
+
 There are a number of popular formats for structured data on the Web.  Ripple supports RDF/XML as well as several other RDF document formats, allowing you to navigate programmatically through the Web of Data, and even embed programs in the Web of Data.  However, there's also a lot of good [JSON](http://json.org/) data out there which shares many of the advantages of RDF data: unambiguous syntax, a graph-like structure, and the ability to link from one document to another (albeit in domain-specific ways).  For example, here's a bit of JSON about San Francisco's Embarcadero neighborhood, provided by [Twitter](http://twitter.com):
 ```java
 {
@@ -129,3 +135,7 @@ Try the following code without first pasting in the definitions for the `embarca
 ```
 
 After a few moments, you should see the expected values appear in the console.  Ripple has just fetched the programs in question from the Web of Data and executed them on the fly.
+
+### What is next
+
+* [[The Web of Programs]]
