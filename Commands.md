@@ -242,3 +242,7 @@ The proper way to exit the interactive environment is with the `@quit` command, 
 In many cases, it is OK to simply terminate the Ripple process (with Control+C or such) when you are done with it.
 However, if Ripple is connected to a triple store or other stateful resources which you would like to keep intact for a future session, then it is best to use `@quit`.
 
+### What is next
+
+* [[ripple on linked data]]
+* [[The Web of Programs]]
