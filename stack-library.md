@@ -411,9 +411,9 @@ Example:
 
   [1] "a"
 
-2) "a" "b" top.
+2) "a" "b" "c" top.
 
-  [1] "b"
+  [1] "c"
 ```
 
 ## Mixed list/stack operations
