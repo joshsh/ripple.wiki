@@ -1,7 +1,7 @@
 ### What is first
 
 * [[Running Ripple]] to get and run Ripple, so you can try out the commands on this page.
-* [[Syntax]] to see where commands fit in with queries.
+* [[Syntax]] to see how commands fit in with queries.
 
 ### Let's get to it
 
