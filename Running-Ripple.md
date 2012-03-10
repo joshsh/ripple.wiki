@@ -267,3 +267,7 @@ The output looks as follows:
 ("Libby Miller")
 [...]
 ```
+
+### What is next
+
+* Understand the features of Ripple's [[Commands]]
