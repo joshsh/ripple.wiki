@@ -1,6 +1,7 @@
 ### What is first
 
 * [[Commands]] for an overview of the command features
+* [[Running Ripple]] if you would like to run these examples yourself
 
 ### Let's get to it
 
