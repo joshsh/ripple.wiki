@@ -63,7 +63,7 @@ Warning: prefix 'foo' does not identify a namespace
   [2]  "http://example.org/foo/bar"^^xsd:string
 ```
 
-If you intend to deploy your programs on the Web of Data, you should redefine the default namespace, e.g.
+If you intend to deploy your [programs on the Web of Data](The Web of Programs), you should redefine the default namespace, e.g.
 
 ```
 1) @prefix : <http://example.org/myPrograms#>
