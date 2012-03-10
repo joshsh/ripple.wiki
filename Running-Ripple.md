@@ -62,7 +62,7 @@ To start the Ripple command line interpreter:
 
 ### Configuration
 
-There are a number of Ripple configuration properties which are specific to the command line interface,
+There are a number of [[Ripple configuration properties]] which are specific to the command line interface,
 all of which have to do with the RDF triple store which Ripple connects to and the data which is read from and written to it.
 
 Be default, Ripple uses an instance of [[LinkedDataSail]] on top of a Sesame [MemoryStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/memory/MemoryStore.html) to collect the Linked Data that you stumble upon.
