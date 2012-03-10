@@ -34,7 +34,7 @@ Comments begin with the `#` character and cause the rest of the line to be ignor
 
 ### Queries and commands
 
-Commands in Ripple are strictly separate from queries.
+[[Commands]] in Ripple are strictly separate from queries.
 Queries have declarative semantics: they are expressions which a Ripple query evaluator attempts to "solve" by reduction.
 Commands, on the other hand, are procedural constructs which inspect or modify the scripting environment.
 They are more closely tied to the command line and the Ripple implementation.
