@@ -1,6 +1,6 @@
 ### What is first
 
-* [[Running Ripple]] to try the syntax interactively
+* [[Running Ripple]] to try the syntax interactively.
 * [[Commands]]
 
 ### Let's get to it
