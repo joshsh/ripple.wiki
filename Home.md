@@ -36,6 +36,7 @@ This implementation is written in Java and includes an interactive command-line 
         * [media library](https://github.com/joshsh/ripple/wiki/media-library): primitives for playing audio, showing images, and speaking text
         * [blueprints library](https://github.com/joshsh/ripple/wiki/blueprints-library): graph traversal on the [Blueprints](https://github.com/tinkerpop/blueprints/wiki/) API
 * Miscellaneous
+    * [Ripple configuration properties](https://github.com/joshsh/ripple/wiki/Ripple-configuration-properties)
     * [LinkedDataSail](https://github.com/joshsh/ripple/wiki/LinkedDataSail): Ripple's dynamic view of the Web of Data
     * [Naming conventions](https://github.com/joshsh/ripple/wiki/Naming-conventions) for Ripple programs
 * External links
