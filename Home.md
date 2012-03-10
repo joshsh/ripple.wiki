@@ -1,3 +1,5 @@
+<!-- This README can be viewed at https://github.com/joshsh/ripple/wiki -->
+
 ![Ripple logo|width=420px|height=100px](https://github.com/joshsh/ripple/wiki/graphics/ripple-logo-text-medium.png)
 
 Welcome to the Ripple wiki!
