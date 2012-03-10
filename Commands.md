@@ -245,4 +245,4 @@ However, if Ripple is connected to a triple store or other stateful resources wh
 ### What is next
 
 * [[ripple on linked data]] to see how this command paradigm can be applied to Linked Data.
-* [[The Web of Programs]]
+* [[The Web of Programs]] to see how to embed any Ripple program into the semantic web.
