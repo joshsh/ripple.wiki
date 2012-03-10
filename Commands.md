@@ -1,7 +1,7 @@
 ### What is first
 
 * [[Running Ripple]] to get and run Ripple, so you can try out the commands on this page.
-* [[Syntax]] to see where commands fit in with the rest.
+* [[Syntax]] to see where commands fit in with queries.
 
 ### Let's get to it
 
@@ -251,6 +251,6 @@ However, if Ripple is connected to a triple store or other stateful resources wh
 
 ### What is next
 
-* [[Syntax]], if you didn't see that yet.
+* [[Syntax]] for the difference between commands and queries.
 * [[ripple on linked data]] to see how this command paradigm can be applied to Linked Data.
 * [[The Web of Programs]] to see how to embed any Ripple program into the semantic web.
