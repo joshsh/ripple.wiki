@@ -1,3 +1,10 @@
+### What is first
+
+* [[Running Ripple]] to try the syntax interactively
+* [[Commands]]
+
+### Let's get to it
+
 Ripple defines its own human-readable syntax for queries and commands, which is what you see in the examples throughout this wiki.
 In terms of programming style, Ripple most closely resembles [Forth](http://en.wikipedia.org/wiki/Forth_&#40;programming_language&#41;) and other stack-oriented languages,
 but the syntax generally follows the [Turtle](http://www.dajobe.org/2004/01/turtle/ Turtle) RDF triple language, which in turn is based on [Notation3](http://www.w3.org/DesignIssues/Notation3).
