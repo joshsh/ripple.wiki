@@ -41,3 +41,32 @@ To connect Ripple to a remote SPARQL endpoint, use [SPARQLRepositorySail](https:
 net.fortytwo.ripple.demo.sailType = net.fortytwo.ripple.config.SPARQLRepositorySail
 net.fortytwo.ripple.demo.sparqlEndpointUrl = http://dbpedia.org/sparql
 ```
+
+## Command-line properties ##
+
+These properties allow you to customize Ripple's interactive command-line environment.
+
+**net.fortytwo.ripple.cli.bufferQueryResults** (a boolean value which defaults to `false`) tells Ripple whether to wait until all solutions to a query have been found, before displaying them.
+Otherwise, Ripple will stream solutions into the terminal as soon as they are computed (recommended for the impatient).
+
+**net.fortytwo.ripple.cli.resourceViewShowEdges** (a boolean value which defaults to `true`) tells Ripple to display RDF statements about each query result (specifically, about the resource at the top of each stack).
+This is helpful when exploring new data, although it makes query results more verbose.
+
+**net.fortytwo.ripple.cli.resultViewMaxObjects** (an integer value which defaults to `32`) places an upper limit on the number of objects Ripple will display for a given query result and predicate.
+For example, if `resourceViewShowEdges` is enabled (see above) and the query result is a person with 100 friends, Ripple will save space by showing you only 32 of the friends, indicating additional friends with an ellipsis ("...").
+Of course, if you're interested in the friends specifically, you can add a `foaf:knows.` to the end of your query and see them all.
+A value of `-1` for this property removes the limit entirely.
+
+**net.fortytwo.ripple.cli.resultViewMaxPredicates** (an integer value which defaults to `-1`) places an upper limit on the number of predicates Ripple will display for a given query result.
+For example, if the query result is a place which has a latitude and a longitude and an elevation and a category and a country code and... and you want to limit how many of these predicates can be displayed at a time, then use this property.
+The default is no limit.
+
+**net.fortytwo.ripple.cli.resultViewDeduplicateObjects** (a boolean value which defaults to 'true`) removes duplicate objects in result views.
+For example, if the query result is a person whose name is "Bob", and that fact has been asserted in multiple contexts (e.g. in multiple RDF documents), Ripple will only show the value "Bob" once.
+This frequently occurs in Linked Data, so eliminating duplicates makes query results less confusing.
+
+**net.fortytwo.ripple.cli.resultViewPrintEntireStack** (a boolean value which defaults to `true`) tells Ripple to display the whole solution (where solutions in Ripple are stacks) instead of only the topmost item on the stack.
+Solution stacks with more than one item are similar to multiple return values in other programming paradigms,
+and are not needed by all applications.
+
+**net.fortytwo.ripple.cli.jline.debugOutput** (a file value which defaults to nothing) allows you to see what is going on in [JLine](http://jline.sourceforge.net/), which controls history and tab completion in Ripple.
