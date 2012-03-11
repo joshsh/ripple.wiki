@@ -160,3 +160,21 @@ For example, if you type the QName `:timbl` in the command-line interface, this 
 ```
 net.fortytwo.ripple.model.defaultNamespace = http://ripple.fortytwo.net/code/examples#
 ```
+
+## LinkedDataSail properties ##
+
+These properties are used in connection with [LinkedDataSail](https://github.com/joshsh/ripple/wiki/LinkedDataSail).
+
+**net.fortytwo.linkeddata.logFailedUris** (a boolean value which defaults to `false`) tells LinkedDataSail whether to record logging information for Semantic Web URIs which fail to dereference properly.
+This is such a common occurrence in today's messy Linked Data cloud that it is not logged by default.
+```
+net.fortytwo.linkeddata.logFailedUris = false
+```
+
+**net.fortytwo.linkeddata.maxCacheCapacity** (a numeric value which defaults to `10000`) defines the maximum size of LinkedDataSail's fast in-memory cache.
+LinkedDataSail caches metadata about dereferenced Semantic Web URIs both in the triple store and also (for the most recently used URIs) in a special in-memory hash table.
+This makes cache lookups much faster when some URIs are accessed more often than others, which is almost always the case.
+The larger the in-memory cache, the faster these lookups occur (at the expense of additional memory use).
+```
+net.fortytwo.linkeddata.maxCacheCapacity = 10000
+```
