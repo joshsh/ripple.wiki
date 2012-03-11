@@ -138,3 +138,19 @@ Note that requests to different hosts may occur much more frequently.
 ```
 net.fortytwo.ripple.io.httpConnectionCourtesyInterval = 500
 ```
+
+## Data model properties ##
+
+These properties deal with Ripple's RDF data model.
+
+**net.fortytwo.ripple.model.useBlankNodes** (a boolean value which defaults to `false`) determines whether Ripple will use blank nodes, a kind of anonymous identifier in RDF.
+Use of blank nodes in Linked Data is sometimes discouraged, and Ripple avoids them (by default) as well, turning them into URIs instead.
+```
+net.fortytwo.ripple.model.useBlankNodes = false
+```
+
+**net.fortytwo.ripple.model.memoizeListsFromRdf** (a boolean value which defaults to `true`) allows Ripple to speed up program execution by caching Ripple programs and other RDF lists in an efficient linked-list format in memory.
+This feature can be disabled if there is a concern over very many programs causing the list cache to consume too much memory (which is generally not the case).
+```
+net.fortytwo.ripple.model.memoizeListsFromRdf = true
+```
