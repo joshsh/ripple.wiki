@@ -91,3 +91,19 @@ net.fortytwo.ripple.cli.resultViewPrintEntireStack = true
 ```
 #net.fortytwo.ripple.cli.jline.debugOutput = jline.debug
 ```
+
+## Program control properties ##
+
+These properties deal with multithreading in Ripple
+
+**net.fortytwo.ripple.control.asynchronousQueries** (a boolean value which defaults to `true`) allows Ripple to spawn new threads when waiting for I/O operations such as HTTP requests.
+This makes Linked Data crawling much faster.
+```
+net.fortytwo.ripple.control.asynchronousQueries = true
+```
+
+**net.fortytwo.ripple.control.maxWorkerThreads** (an integer value which defaults to `30`) defines the maximum number of threads which Ripple may spawn.
+The more threads you allow, the more concurrent paths of execution Ripple may explore.
+```
+net.fortytwo.ripple.control.maxWorkerThreads = 30
+```
