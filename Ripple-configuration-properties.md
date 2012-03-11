@@ -154,3 +154,9 @@ This feature can be disabled if there is a concern over very many programs causi
 ```
 net.fortytwo.ripple.model.memoizeListsFromRdf = true
 ```
+
+**net.fortytwo.ripple.model.defaultNamespace** (a URI which defaults to `http://ripple.fortytwo.net/code/examples#`) defines Ripple's default namespace, i.e. the URI to which the empty namespace prefix "" is bound.
+For example, if you type the QName `:timbl` in the command-line interface, this resolves to `http://ripple.fortytwo.net/code/examples#timbl` by default.
+```
+net.fortytwo.ripple.model.defaultNamespace = http://ripple.fortytwo.net/code/examples#
+```
