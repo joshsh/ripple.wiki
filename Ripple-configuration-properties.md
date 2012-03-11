@@ -1,7 +1,20 @@
+There are a number aspects of Ripple's behavior, look and feel which can be customized using configuration properties.
+Ripple comes with a set of [default properties](https://github.com/joshsh/ripple/blob/master/ripple-base/src/main/resources/net/fortytwo/ripple/default.properties), any or all of which may be overridden with user-defined properties: if the user does not specify a value for a given property, Ripple falls back on the default value.
+Configuration properties may be provided at the Java level:
+```java
+Properties props = ...
+Ripple.initialize(props);
+```
+or passed in to the startup script:
+```
+./ripple.sh my-config.props
+```
+See also [[Running Ripple]].
+
 ## Demo application properties ##
 
 Ripple comes with a "Demo" program, which is what you're using when you execute the startup script `ripple.sh`.
-You can customize the data store which the demo connects to.  See [[Running Ripple]].
+The following properties allow you to customize the data store which the demo connects to.
 
 The **net.fortytwo.ripple.demo.sailType** property defines the [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) implementation which Ripple uses as its RDF triple store.  The default is [LinkedDataSail](https://github.com/joshsh/ripple/wiki/LinkedDataSail).  When using LinkedDataSail, you may also specify an alternate "base Sail" to use as its caching layer.  The default is [MemoryStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/memory/MemoryStore.html), a fast (but small-scale) in-memory triple store:
 ```
@@ -19,7 +32,7 @@ This will cause the cache to be read in from the persistence file (if it exists)
 and written back to the file when Ripple shuts down.
 
 For a more dynamic cache which can also scale to hundreds of millions of triples,
-use NativeStore [NativeStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/nativerdf/NativeStore.html) as the base Sail instead of MemoryStore.
+use [NativeStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/nativerdf/NativeStore.html) as the base Sail instead of MemoryStore.
 NativeStore is served from a configurable directory:
 ```
 net.fortytwo.ripple.demo.sailType = net.fortytwo.linkeddata.sail.LinkedDataSail
@@ -36,7 +49,7 @@ net.fortytwo.ripple.demo.nativeStoreDirectory = /Users/lebot/Desktop/ripple-stor
 
 Even higher-capacity triple stores, such as [AllegroGraph](http://www.franz.com/agraph/allegrograph/) and [Blueprints Sail](https://github.com/tinkerpop/blueprints/wiki/Sail-Ouplementation) may be used with Ripple, although they are not built in to the demo.  To use any other Sail implementation with Ripple, look at [Demo.java](https://github.com/joshsh/ripple/blob/master/ripple-demo/src/main/java/net/fortytwo/ripple/Demo.java) and modify it to use the Sail of your choice, or see the "Embedded Ripple" section in [[Running Ripple]].
 
-To connect Ripple to a remote SPARQL endpoint, use [SPARQLRepositorySail](https://github.com/joshsh/ripple/blob/master/ripple-demo/src/main/java/net/fortytwo/ripple/config/SPARQLRepositorySail.java), which connects to a remote SPARQL endpoint:
+To connect Ripple to a remote SPARQL endpoint, use [SPARQLRepositorySail](https://github.com/joshsh/ripple/blob/master/ripple-demo/src/main/java/net/fortytwo/ripple/config/SPARQLRepositorySail.java):
 ```
 net.fortytwo.ripple.demo.sailType = net.fortytwo.ripple.config.SPARQLRepositorySail
 net.fortytwo.ripple.demo.sparqlEndpointUrl = http://dbpedia.org/sparql
