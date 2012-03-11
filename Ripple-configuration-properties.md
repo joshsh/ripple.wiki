@@ -107,3 +107,36 @@ The more threads you allow, the more concurrent paths of execution Ripple may ex
 ```
 net.fortytwo.ripple.control.maxWorkerThreads = 30
 ```
+
+## Input/output properties ##
+
+These properties define Ripple's interaction with data sources such as Linked Data providers.
+
+**net.fortytwo.ripple.io.preferNewestNamespaceDefinitions** (a boolean value which defaults to `false`) tells Ripple what to do when it encounters a definition of a namespace prefix which is already bound to another URI.
+It may either keep the original definition (the default behavior) or override it with the new definition.
+For example, if Ripple discovers a document which uses the prefix "foaf" for the URI `http://xmlns.com/foaf/0.1/`,
+and then discovers a second document which uses "foaf" for the URI `http://example.org/someOtherFOAF#`,
+Ripple will continue to associate "foaf" with `http://xmlns.com/foaf/0.1/` by default.
+```
+net.fortytwo.ripple.io.preferNewestNamespaceDefinitions = false
+```
+
+## If false, Ripple will not allow more than one namespace prefix to be
+## assigned to the same URI.
+**net.fortytwo.ripple.io.allowDuplicateNamespaces** (a boolean value which defaults to `false`) allows Ripple to use two different namespace prefixes for the same URI.  For clarity, this is not allowed by default.'
+```
+net.fortytwo.ripple.io.allowDuplicateNamespaces = false
+```
+
+**net.fortytwo.ripple.io.httpConnectionTimeout** (a numeric value which defaults to `10000`) is the number of milliseconds Ripple will wait on an HTTP connection.  For example, if Ripple attempts to dereference a URI (through LinkedDataSail) and the remote server takes longer than 10 seconds to response, Ripple will give up and use the thread for another request.
+```
+net.fortytwo.ripple.io.httpConnectionTimeout = 10000
+```
+
+**net.fortytwo.ripple.io.httpConnectionCourtesyInterval** (a numeric value which defaults to `500`) is the numer of milliseconds Ripple will wait between consecutive requests to the same HTTP host.
+This is a form of crawler etiquette which ensures that a Ripple program will not overload any given host with rapid-fire requests.
+Ripple waits a half of a second by default.
+Note that requests to different hosts may occur much more frequently.
+```
+net.fortytwo.ripple.io.httpConnectionCourtesyInterval = 500
+```
