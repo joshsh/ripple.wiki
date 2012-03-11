@@ -121,8 +121,6 @@ Ripple will continue to associate "foaf" with `http://xmlns.com/foaf/0.1/` by de
 net.fortytwo.ripple.io.preferNewestNamespaceDefinitions = false
 ```
 
-## If false, Ripple will not allow more than one namespace prefix to be
-## assigned to the same URI.
 **net.fortytwo.ripple.io.allowDuplicateNamespaces** (a boolean value which defaults to `false`) allows Ripple to use two different namespace prefixes for the same URI.  For clarity, this is not allowed by default.'
 ```
 net.fortytwo.ripple.io.allowDuplicateNamespaces = false
