@@ -1,5 +1,5 @@
 There are a number of aspects of Ripple's behavior, look and feel which can be customized using configuration properties.
-Ripple comes with a set of [default properties](https://github.com/joshsh/ripple/blob/master/ripple-base/src/main/resources/net/fortytwo/ripple/default.properties), any or all of which may be overridden with user-defined properties: if the user does not specify a value for a given property, Ripple falls back on the default value.
+Ripple comes with a set of [default properties](https://github.com/joshsh/ripple/blob/master/ripple-base/src/main/resources/net/fortytwo/ripple/default.properties), any or all of which may be overridden with user-defined properties: if you do not specify a value for a given property, Ripple falls back on the default value.
 Configuration properties may be provided at the Java level:
 ```java
 Properties props = ...
