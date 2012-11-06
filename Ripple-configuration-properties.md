@@ -186,7 +186,7 @@ net.fortytwo.linkeddata.cacheLifetime = 604800
 
 **net.fortytwo.linkeddata.datatypeHandlingPolicy** (an enum with the value "ignore", "normalize", or "verify") tells the parser what to do with data-typed literals.  If the value is "ignore", the parser will simply skip over the value of data-typed literals.  If it encounters a literal which is typed as `xsd:integer` but whose value is "42.1", it just won't care.  This is the default behavior.  If the config value is "normalize", the parser will attempt to normalize the value.  For example, "42.1" might be changed to "42" to make it into an integer.  If the config value is "verify", the parser will throw an error when the value is invalid, simply guaranteeing that bad data will not be passed along to downstream applications.
 ```
-net.fortytwo.linkeddata.datatypeHandlingPolicy = verify
+net.fortytwo.linkeddata.datatypeHandlingPolicy = ignore
 ```
 
 **net.fortytwo.linkeddata.memoryCacheCapacity** (a numeric value which defaults to `10000`) defines the maximum size of LinkedDataSail's fast in-memory cache.
