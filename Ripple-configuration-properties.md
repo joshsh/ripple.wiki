@@ -139,7 +139,7 @@ net.fortytwo.ripple.io.preferNewestNamespaceDefinitions = false
 net.fortytwo.ripple.io.allowDuplicateNamespaces = false
 ```
 
-**net.fortytwo.ripple.io.httpConnectionTimeout** (a numeric value which defaults to `10000`) is the number of milliseconds Ripple will wait on an HTTP connection.  For example, if Ripple attempts to dereference a URI (through LinkedDataSail) and the remote server takes longer than 10 seconds to response, Ripple will give up and use the thread for another request.
+**net.fortytwo.ripple.io.httpConnectionTimeout** (a numeric value which defaults to `10000`) is the number of milliseconds Ripple will wait on an HTTP connection.  For example, if Ripple attempts to dereference a URI (through LinkedDataSail) and the remote server takes longer than 10 seconds to respond, Ripple will give up and use the thread for another request.
 ```
 net.fortytwo.ripple.io.httpConnectionTimeout = 10000
 ```
