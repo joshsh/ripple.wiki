@@ -86,7 +86,7 @@ The default is no limit.
 net.fortytwo.ripple.cli.resultViewMaxPredicates = -1
 ```
 
-**net.fortytwo.ripple.cli.resultViewDeduplicateObjects** (a boolean value which defaults to 'true`) removes duplicate objects in result views.
+**net.fortytwo.ripple.cli.resultViewDeduplicateObjects** (a boolean value which defaults to `true`) removes duplicate objects in result views.
 For example, if the query result is a person whose name is "Bob", and that fact has been asserted in multiple contexts (e.g. in multiple RDF documents), Ripple will only show the value "Bob" once.
 This frequently occurs in Linked Data, so eliminating duplicates makes query results less confusing.
 ```
@@ -183,6 +183,8 @@ Note that you can also supply a custom cache expiration policy, at the Java API 
 ```
 net.fortytwo.linkeddata.cacheLifetime = 604800
 ```
+
+**net.fortytwo.linkeddata.datatypeHandlingPolicy** (an enum with the value "ignore", "normalize", or "verify") tells the parser what to do with data-typed literals.  If the value is "ignore", the parser will simply skip over the value of data-typed literals.  If it encounters a literal which is typed as `xsd:integer` but whose value is "42.1", it just won't care.  This is the default behavior.  If the config value is "normalize", the parser will attempt to normalize the value.  For example, "42.1" might be changed to "42" to make it into an integer.  If the config value is "verify", the parser will throw an error when the value is invalid, simply guaranteeing that bad data will not be passed along to downstream applications, if any.
 
 **net.fortytwo.linkeddata.memoryCacheCapacity** (a numeric value which defaults to `10000`) defines the maximum size of LinkedDataSail's fast in-memory cache.
 LinkedDataSail caches metadata about dereferenced Semantic Web URIs both in the triple store and also (for the most recently used URIs) in a special in-memory hash table.
