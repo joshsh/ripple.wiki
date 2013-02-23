@@ -377,7 +377,7 @@ Example:
 
 ### swap
 
-This item swaps the two items at the top of a stack.
+This primitive swaps the two items at the top of a stack.
 It expects two arguments at the top of the stack, which it pops off and pushes back in the opposite order.
 
 Example:
@@ -389,7 +389,7 @@ Example:
 
 ### swapd
 
-This item swaps the two items immediately beneath the top of a stack.
+This primitive swaps the two items immediately beneath the top of a stack.
 It expects three arguments at the top of the stack.
 It pops the topmost item from the stack, then pops the other two items and pushes them back in the opposite order.
 Finally, it restores the original topmost item to the stack.
@@ -399,6 +399,21 @@ Example:
 1)  "a" "b" "c" swapd.
 
   [1]  "b" "a" "c"
+```
+
+### top
+
+This primitive preserves the topmost item on the stack, throwing away the rest of the stack.
+
+Example:
+```java
+1) "a" top.
+
+  [1] "a"
+
+2) "a" "b" "c" top.
+
+  [1] "c"
 ```
 
 ## Mixed list/stack operations

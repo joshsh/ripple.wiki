@@ -135,3 +135,8 @@ If all has gone well, you should now be able to type the following into a fresh 
 
 What has just happened?  By applying `test:month-names` in the above expression, you have asked Ripple to dereference the URI `http://ripple.fortytwo.net/code/2011/06/publishingExamples#month-names` for you, interpret it as an RDF list, and execute it as a Ripple program.
 You or anyone else can execute this program from anywhere in the world, and link to it in new programs.
+
+
+### What is next
+
+* [[ripple on json]]

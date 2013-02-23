@@ -1,3 +1,10 @@
+### What is first
+
+* [[Running Ripple]] to get and run Ripple, so you can try out the commands on this page.
+* [[Syntax]] to see how commands fit in with queries.
+
+### Let's get to it
+
 Ripple's commands are procedural hooks which provide high-level access to the scripting environment.
 They allow you to get information about namespaces and graph contexts, to manipulate namespaces and to define new programs.
 
@@ -56,7 +63,7 @@ Warning: prefix 'foo' does not identify a namespace
   [2]  "http://example.org/foo/bar"^^xsd:string
 ```
 
-If you intend to deploy your programs on the Web of Data, you should redefine the default namespace, e.g.
+If you intend to deploy your [programs on the Web of Data](The Web of Programs), you should redefine the default namespace, e.g.
 
 ```
 1) @prefix : <http://example.org/myPrograms#>
@@ -242,3 +249,8 @@ The proper way to exit the interactive environment is with the `@quit` command, 
 In many cases, it is OK to simply terminate the Ripple process (with Control+C or such) when you are done with it.
 However, if Ripple is connected to a triple store or other stateful resources which you would like to keep intact for a future session, then it is best to use `@quit`.
 
+### What is next
+
+* [[Syntax]] for the difference between commands and queries.
+* [[ripple on linked data]] to see how this command paradigm can be applied to Linked Data.
+* [[The Web of Programs]] to see how to embed any Ripple program into the semantic web.

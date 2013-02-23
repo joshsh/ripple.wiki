@@ -41,7 +41,7 @@ To import Ripple into another (Java- and Maven-based) project, add the following
         <dependency>
             <groupId>net.fortytwo.ripple</groupId>
             <artifactId>ripple-demo</artifactId>
-            <version>0.7-SNAPSHOT</version>
+            <version>0.8-SNAPSHOT</version>
         </dependency>
 ```
 
@@ -62,7 +62,7 @@ To start the Ripple command line interpreter:
 
 ### Configuration
 
-There are number of Ripple configuration properties which are specific to the command line interface,
+There are a number of [[Ripple configuration properties]] which are specific to the command line interface,
 all of which have to do with the RDF triple store which Ripple connects to and the data which is read from and written to it.
 
 Be default, Ripple uses an instance of [[LinkedDataSail]] on top of a Sesame [MemoryStore](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/memory/MemoryStore.html) to collect the Linked Data that you stumble upon.
@@ -172,7 +172,6 @@ This is why you need the Sail you created above:
 Model model = new SesameModel(sail);
 ```
 
-If you have custom Ripple libraries to load, you can pass them in as a second argument to the `SesameModel` constructor.
 Always call `shutDown` on the `Model` before termination of the program, i.e.
 
 ```java
@@ -268,3 +267,7 @@ The output looks as follows:
 ("Libby Miller")
 [...]
 ```
+
+### What is next
+
+* Understand the features of Ripple's [[Commands]]

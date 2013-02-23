@@ -11,7 +11,7 @@ cd ripple-media/
 
 Naturally, you must run the script on your local machine (or at any rate, one with a graphical desktop and audio output) in order to get the benefit of these primitives.
 
-To use the library in another project, include the full class name `net.fortytwo.ripple.libs.media.MediaLibrary` in the `libraries.txt` file which Ripple loads on initialization, i.e. use [this file](https://github.com/joshsh/ripple/blob/master/ripple-media/src/main/resources/net/fortytwo/ripple/libraries.txt).
+To use the library in another project, include the full class name `net.fortytwo.ripple.libs.media.MediaLibrary` in the `net.fortytwo.ripple.model.Library` [provider-configuration file](http://docs.oracle.com/javase/6/docs/api/java/util/ServiceLoader.html), i.e. use [this file](https://github.com/joshsh/ripple/blob/master/ripple-media/src/main/resources/META-INF/services/net.fortytwo.ripple.model.Library).
 
 ### play
 

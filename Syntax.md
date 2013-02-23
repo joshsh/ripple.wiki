@@ -1,3 +1,10 @@
+### What is first
+
+* [[Running Ripple]] to try the syntax interactively.
+* [[Commands]]
+
+### Let's get to it
+
 Ripple defines its own human-readable syntax for queries and commands, which is what you see in the examples throughout this wiki.
 In terms of programming style, Ripple most closely resembles [Forth](http://en.wikipedia.org/wiki/Forth_&#40;programming_language&#41;) and other stack-oriented languages,
 but the syntax generally follows the [Turtle](http://www.dajobe.org/2004/01/turtle/ Turtle) RDF triple language, which in turn is based on [Notation3](http://www.w3.org/DesignIssues/Notation3).
@@ -27,7 +34,7 @@ Comments begin with the `#` character and cause the rest of the line to be ignor
 
 ### Queries and commands
 
-Commands in Ripple are strictly separate from queries.
+[[Commands]] in Ripple are strictly separate from queries.
 Queries have declarative semantics: they are expressions which a Ripple query evaluator attempts to "solve" by reduction.
 Commands, on the other hand, are procedural constructs which inspect or modify the scripting environment.
 They are more closely tied to the command line and the Ripple implementation.
@@ -128,7 +135,7 @@ A plain literal can be combined with an optional **language tag** using `@` synt
 ```
 or
 ```java
-"vierundzwanzig"@de
+"zweiundvierzig"@de
 ```
 You can find the language tag of a plain literal using the `lang` primitive (see the [[data library]]).
 
@@ -140,7 +147,7 @@ A literal can be associated with a datatype by appending the `^^` symbol and the
 ```
 or
 ```java
-"2011-05-20T09:30:03+00:00"^^<http://www.w3.org/2001/XMLSchema#>
+"2011-05-20T09:30:03+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
 ```
 You can find the datatype of a typed literal using the `type` primitive (see the [[data library]]).
 
@@ -238,5 +245,7 @@ or
 @quit
 ```
 
-For the standard commands supported by Ripple, see [[Commands]].
+### What is next
+
+* For the standard commands supported by Ripple, see [[Commands]].
 
