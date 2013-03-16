@@ -19,22 +19,12 @@ Features:
 
 To use LinkedDataSail in your Java application, you can use the standalone Ripple JAR (which includes LinkedDataSail) or build Ripple from source (see [[Running Ripple]]) and grab the LinkedDataSail JAR, or you can import LinkedDataSail using Maven:
 ```
-    <repositories>
-        ...
-        <repository>
-            <id>fortytwo</id>
-            <name>fortytwo.net Maven repository</name>
-            <url>http://fortytwo.net/maven2</url>
-        </repository>
-        ...
-    </repositories>
-
     <dependencies>
         ...
         <dependency>
             <groupId>net.fortytwo</groupId>
             <artifactId>linked-data-sail</artifactId>
-            <version>0.7</version>
+            <version>1.0</version>
         </dependency>
         ...
     </dependencies>
