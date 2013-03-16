@@ -46,16 +46,16 @@ map.put("http://www.holygoat.co.uk/owl/redwood/0.1/tags/Tagging",
     MyClass.class.getResource("tags.owl").toString());
 
 // Add a custom URI dereferencer and RDFizer
-WebClosure wc = WebClosure.createDefault(baseSail, map);
-wc.addDereferencer("jar", new JarURIDereferencer());
-wc.addRdfizer(MediaType.IMAGE_JPEG, new ImageRdfizer(), 0.4);
+LinkedDataCache cache = LinkedDataCache.createDefault(baseSail, map);
+cache.addDereferencer("jar", new JarURIDereferencer());
+cache.addRdfizer(MediaType.IMAGE_JPEG, new ImageRdfizer(), 0.4);
 
 // Instantiate and initialize the Sail
-LinkedDataSail sail = new LinkedDataSail(baseSail, wc);
+LinkedDataSail sail = new LinkedDataSail(baseSail, cache);
 sail.initialize();
 ```
 
-See the `createDefault` method in in the [WebClosure source code](https://github.com/joshsh/ripple/blob/master/linked-data-sail/src/main/java/net/fortytwo/linkeddata/WebClosure.java) for an example of constructing a WebClosure from scratch.  For API details, please see the [JavaDocs](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/sail/LinkedDataSail.html#LinkedDataSail%28org.openrdf.sail.Sail,%20net.fortytwo.ripple.URIMap%29).
+See the `createDefault` method in in the [LinkedDataCache source code](https://github.com/joshsh/ripple/blob/master/linked-data-sail/src/main/java/net/fortytwo/linkeddata/LinkedDataCache.java) for an example of instantiating LinkedDataCache from scratch.  For API details, please see the [JavaDocs](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/sail/LinkedDataSail.html#LinkedDataSail%28org.openrdf.sail.Sail,%20net.fortytwo.ripple.URIMap%29).
 
 ## Motivation
 
