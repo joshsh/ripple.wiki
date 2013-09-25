@@ -4,7 +4,7 @@ There are several ways to get going with Ripple:
 
 ### Download
 
-The quickest way to get a standalone distribution of Ripple is to [download the latest release](https://github.com/joshsh/ripple/archives/master download).
+The quickest way to get a standalone distribution of Ripple is to [download the latest release](http://fortytwo.net/projects/ripple/releases/latest).
 After downloading, unpack the archive and navigate into the `ripple` directory.
 
 ### Build from source
@@ -30,25 +30,17 @@ mvn clean install
 To import Ripple into another (Java- and Maven-based) project, add the following to your Maven POM:
 
 ```xml
-        <repository>
-            <id>fortytwo</id>
-            <name>fortytwo.net Maven repository</name>
-            <url>http://fortytwo.net/maven2</url>
-        </repository>
-
-        ...
-
         <dependency>
             <groupId>net.fortytwo.ripple</groupId>
             <artifactId>ripple-demo</artifactId>
-            <version>0.8-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
 ```
 
 Notes:
 
 1. this imports the `ripple-demo` module, which in turn depends on most of the other Ripple modules, including [[LinkedDataSail]] and the Ripple command line.  If you don't need *everything*, you can substitute the artifactId with the name of another module such as `ripple-sesame` (RDF-based model and query engine, but no command line and no Linked Data), or even `ripple-core` (Ripple core primitives, support for pipes and filters). For Blueprints support, import `ripple-blueprints`.
-2. this imports the latest snapshot build of Ripple.  If you're not feeling so adventurous, you can use the latest stable version (see the [downloads](https://github.com/joshsh/ripple/archives/master) section or browse the [Maven repository](http://fortytwo.net/maven2/net/fortytwo/ripple)) instead.
+2. even if you *don't* use Maven, you can still get the Ripple JARs from the Maven Central repository, [here](http://search.maven.org/#search%7Cga%7C1%7Cripple).
 
 ## The Ripple command line
 

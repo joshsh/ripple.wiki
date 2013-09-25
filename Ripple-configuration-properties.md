@@ -100,11 +100,6 @@ and are not needed by all applications.
 net.fortytwo.ripple.cli.resultViewPrintEntireStack = true
 ```
 
-**net.fortytwo.ripple.cli.jline.debugOutput** (a file value which defaults to nothing) allows you to see what is going on in [JLine](http://jline.sourceforge.net/), which controls history and tab completion in Ripple.
-```
-#net.fortytwo.ripple.cli.jline.debugOutput = jline.debug
-```
-
 ## Program control properties ##
 
 These properties deal with multithreading in Ripple

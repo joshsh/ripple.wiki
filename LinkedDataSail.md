@@ -19,22 +19,12 @@ Features:
 
 To use LinkedDataSail in your Java application, you can use the standalone Ripple JAR (which includes LinkedDataSail) or build Ripple from source (see [[Running Ripple]]) and grab the LinkedDataSail JAR, or you can import LinkedDataSail using Maven:
 ```
-    <repositories>
-        ...
-        <repository>
-            <id>fortytwo</id>
-            <name>fortytwo.net Maven repository</name>
-            <url>http://fortytwo.net/maven2</url>
-        </repository>
-        ...
-    </repositories>
-
     <dependencies>
         ...
         <dependency>
             <groupId>net.fortytwo</groupId>
             <artifactId>linked-data-sail</artifactId>
-            <version>0.7</version>
+            <version>1.0</version>
         </dependency>
         ...
     </dependencies>
@@ -56,16 +46,16 @@ map.put("http://www.holygoat.co.uk/owl/redwood/0.1/tags/Tagging",
     MyClass.class.getResource("tags.owl").toString());
 
 // Add a custom URI dereferencer and RDFizer
-WebClosure wc = WebClosure.createDefault(baseSail, map);
-wc.addDereferencer("jar", new JarURIDereferencer());
-wc.addRdfizer(MediaType.IMAGE_JPEG, new ImageRdfizer(), 0.4);
+LinkedDataCache cache = LinkedDataCache.createDefault(baseSail, map);
+cache.addDereferencer("jar", new JarURIDereferencer());
+cache.addRdfizer(MediaType.IMAGE_JPEG, new ImageRdfizer(), 0.4);
 
 // Instantiate and initialize the Sail
-LinkedDataSail sail = new LinkedDataSail(baseSail, wc);
+LinkedDataSail sail = new LinkedDataSail(baseSail, cache);
 sail.initialize();
 ```
 
-See the `createDefault` method in in the [WebClosure source code](https://github.com/joshsh/ripple/blob/master/linked-data-sail/src/main/java/net/fortytwo/linkeddata/WebClosure.java) for an example of constructing a WebClosure from scratch.  For API details, please see the [JavaDocs](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/sail/LinkedDataSail.html#LinkedDataSail%28org.openrdf.sail.Sail,%20net.fortytwo.ripple.URIMap%29).
+See the `createDefault` method in in the [LinkedDataCache source code](https://github.com/joshsh/ripple/blob/master/linked-data-sail/src/main/java/net/fortytwo/linkeddata/LinkedDataCache.java) for an example of instantiating LinkedDataCache from scratch.  For API details, please see the [JavaDocs](http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/sail/LinkedDataSail.html#LinkedDataSail%28org.openrdf.sail.Sail,%20net.fortytwo.ripple.URIMap%29).
 
 ## Motivation
 
