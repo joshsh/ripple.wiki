@@ -1,3 +1,5 @@
+![LinkedDataSail logo|width=102px|height=100px](https://github.com/joshsh/ripple/wiki/graphics/ldsail-logo-medium.png)
+
 ## Introduction
 
 LinkedDataSail is an implementation of the OpenRDF [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) API which provides a dynamic, uniform view of the Web of Data.
