@@ -3,7 +3,7 @@
 ## Introduction
 
 LinkedDataSail is an implementation of the OpenRDF [Sail](http://www.openrdf.org/doc/sesame2/api/org/openrdf/sail/Sail.html) API which provides a dynamic, uniform view of the Web of Data.
-Like the [Semantic Web Client Library]([http://www4.wiwiss.fu-berlin.de/bizer/ng4j/semwebclient/)
+Like the [Semantic Web Client Library](http://www4.wiwiss.fu-berlin.de/bizer/ng4j/semwebclient/)
 and Tabulator's [AJAR](http://dig.csail.mit.edu/2005/ajar/ajaw/Developer.html) library,
 LinkedDataSail gathers RDF data incrementally, dereferencing URIs in response to queries. 
 
