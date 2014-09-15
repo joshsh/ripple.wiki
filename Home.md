@@ -39,7 +39,7 @@ The implementation is written in Java and includes an interactive command-line i
     * [Ripple configuration properties](https://github.com/joshsh/ripple/wiki/Ripple-configuration-properties)
     * [LinkedDataSail](https://github.com/joshsh/ripple/wiki/LinkedDataSail): Ripple's dynamic view of the Web of Data
     * [Naming conventions](https://github.com/joshsh/ripple/wiki/Naming-conventions) for Ripple programs
-    * [creating a Ripple library]
+    * [creating a Ripple library](https://github.com/joshsh/ripple/wiki/creating-a-Ripple-library)
 * External links
     * Ripple [JavaDocs](http://fortytwo.net/projects/ripple/api/latest)
     * [Functional programs as Linked Data](http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf) (the original paper on Ripple)
