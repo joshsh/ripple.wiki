@@ -33,7 +33,7 @@ To import Ripple into another (Java- and Maven-based) project, add the following
         <dependency>
             <groupId>net.fortytwo.ripple</groupId>
             <artifactId>ripple-demo</artifactId>
-            <version>1.1</version>
+            <version>1.2</version>
         </dependency>
 ```
 
