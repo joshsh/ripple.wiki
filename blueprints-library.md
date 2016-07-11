@@ -25,7 +25,7 @@ In order to use the Blueprints extension, you can either build Ripple Java from 
         <dependency>
             <groupId>net.fortytwo.ripple</groupId>
             <artifactId>ripple-blueprints</artifactId>
-            <version>0.7-SNAPSHOT</version>
+            <version>1.4</version>
         </dependency>
 ```
 
