@@ -43,4 +43,4 @@ The implementation is written in Java and includes an interactive command-line i
 * External links
     * Ripple [JavaDocs](http://fortytwo.net/projects/ripple/api/latest)
     * [Functional programs as Linked Data](http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf) (the original paper on Ripple)
-    * The [demo screencast](http://ripple.googlecode.com/svn/trunk/docs/screencast/index.html) from the [SFSW 2007 Scripting Challenge](http://web.archive.org/web/20120326083323/http://www.semanticscripting.org/SFSW2007/)
+    * The [demo screencast](https://cdn.rawgit.com/joshsh/ripple/develop/doc/screencast/index.html) from the [SFSW 2007 Scripting Challenge](http://web.archive.org/web/20120326083323/http://www.semanticscripting.org/SFSW2007/)
